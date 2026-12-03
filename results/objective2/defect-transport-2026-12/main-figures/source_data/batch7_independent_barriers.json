@@ -1,0 +1,152 @@
+{
+  "source": "dft:/data/work/s3x/b7",
+  "queue_done_utc": "2026-11-28T01:44:32Z",
+  "method": "PBE q=+1 single points on ORB geometries, with FA mobile in the selected local region. DFT saddle not relaxed. All 24 input hashes match, all 24 outputs report SCF convergence, JOB DONE, and 232 atomic forces.",
+  "manifest_sha256": "ad575948a81455d1721001287c6e286aa60670acd8d4a02325d043ad1d03276c",
+  "energies_Ry": {
+    "orbnebB_m02p0_F_ci3": "-5796.87139678",
+    "orbnebB_m02p0_F_fin6": "-5796.89078167",
+    "orbnebB_m02p0_F_ini0": "-5796.89191595",
+    "orbnebB_m02p0_N_ci3": "-5796.85930017",
+    "orbnebB_m02p0_N_fin6": "-5796.87704174",
+    "orbnebB_m02p0_N_ini0": "-5796.87952423",
+    "orbnebB_m02p0_S2_ci3": "-5796.87115496",
+    "orbnebB_m02p0_S2_fin6": "-5796.89078007",
+    "orbnebB_m02p0_S2_ini0": "-5796.89065969",
+    "orbnebB_m02p0_host_ci3": "-5861.86952585",
+    "orbnebB_m02p0_host_fin6": "-5861.88892555",
+    "orbnebB_m02p0_host_ini0": "-5861.88970221",
+    "orbnebB_m02p1_F_ci3": "-5796.87359797",
+    "orbnebB_m02p1_F_fin6": "-5796.90065121",
+    "orbnebB_m02p1_F_ini0": "-5796.89495298",
+    "orbnebB_m02p1_N_ci3": "-5796.85891948",
+    "orbnebB_m02p1_N_fin6": "-5796.88722951",
+    "orbnebB_m02p1_N_ini0": "-5796.88358638",
+    "orbnebB_m02p1_S2_ci3": "-5796.87455613",
+    "orbnebB_m02p1_S2_fin6": "-5796.90161564",
+    "orbnebB_m02p1_S2_ini0": "-5796.89523070",
+    "orbnebB_m02p1_host_ci3": "-5861.87184215",
+    "orbnebB_m02p1_host_fin6": "-5861.89861038",
+    "orbnebB_m02p1_host_ini0": "-5861.89278061"
+  },
+  "max_atomic_DFT_force_eV_per_A": {
+    "orbnebB_m02p0_F_ci3": 0.3849,
+    "orbnebB_m02p0_F_fin6": 0.405,
+    "orbnebB_m02p0_F_ini0": 0.3445,
+    "orbnebB_m02p0_N_ci3": 0.4042,
+    "orbnebB_m02p0_N_fin6": 0.4222,
+    "orbnebB_m02p0_N_ini0": 0.3687,
+    "orbnebB_m02p0_S2_ci3": 0.3967,
+    "orbnebB_m02p0_S2_fin6": 0.4136,
+    "orbnebB_m02p0_S2_ini0": 0.3582,
+    "orbnebB_m02p0_host_ci3": 0.4054,
+    "orbnebB_m02p0_host_fin6": 0.4238,
+    "orbnebB_m02p0_host_ini0": 0.3691,
+    "orbnebB_m02p1_F_ci3": 0.3499,
+    "orbnebB_m02p1_F_fin6": 0.283,
+    "orbnebB_m02p1_F_ini0": 0.347,
+    "orbnebB_m02p1_N_ci3": 0.3248,
+    "orbnebB_m02p1_N_fin6": 0.3334,
+    "orbnebB_m02p1_N_ini0": 0.3631,
+    "orbnebB_m02p1_S2_ci3": 0.3472,
+    "orbnebB_m02p1_S2_fin6": 0.2833,
+    "orbnebB_m02p1_S2_ini0": 0.3811,
+    "orbnebB_m02p1_host_ci3": 0.3456,
+    "orbnebB_m02p1_host_fin6": 0.2827,
+    "orbnebB_m02p1_host_ini0": 0.3635
+  },
+  "paths": {
+    "m02p0": {
+      "barriers_meV": {
+        "host": {
+          "forward": 274.513,
+          "reverse": 263.946,
+          "symmetric": 269.23
+        },
+        "S2": {
+          "forward": 265.375,
+          "reverse": 267.013,
+          "symmetric": 266.194
+        },
+        "F": {
+          "forward": 279.178,
+          "reverse": 263.745,
+          "symmetric": 271.461
+        },
+        "N": {
+          "forward": 275.162,
+          "reverse": 241.386,
+          "symmetric": 258.274
+        }
+      },
+      "differences_meV": {
+        "S2_minus_host": {
+          "forward": -9.138,
+          "reverse": 3.067,
+          "symmetric": -3.036
+        },
+        "F_minus_host": {
+          "forward": 4.664,
+          "reverse": -0.202,
+          "symmetric": 2.231
+        },
+        "S2_minus_F": {
+          "forward": -13.802,
+          "reverse": 3.268,
+          "symmetric": -5.267
+        },
+        "N_minus_host": {
+          "forward": 0.649,
+          "reverse": -22.56,
+          "symmetric": -10.956
+        }
+      }
+    },
+    "m02p1": {
+      "barriers_meV": {
+        "host": {
+          "forward": 284.882,
+          "reverse": 364.2,
+          "symmetric": 324.541
+        },
+        "S2": {
+          "forward": 281.292,
+          "reverse": 368.163,
+          "symmetric": 324.728
+        },
+        "F": {
+          "forward": 290.55,
+          "reverse": 368.078,
+          "symmetric": 329.314
+        },
+        "N": {
+          "forward": 335.61,
+          "reverse": 385.178,
+          "symmetric": 360.394
+        }
+      },
+      "differences_meV": {
+        "S2_minus_host": {
+          "forward": -3.59,
+          "reverse": 3.963,
+          "symmetric": 0.186
+        },
+        "F_minus_host": {
+          "forward": 5.667,
+          "reverse": 3.878,
+          "symmetric": 4.773
+        },
+        "S2_minus_F": {
+          "forward": -9.258,
+          "reverse": 0.085,
+          "symmetric": -4.586
+        },
+        "N_minus_host": {
+          "forward": 50.728,
+          "reverse": 20.977,
+          "symmetric": 35.853
+        }
+      }
+    }
+  }
+}

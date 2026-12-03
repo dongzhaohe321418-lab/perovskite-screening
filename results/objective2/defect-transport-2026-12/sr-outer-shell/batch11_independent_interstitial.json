@@ -1,0 +1,22 @@
+{
+  "batch": 11,
+  "completed_utc": "2026-11-28T17:11:52Z",
+  "energies_Ry": {
+    "s3_m02_Ii49": -5928.26639852,
+    "s3_m02_NaPb124_Ii49": -5889.73565065,
+    "s3_m02_BiPb124_Ii49": -5948.14288536,
+    "s3_m02_SrPb124_Ii49": -5863.27004592,
+    "s3_m02_Ii175": -5928.26224753,
+    "s3_m02_NaPb124_Ii175": -5889.73395207,
+    "s3_m02_BiPb124_Ii175": -5948.1438821,
+    "s3_m02_SrPb124_Ii175": -5863.26638308,
+    "s3_m02_Ii222": -5928.28076998
+  },
+  "near_minus_far_interstitial_association_meV": {
+    "Na": 33.36673785848469,
+    "Sr": 6.641619096769195,
+    "Bi": 70.0384346520008
+  },
+  "lead_max_difference_meV": 3.0880187296133954e-11,
+  "scope": "Constrained split-iodide interstitial pilot on one near and one far site, dopant at Pb124. No vacancy migration saddle is present."
+}

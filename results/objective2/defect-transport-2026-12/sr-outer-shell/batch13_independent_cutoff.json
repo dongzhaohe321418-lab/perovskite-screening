@@ -1,0 +1,34 @@
+{
+  "batch": 13,
+  "SCF_verified": 15,
+  "cutoff_pairs": [
+    {
+      "element": "La",
+      "system": "m02",
+      "quantity": "Static association, Pb124 minus Pb76, using site-matched vacancy references. The common host term cancels.",
+      "units": "meV",
+      "cutoff_50_400": 462.01314730892375,
+      "cutoff_80_640": 462.6979218410079,
+      "high_minus_low": 0.6847745320841341
+    },
+    {
+      "element": "Na",
+      "system": "m02",
+      "quantity": "Static association, Pb124 minus Pb76, using site-matched vacancy references. The common host term cancels.",
+      "units": "meV",
+      "cutoff_50_400": -130.30838982967776,
+      "cutoff_80_640": -130.90499947463098,
+      "high_minus_low": -0.5966096449532188
+    },
+    {
+      "element": "Bi",
+      "system": "m02",
+      "quantity": "Static association, Pb124 minus Pb76, using site-matched vacancy references. The common host term cancels.",
+      "units": "meV",
+      "cutoff_50_400": 201.40249022097086,
+      "cutoff_80_640": 201.2822158911593,
+      "high_minus_low": -0.12027432981156494
+    }
+  ],
+  "scope": "One near/far pair per dopant on m02. Static association only."
+}

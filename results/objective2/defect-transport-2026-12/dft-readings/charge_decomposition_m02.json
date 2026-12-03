@@ -1,0 +1,20 @@
+{
+ "units": "meV",
+ "single_first_minus_far": {
+  "Na": -138.1435683550814,
+  "Sr": 155.02734914677586,
+  "Bi": 233.33620845986792,
+  "antisymmetric_half_difference_Bi_Na": 185.73988840747467,
+  "symmetric_half_sum_Bi_Na": 47.59632005239325
+ },
+ "raw_first_shell_mean": {
+  "antisymmetric": 220.36505085281289,
+  "symmetric": 71.44107958279356
+ },
+ "double": {
+  "antisymmetric_per_dopant": 239.75932012498095,
+  "symmetric_total": -43.7927805126682,
+  "Sr": 312.6195075171349
+ },
+ "note": "Na_Pb(-1) and Bi_Pb(+1) are different elements; the split into a charge-odd and a charge-even part assumes equal chemistry and is heuristic"
+}

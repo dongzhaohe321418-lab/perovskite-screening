@@ -1,5 +1,7 @@
 # Objective 2 — CURRENT STATUS (canonical index)
 
+**3 December 2026.** The [dopant–vacancy experiments](defect-transport-2026-12/) cover four-host Na/Sr/Bi association, second-shell Sr migration, the double-Na energy cycle and the transport model. The snapshot includes three reviewed figures, thirteen QE batches and the proposed Na/Bi direct relaxations.
+
 **Updated 2026-07-28. This file names the authoritative result for each question;
 anything it does not name is historical.**
 

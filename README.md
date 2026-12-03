@@ -7,6 +7,7 @@ result. Last restructured 2026-07-28.**
 
 | you want | go to |
 |---|---|
+| December 2026 dopant results, three main figures and raw calculations | [Research snapshot](results/objective2/defect-transport-2026-12/) |
 | **Every current scientific conclusion** (one row per question) | [`RESULTS_INDEX.md`](RESULTS_INDEX.md) |
 | Objective 2 (GA/Sr additive screening) canonical status | [`results/objective2/CURRENT_STATUS.md`](results/objective2/CURRENT_STATUS.md) |
 | Objective 1 (charge-state migration) gate + status | [`results/objective1/dft/charge_relaxed/Q0_NEB_GATE.md`](results/objective1/dft/charge_relaxed/Q0_NEB_GATE.md) |

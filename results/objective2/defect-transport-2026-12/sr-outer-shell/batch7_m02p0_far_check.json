@@ -1,0 +1,33 @@
+{
+  "path": "m02p0",
+  "source": "dft:/data/work/s3x/b7",
+  "method": "PBE q=+1 single points on ORB endpoints and climbing image. SCF, JOB DONE and final energy verified. Far site is the finite-cell reference. DFT saddle not relaxed.",
+  "energies_Ry": {
+    "orbnebB_m02p0_F_ci3": "-5796.87139678",
+    "orbnebB_m02p0_F_fin6": "-5796.89078167",
+    "orbnebB_m02p0_F_ini0": "-5796.89191595",
+    "orbnebB_m02p0_S2_ci3": "-5796.87115496",
+    "orbnebB_m02p0_S2_fin6": "-5796.89078007",
+    "orbnebB_m02p0_S2_ini0": "-5796.89065969",
+    "orbnebB_m02p0_host_ci3": "-5861.86952585",
+    "orbnebB_m02p0_host_fin6": "-5861.88892555",
+    "orbnebB_m02p0_host_ini0": "-5861.88970221"
+  },
+  "differences_meV": {
+    "S2_minus_host": {
+      "forward": -9.138,
+      "reverse": 3.067,
+      "symmetric": -3.036
+    },
+    "F_minus_host": {
+      "forward": 4.664,
+      "reverse": -0.202,
+      "symmetric": 2.231
+    },
+    "S2_minus_F": {
+      "forward": -13.802,
+      "reverse": 3.268,
+      "symmetric": -5.267
+    }
+  }
+}

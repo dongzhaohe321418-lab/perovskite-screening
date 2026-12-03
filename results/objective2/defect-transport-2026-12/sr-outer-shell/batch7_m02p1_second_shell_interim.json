@@ -1,0 +1,30 @@
+{
+  "source": "dft:/data/work/s3x/b7",
+  "path": "m02p1",
+  "method": "PBE q=+1 single points on ORB endpoints and climbing image. SCF, JOB DONE and energies verified. Far control pending. DFT saddle not relaxed.",
+  "energies_Ry": {
+    "orbnebB_m02p1_S2_ci3": "-5796.87455613",
+    "orbnebB_m02p1_S2_fin6": "-5796.90161564",
+    "orbnebB_m02p1_S2_ini0": "-5796.89523070",
+    "orbnebB_m02p1_host_ci3": "-5861.87184215",
+    "orbnebB_m02p1_host_fin6": "-5861.89861038",
+    "orbnebB_m02p1_host_ini0": "-5861.89278061"
+  },
+  "barriers_meV": {
+    "host": {
+      "forward": 284.882,
+      "reverse": 364.2,
+      "symmetric": 324.541
+    },
+    "S2": {
+      "forward": 281.292,
+      "reverse": 368.163,
+      "symmetric": 324.728
+    }
+  },
+  "S2_minus_host_meV": {
+    "forward": -3.59,
+    "reverse": 3.963,
+    "symmetric": 0.186
+  }
+}

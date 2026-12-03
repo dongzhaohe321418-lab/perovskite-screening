@@ -1,0 +1,129 @@
+{
+ "kT_eV": 0.025851999786,
+ "E1_eV": -0.1318,
+ "cases": {
+  "saturating (E2=E1)|c=0.01|vt=1e-06": {
+   "R_total_over_free": 4.324449026881632,
+   "fraction_in_double": 0.0038630988365416967
+  },
+  "saturating (E2=E1)|c=0.01|vt=1e-05": {
+   "R_total_over_free": 4.3240661061260095,
+   "fraction_in_double": 0.0038629959324310514
+  },
+  "saturating (E2=E1)|c=0.01|vt=0.0001": {
+   "R_total_over_free": 4.320238021389809,
+   "fraction_in_double": 0.0038619661903363466
+  },
+  "saturating (E2=E1)|c=0.01|vt=0.001": {
+   "R_total_over_free": 4.282070229311226,
+   "fraction_in_double": 0.0038515984884541104
+  },
+  "saturating (E2=E1)|c=0.05|vt=1e-06": {
+   "R_total_over_free": 18.68880758676212,
+   "fraction_in_double": 0.024269026623860525
+  },
+  "saturating (E2=E1)|c=0.05|vt=1e-05": {
+   "R_total_over_free": 18.688295584049623,
+   "fraction_in_double": 0.024268989035241804
+  },
+  "saturating (E2=E1)|c=0.05|vt=0.0001": {
+   "R_total_over_free": 18.683175644180935,
+   "fraction_in_double": 0.024268613042152925
+  },
+  "saturating (E2=E1)|c=0.05|vt=0.001": {
+   "R_total_over_free": 18.631984996177575,
+   "fraction_in_double": 0.02426484239236557
+  },
+  "additive (E2=2E1)|c=0.01|vt=1e-06": {
+   "R_total_over_free": 7.039582748948763,
+   "fraction_in_double": 0.3880660637886719
+  },
+  "additive (E2=2E1)|c=0.01|vt=1e-05": {
+   "R_total_over_free": 7.00775403911917,
+   "fraction_in_double": 0.38532026978389033
+  },
+  "additive (E2=2E1)|c=0.01|vt=0.0001": {
+   "R_total_over_free": 6.713347928679844,
+   "fraction_in_double": 0.35873116398011434
+  },
+  "additive (E2=2E1)|c=0.01|vt=0.001": {
+   "R_total_over_free": 5.2761176981688145,
+   "fraction_in_double": 0.19003946832395416
+  },
+  "additive (E2=2E1)|c=0.05|vt=1e-06": {
+   "R_total_over_free": 92.49126799465274,
+   "fraction_in_double": 0.8028430894777325
+  },
+  "additive (E2=2E1)|c=0.05|vt=1e-05": {
+   "R_total_over_free": 92.41963806167543,
+   "fraction_in_double": 0.8026913744601352
+  },
+  "additive (E2=2E1)|c=0.05|vt=0.0001": {
+   "R_total_over_free": 91.70482694942332,
+   "fraction_in_double": 0.8011645091269254
+  },
+  "additive (E2=2E1)|c=0.05|vt=0.001": {
+   "R_total_over_free": 84.71542450001957,
+   "fraction_in_double": 0.7848906003126868
+  },
+  "DFT m02 (E2=-0.523)|c=0.01|vt=1e-06": {
+   "R_total_over_free": 62858.279445740714,
+   "fraction_in_double": 0.9999314682867162
+  },
+  "DFT m02 (E2=-0.523)|c=0.01|vt=1e-05": {
+   "R_total_over_free": 60966.48844120614,
+   "fraction_in_double": 0.9999293417471264
+  },
+  "DFT m02 (E2=-0.523)|c=0.01|vt=0.0001": {
+   "R_total_over_free": 42049.24215233229,
+   "fraction_in_double": 0.9998975537980894
+  },
+  "DFT m02 (E2=-0.523)|c=0.01|vt=0.001": {
+   "R_total_over_free": 6.111493394008394,
+   "fraction_in_double": 0.29999127891800553
+  },
+  "DFT m02 (E2=-0.523)|c=0.05|vt=1e-06": {
+   "R_total_over_free": 1711955.9919031123,
+   "fraction_in_double": 0.999989348263663
+  },
+  "DFT m02 (E2=-0.523)|c=0.05|vt=1e-05": {
+   "R_total_over_free": 1709901.414569131,
+   "fraction_in_double": 0.9999893354647903
+  },
+  "DFT m02 (E2=-0.523)|c=0.05|vt=0.0001": {
+   "R_total_over_free": 1689355.6441610316,
+   "fraction_in_double": 0.9999892057638361
+  },
+  "DFT m02 (E2=-0.523)|c=0.05|vt=0.001": {
+   "R_total_over_free": 1483898.2783071892,
+   "fraction_in_double": 0.9999877112175305
+  }
+ },
+ "Vfu_cm3": 2.762e-22,
+ "compensated_vt_equals_c": {
+  "saturating (E2=E1)|c=0.01": {
+   "R": 3.9124875442875506,
+   "fraction_in_double": 0.0037407443818725404
+  },
+  "saturating (E2=E1)|c=0.05": {
+   "R": 15.872927265059541,
+   "fraction_in_double": 0.024025632008027122
+  },
+  "additive (E2=2E1)|c=0.01": {
+   "R": 4.023389862695332,
+   "fraction_in_double": 0.028733179509055014
+  },
+  "additive (E2=2E1)|c=0.05": {
+   "R": 18.502513755359765,
+   "fraction_in_double": 0.14460137887793406
+  },
+  "DFT m02 (E2=-0.523)|c=0.01": {
+   "R": 4.029163740406804,
+   "fraction_in_double": 0.029999942547734332
+  },
+  "DFT m02 (E2=-0.523)|c=0.05": {
+   "R": 18.637724042733023,
+   "fraction_in_double": 0.1499997553201123
+  }
+ }
+}

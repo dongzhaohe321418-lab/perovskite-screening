@@ -1,0 +1,35 @@
+{
+  "path": "m00p0",
+  "protocol": "PBE q=+1 energies on ORB path endpoints and climbing image with nearby FA mobile during ORB optimisation",
+  "source": "dft:/data/work/s3x/b5",
+  "acceptance": "JOB DONE and SCF convergence in all nine outputs",
+  "energies_Ry": {
+    "orbnebA_m00p0_F_ci3": "-5796.83569774",
+    "orbnebA_m00p0_F_fin6": "-5796.86756192",
+    "orbnebA_m00p0_F_ini0": "-5796.86513478",
+    "orbnebA_m00p0_S2_ci3": "-5796.83722393",
+    "orbnebA_m00p0_S2_fin6": "-5796.86813905",
+    "orbnebA_m00p0_S2_ini0": "-5796.86622940",
+    "orbnebA_m00p0_host_ci3": "-5861.83473951",
+    "orbnebA_m00p0_host_fin6": "-5861.86614683",
+    "orbnebA_m00p0_host_ini0": "-5861.86421432"
+  },
+  "differences_meV": {
+    "S2_minus_host": {
+      "forward": -6.386,
+      "reverse": -6.697,
+      "symmetric": -6.541
+    },
+    "F_minus_host": {
+      "forward": -0.514,
+      "reverse": 6.216,
+      "symmetric": 2.851
+    },
+    "S2_minus_F": {
+      "forward": -5.872,
+      "reverse": -12.913,
+      "symmetric": -9.392
+    }
+  },
+  "limitations": "Single path, finite-distance Sr reference, ORB geometries, no DFT saddle optimisation."
+}
