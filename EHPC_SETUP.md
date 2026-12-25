@@ -3,7 +3,7 @@
 更新日期：2026-07-23。本文记录已经创建的真实环境，不再是创建前的预案。
 
 > *(Superseded 2026-10-05: 本文记录的是 2026-07-23 的初始部署,不是当前状态。按 2026-08-05 的故障记录,
-> 登录节点已失联(`ssh 139.224.62.26:22` 超时)。实际跑完生产 CI-NEB 的环境(`$HOME/miniconda3` 下的 conda env
+> 登录节点已失联(`ssh <EHPC_LOGIN_IP>:22` 超时)。实际跑完生产 CI-NEB 的环境(`$HOME/miniconda3` 下的 conda env
 > `qe`,pslibrary 1.0.0 赝势位于 `/home/ericdft/pseudo`)与重建步骤见 `ehpc/EHPC_REBUILD_GUIDE.md`;
 > 环境依据:`ehpc/EHPC_REBUILD_GUIDE.md` 的「目标环境规格」表、§A2(Miniconda)与 §A5(pslibrary 1.0.0),以及
 > `results/objective1/dft/charge_relaxed/q0_production/q0_cmd.sh`。下文 §5 的 micromamba 路径与 §8 的

@@ -1,0 +1,425 @@
+{
+ "rows": [
+  {
+   "cell": "s6_m12_V127u",
+   "host": "m12",
+   "el": null,
+   "charge": 1,
+   "nat": 232,
+   "electrons": 1062,
+   "free": 102,
+   "steps": 137,
+   "converged": true,
+   "fmax": 0.009803681433918576,
+   "E_mace": -1064.2477852694558,
+   "sha256": "743a137126455bdaec58002214172ee3e4fbed5c9d02358f77a371f8209c4896"
+  },
+  {
+   "cell": "s6_m12_Na2Pb124_136",
+   "host": "m12",
+   "el": "Na",
+   "charge": -2,
+   "nat": 233,
+   "electrons": 1062,
+   "free": 103,
+   "steps": 74,
+   "converged": true,
+   "fmax": 0.009111615238878453,
+   "E_mace": -1063.3439612743932,
+   "sha256": "5c907b78abd09c56a2c1cef549c2b505a9522a2680bef88cce80bc1cd7acfc9e"
+  },
+  {
+   "cell": "s6_m12_Na2Pb124_136_V127",
+   "host": "m12",
+   "el": "Na",
+   "charge": -1,
+   "nat": 232,
+   "electrons": 1054,
+   "free": 102,
+   "steps": 66,
+   "converged": true,
+   "fmax": 0.00996552573027375,
+   "E_mace": -1061.4118105519758,
+   "sha256": "127ddce156cb8b7dba46c96d119e3ece2219123df981183f958f75088a12afb6",
+   "Eb_mace_meV": -332.21859254967967,
+   "fa_unmatched_deg": 1.758179780495937,
+   "nearest_to_vacancy": [
+    "H",
+    3.5164833899834824
+   ],
+   "dopant_vacancy_A": [
+    3.5847693502221767,
+    3.555795100100609
+   ],
+   "dopant_shift_A": [
+    0.40771225509655845,
+    0.41403486495558106
+   ]
+  },
+  {
+   "cell": "s6_m12_Sr2Pb124_136",
+   "host": "m12",
+   "el": "Sr",
+   "charge": 0,
+   "nat": 233,
+   "electrons": 1062,
+   "free": 103,
+   "steps": 73,
+   "converged": true,
+   "fmax": 0.006651405215862601,
+   "E_mace": -1069.1382186339854,
+   "sha256": "54264a1c346a2628e9aa583316e69cc4e38497fdf9440b6abbb84ea797b56ad3"
+  },
+  {
+   "cell": "s6_m12_Sr2Pb124_136_V127",
+   "host": "m12",
+   "el": "Sr",
+   "charge": 1,
+   "nat": 232,
+   "electrons": 1054,
+   "free": 102,
+   "steps": 135,
+   "converged": true,
+   "fmax": 0.009993828454348022,
+   "E_mace": -1066.5273653129873,
+   "sha256": "7a6cd93eba8ef106ce46fcebfe2a4eee3ad1d311f64a84c90cc86fea96fa29df",
+   "Eb_mace_meV": 346.48400603100526,
+   "fa_unmatched_deg": 2.179282031285667,
+   "nearest_to_vacancy": [
+    "Sr",
+    3.459124440187747
+   ],
+   "dopant_vacancy_A": [
+    3.4674178697749762,
+    3.459124440187747
+   ],
+   "dopant_shift_A": [
+    0.1990479528195163,
+    0.20497307526499048
+   ]
+  },
+  {
+   "cell": "s6_m12_Bi2Pb124_136",
+   "host": "m12",
+   "el": "Bi",
+   "charge": 2,
+   "nat": 233,
+   "electrons": 1070,
+   "free": 103,
+   "steps": 58,
+   "converged": true,
+   "fmax": 0.009958160326439439,
+   "E_mace": -1065.8549584196664,
+   "sha256": "5e3d3562bbca47d7a767028ea3179ce51367621318a36c1af2519a877db34f0f"
+  },
+  {
+   "cell": "s6_m12_Bi2Pb124_136_V127",
+   "host": "m12",
+   "el": "Bi",
+   "charge": 3,
+   "nat": 232,
+   "electrons": 1062,
+   "free": 102,
+   "steps": 77,
+   "converged": true,
+   "fmax": 0.009531423012954949,
+   "E_mace": -1063.473640221437,
+   "sha256": "0510f4c85418adbe22232e0f523e7906b2b40b691f01de4397281989c753ca62",
+   "Eb_mace_meV": 116.94888326223918,
+   "fa_unmatched_deg": 1.6333643421017001,
+   "nearest_to_vacancy": [
+    "Bi",
+    3.4215339891699483
+   ],
+   "dopant_vacancy_A": [
+    3.457545634192876,
+    3.4215339891699483
+   ],
+   "dopant_shift_A": [
+    0.17233937806489025,
+    0.21718103904908667
+   ]
+  },
+  {
+   "cell": "s6_m16_V127u",
+   "host": "m16",
+   "el": null,
+   "charge": 1,
+   "nat": 232,
+   "electrons": 1062,
+   "free": 101,
+   "steps": 103,
+   "converged": true,
+   "fmax": 0.009866955926217742,
+   "E_mace": -1064.1410002467433,
+   "sha256": "1e037189d7ab56e089030b43746a26050683765630ad04baed5671b8276364b2"
+  },
+  {
+   "cell": "s6_m16_Na2Pb124_136",
+   "host": "m16",
+   "el": "Na",
+   "charge": -2,
+   "nat": 233,
+   "electrons": 1062,
+   "free": 102,
+   "steps": 103,
+   "converged": true,
+   "fmax": 0.009969677100720203,
+   "E_mace": -1063.248389482711,
+   "sha256": "9f2b59688c4dfaf4a756ac26f92459c7b54389a05c32d70e7656c7e1a6a628e6"
+  },
+  {
+   "cell": "s6_m16_Na2Pb124_136_V127",
+   "host": "m16",
+   "el": "Na",
+   "charge": -1,
+   "nat": 232,
+   "electrons": 1054,
+   "free": 101,
+   "steps": 76,
+   "converged": true,
+   "fmax": 0.009971066959992753,
+   "E_mace": -1061.3013861929737,
+   "sha256": "53c72458610783eaa4ac0cebe8b4152fd6b5ed95403100e66b9740dd04f3fc54",
+   "Eb_mace_meV": -324.9813608210843,
+   "fa_unmatched_deg": 1.2268169789674392,
+   "nearest_to_vacancy": [
+    "H",
+    3.29998130915667
+   ],
+   "dopant_vacancy_A": [
+    3.4566315855210474,
+    3.466166542766944
+   ],
+   "dopant_shift_A": [
+    0.3186084696708607,
+    0.2913381755395632
+   ]
+  },
+  {
+   "cell": "s6_m16_Sr2Pb124_136",
+   "host": "m16",
+   "el": "Sr",
+   "charge": 0,
+   "nat": 233,
+   "electrons": 1062,
+   "free": 102,
+   "steps": 73,
+   "converged": true,
+   "fmax": 0.008338800653245841,
+   "E_mace": -1069.0491203676204,
+   "sha256": "078c61fe0aeeb3d2035f4f32e623af733b0c2568e996ca0ab82214db62c1e884"
+  },
+  {
+   "cell": "s6_m16_Sr2Pb124_136_V127",
+   "host": "m16",
+   "el": "Sr",
+   "charge": 1,
+   "nat": 232,
+   "electrons": 1054,
+   "free": 101,
+   "steps": 66,
+   "converged": true,
+   "fmax": 0.00887811069679927,
+   "E_mace": -1066.4375522715725,
+   "sha256": "32f7b32370c879b51c755c226335c877f59167c8cca9dbea15adca4762cf51a2",
+   "Eb_mace_meV": 339.5834454895521,
+   "fa_unmatched_deg": 1.062819677970113,
+   "nearest_to_vacancy": [
+    "H",
+    3.321902095577283
+   ],
+   "dopant_vacancy_A": [
+    3.352738388847825,
+    3.390825103268702
+   ],
+   "dopant_shift_A": [
+    0.13217894611663758,
+    0.16148555207123774
+   ]
+  },
+  {
+   "cell": "s6_m16_Bi2Pb124_136",
+   "host": "m16",
+   "el": "Bi",
+   "charge": 2,
+   "nat": 233,
+   "electrons": 1070,
+   "free": 102,
+   "steps": 53,
+   "converged": true,
+   "fmax": 0.009237013373235988,
+   "E_mace": -1065.7861478647233,
+   "sha256": "1efe2bff582d859d3b2d8336504fc1aacc26d8bdcfa5de1b1e16a01c86bef069"
+  },
+  {
+   "cell": "s6_m16_Bi2Pb124_136_V127",
+   "host": "m16",
+   "el": "Bi",
+   "charge": 3,
+   "nat": 232,
+   "electrons": 1062,
+   "free": 101,
+   "steps": 77,
+   "converged": true,
+   "fmax": 0.009773470948168463,
+   "E_mace": -1063.3744552026128,
+   "sha256": "3857af228e961d52ea37209b3935f6418b25454e442587e99a7b6bd7bf4fcffc",
+   "Eb_mace_meV": 139.7080115521021,
+   "fa_unmatched_deg": 1.189439312032949,
+   "nearest_to_vacancy": [
+    "H",
+    3.3000781673204624
+   ],
+   "dopant_vacancy_A": [
+    3.3494328139493708,
+    3.3197081099840133
+   ],
+   "dopant_shift_A": [
+    0.134071971658999,
+    0.14932282221508034
+   ]
+  },
+  {
+   "cell": "s6_m26_V127u",
+   "host": "m26",
+   "el": null,
+   "charge": 1,
+   "nat": 232,
+   "electrons": 1062,
+   "free": 95,
+   "steps": 878,
+   "converged": true,
+   "fmax": 0.009919275456001818,
+   "E_mace": -1064.2026296100905,
+   "sha256": "50bfbc2b27a9a2aa0ee0842eff754e079cccd10ba818e4723cbccd9508ad87b2"
+  },
+  {
+   "cell": "s6_m26_Na2Pb124_136",
+   "host": "m26",
+   "el": "Na",
+   "charge": -2,
+   "nat": 233,
+   "electrons": 1062,
+   "free": 96,
+   "steps": 74,
+   "converged": true,
+   "fmax": 0.008920245830412567,
+   "E_mace": -1063.4384731585985,
+   "sha256": "608021e3bdcab7d3bbb085193dc0b6c3d5fb0616f879140036925eae357e9aa9"
+  },
+  {
+   "cell": "s6_m26_Na2Pb124_136_V127",
+   "host": "m26",
+   "el": "Na",
+   "charge": -1,
+   "nat": 232,
+   "electrons": 1054,
+   "free": 95,
+   "steps": 89,
+   "converged": true,
+   "fmax": 0.009895377125251834,
+   "E_mace": -1061.2988209503862,
+   "sha256": "70b0e6180a574c5546a939667587459e294ef43501f14841dddd5eb67b9e90f1",
+   "Eb_mace_meV": -192.42447109058958,
+   "fa_unmatched_deg": 1.9619852293155562,
+   "nearest_to_vacancy": [
+    "H",
+    3.469054628380316
+   ],
+   "dopant_vacancy_A": [
+    3.6605046362501548,
+    3.5576924082698334
+   ],
+   "dopant_shift_A": [
+    0.37090784549986466,
+    0.3287048006629849
+   ]
+  },
+  {
+   "cell": "s6_m26_Sr2Pb124_136",
+   "host": "m26",
+   "el": "Sr",
+   "charge": 0,
+   "nat": 233,
+   "electrons": 1062,
+   "free": 96,
+   "steps": 66,
+   "converged": true,
+   "fmax": 0.009066442952661447,
+   "E_mace": -1069.1266918246552,
+   "sha256": "395288f9f1dc48d929f7a50ba4e6071e7ac89ccb86bdd87dbbbae5965c002580"
+  },
+  {
+   "cell": "s6_m26_Sr2Pb124_136_V127",
+   "host": "m26",
+   "el": "Sr",
+   "charge": 1,
+   "nat": 232,
+   "electrons": 1054,
+   "free": 95,
+   "steps": 145,
+   "converged": true,
+   "fmax": 0.009861146797890175,
+   "E_mace": -1066.4302217534375,
+   "sha256": "2c55a7bfe9035d77f92d3b03f871f2692dee844250ca425a798ed69fe4789e48",
+   "Eb_mace_meV": 364.39339191474573,
+   "fa_unmatched_deg": 2.3680765167068394,
+   "nearest_to_vacancy": [
+    "Sr",
+    3.4800138975186203
+   ],
+   "dopant_vacancy_A": [
+    3.585855044894139,
+    3.4800138975186203
+   ],
+   "dopant_shift_A": [
+    0.21500935289706352,
+    0.1448359524490486
+   ]
+  },
+  {
+   "cell": "s6_m26_Bi2Pb124_136",
+   "host": "m26",
+   "el": "Bi",
+   "charge": 2,
+   "nat": 233,
+   "electrons": 1070,
+   "free": 96,
+   "steps": 66,
+   "converged": true,
+   "fmax": 0.008221854122007472,
+   "E_mace": -1065.8656801712077,
+   "sha256": "212af9175bf315b39caa4b603ca365e4dde2ffd999982ad44f3f71671968649a"
+  },
+  {
+   "cell": "s6_m26_Bi2Pb124_136_V127",
+   "host": "m26",
+   "el": "Bi",
+   "charge": 3,
+   "nat": 232,
+   "electrons": 1062,
+   "free": 95,
+   "steps": 106,
+   "converged": true,
+   "fmax": 0.00988715071342264,
+   "E_mace": -1063.4470348620864,
+   "sha256": "f1abf533b103f03749ccc149bbe12ca11cc6bc929de896de75a183721c7ecaf2",
+   "Eb_mace_meV": 86.56862981843005,
+   "fa_unmatched_deg": 1.3648039338781057,
+   "nearest_to_vacancy": [
+    "H",
+    3.405826929440766
+   ],
+   "dopant_vacancy_A": [
+    3.5915741735689384,
+    3.5206176218865575
+   ],
+   "dopant_shift_A": [
+    0.15623739734846673,
+    0.1301214038914011
+   ]
+  }
+ ],
+ "missing": []
+}
