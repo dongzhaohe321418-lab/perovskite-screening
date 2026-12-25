@@ -1,5 +1,7 @@
 # Independent local review, 2026-12-01 (lead)
 
+> **Note, 2026-12-25.** The figures were redrawn after this review: [`../figures-2026-12-25/`](../figures-2026-12-25/). Two statements below are withdrawn: the title "Same order in four hosts" (Sr and Bi are not ordered in m26) and the compensation threshold of 0.4 to 2 % with its dilution factors.
+
 Scope: local files only. The node was not started or contacted; nothing was queued. Sources: `batch4_readings.json`, `batch6_readings.json`, `batch8_readings.json`, `neb_dft_readings.json`, the archived c3b and C2 outputs, and Codex's `figures-20261201/` (three PNGs, `double_Na_cycle.csv`). The numbers below were recomputed from raw pw.x energies.
 
 ## 1. Two Na neighbours of one vacancy (host m02, V_I(+) at I127 bridging Pb124 and Pb136)

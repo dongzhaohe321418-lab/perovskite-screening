@@ -1,0 +1,6 @@
+reproduction of E's block 4 (unshifted): 493 rows compared, 0 differ; far-bias allowance held at 2.15618 meV (feasible [2.15533, 2.15702])
+any class changed: {'primary': True, 'variant1_atm': True, 'variant2_zero': True}
+primary {'Sr': (-2.19, 'repels'), 'Cl': (-9.31, 'not resolved'), 'Cs': (-1.58, 'not resolved'), 'GA': (1.83, 'no class (A1-tier control failed: C4)')}
+variant1_atm {'Sr': (-2.04, 'repels'), 'Cl': (-9.17, 'not resolved'), 'Cs': (0.24, 'not resolved'), 'GA': (1.46, 'no class (A1-tier control failed: C4)')}
+variant2_zero {'Sr': (-3.21, 'repels'), 'Cl': (-4.65, 'not resolved'), 'Cs': (18.92, 'not resolved'), 'GA': (1.52, 'no class (A1-tier control failed: C4)')}
+written: <home>/d3bj_stage1.json

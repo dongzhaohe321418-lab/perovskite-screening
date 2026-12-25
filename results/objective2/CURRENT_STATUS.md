@@ -1,6 +1,22 @@
 # Objective 2 — CURRENT STATUS (canonical index)
 
-**3 December 2026.** The [dopant–vacancy experiments](defect-transport-2026-12/) cover four-host Na/Sr/Bi association, second-shell Sr migration, the double-Na energy cycle and the transport model. The snapshot includes three reviewed figures, thirteen QE batches and the proposed Na/Bi direct relaxations.
+**Updated 2026-12-25. The current state of Objective 2, in five lines.** Details, scope and sources: `../../RESULTS_INDEX.md`, Q1
+and Q5 to Q9.
+
+1. **Binding.** Na on Pb attracts the iodide vacancy; Sr and Bi repel it, in all four hosts tested. Sr also repels in the
+   eight-host evaluation. Na is assumed
+   to sit on Pb; this has not been tested. Fixed-geometry DFT; only one first-shell Sr quartet has been relaxed.
+2. **Barriers outside the first shell.** Sr shifts them by less than 7 meV in every tested hop; the sign is not established.
+3. **Transport.** Trapping by Na is undone when more than about 3 to 5 % of its charge is compensated by iodide vacancies (1 %
+   random Na on Pb, assumed native contents of 1 to 5 × 10⁻⁵ per formula unit; the limit rises with the native content).
+4. **The 108-path headline below is MACE level only.** At DFT level GA stays inside the ±59.5 meV band and Sr misses it by 0.3 meV
+   (`dopant_shell/WP2B_RESULT.md` §3).
+5. **Prepared, not run when added:** 21 single points for the two-Na energy in three more hosts, and 16 cells for Na and Bi in m30
+   (`defect-transport-2026-12/prepared-runs/`).
+
+Data: [3 December snapshot](defect-transport-2026-12/) · [corrected figures, 25 December](defect-transport-2026-12/figures-2026-12-25/).
+
+*The rest of this file is the record of July to November 2026.*
 
 **Updated 2026-07-28. This file names the authoritative result for each question;
 anything it does not name is historical.**
@@ -22,7 +38,7 @@ kept as written.)*
 ## Headline — 108-path merged corpus
 
 **Both additives are equivalent to no effect at the 10x rate scale by the confidence-interval
-test.**
+test.** *(MACE level only. Not established for Sr at DFT level; see line 4 above. Note of 2026-12-25.)*
 
 | | GA | Sr |
 |---|---|---|

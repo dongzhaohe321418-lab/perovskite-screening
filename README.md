@@ -1,13 +1,16 @@
 # Perovskite screening — γ-CsPbI₃ / FA-perovskite iodine-vacancy migration
 
 **This README is a navigation page only. Results live in the files it links; nothing here is a
-result. Last restructured 2026-07-28.**
+result. Last restructured 2026-07-28; brought up to date 2026-12-25.**
 
 ## Where to look
 
 | you want | go to |
 |---|---|
-| December 2026 dopant results, three main figures and raw calculations | [Research snapshot](results/objective2/defect-transport-2026-12/) |
+| Latest dopant–vacancy figures (corrected 25 December 2026) | [Figures, captions and scripts](results/objective2/defect-transport-2026-12/figures-2026-12-25/) |
+| Dopant–vacancy data, raw QE batches and methods (December 2026) | [Research snapshot](results/objective2/defect-transport-2026-12/) |
+| DFT runs prepared next, with their reading rules | [Prepared runs](results/objective2/defect-transport-2026-12/prepared-runs/) |
+| Pre-registered eight-host evaluation (November 2026) | [`results/objective2/s2/S2B_RESULT.md`](results/objective2/s2/S2B_RESULT.md) |
 | **Every current scientific conclusion** (one row per question) | [`RESULTS_INDEX.md`](RESULTS_INDEX.md) |
 | Objective 2 (GA/Sr additive screening) canonical status | [`results/objective2/CURRENT_STATUS.md`](results/objective2/CURRENT_STATUS.md) |
 | Objective 1 (charge-state migration) status — barriers EXTRACTED 2026-08-05 | [`results/objective1/dft/charge_relaxed/CHARGE_STATE_ANCHOR.md`](results/objective1/dft/charge_relaxed/CHARGE_STATE_ANCHOR.md) + [`results/objective1/dft/charge_relaxed/barrier_extraction_record.json`](results/objective1/dft/charge_relaxed/barrier_extraction_record.json) · entry gate (passed): [`results/objective1/dft/charge_relaxed/Q0_NEB_GATE.md`](results/objective1/dft/charge_relaxed/Q0_NEB_GATE.md) |
@@ -37,9 +40,11 @@ the Q0 NEB gate file, which is the pre-launch entry gate. The current status aut
    (bare PBE+D3, FNV residual pending). The two are indistinguishable at this level and the
    Tyagi ordering is NOT reproduced. See
    `results/objective1/dft/charge_relaxed/CHARGE_STATE_ANCHOR.md`.)*
-2. **Objective 2 — additive screening (MACE, active).** Do GA⁺ or Sr²⁺ change the iodine-vacancy
-   migration barrier at the 10×-rate scale? Answer so far: both practically equivalent to no
-   effect (108 paths, 36 hosts). `results/objective2/CURRENT_STATUS.md`.
+2. **Objective 2 — dopants and the iodide vacancy (DFT with interatomic potentials, active).** Which substituents attract or
+   repel the vacancy, do they change its migration barrier, and can they lower the number of mobile vacancies? Current answers with
+   their limits: `RESULTS_INDEX.md`, Q1 and Q5 to Q9. *(Rewritten 2026-12-25. This item covered only the MACE screening of GA⁺ and
+   Sr²⁺ barriers and called both "practically equivalent to no effect". That holds at MACE level; at DFT level it is not
+   established for Sr.)*
 3. **`xrd/` — INDEPENDENT sub-project** (experimental XRD passivator screen). It shares no
    evidence chain with Objectives 1–2. Its own `xrd/README.md` applies; nothing there supports
    or is supported by the migration-barrier work.

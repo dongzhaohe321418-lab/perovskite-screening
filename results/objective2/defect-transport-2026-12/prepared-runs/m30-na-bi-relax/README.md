@@ -1,6 +1,7 @@
 # DFT relaxation of Na and Bi on Pb in host m30
 
-Nothing here has been run in DFT unless an `outputs/` folder is present.
+Nothing here has been run in DFT unless an `outputs/` folder is present. This is the current relaxation plan (eight runs, at most one
+spare); it replaces the nine-structure plan of 3 December. Na on the Pb site is an assumption that has not been tested.
 
 **Cells.** Na or Bi on Pb136 (first shell of the vacancy, 3.19 Å in the unrelaxed host) or Pb76 (far, 11.9 Å), each without and
 with the vacancy V_I(+) at I127: eight relaxations. Vacancy-free / vacancy cells carry charge −1 / 0 (Na) and +1 / +2 (Bi).

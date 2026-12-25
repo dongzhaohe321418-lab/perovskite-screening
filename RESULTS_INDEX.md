@@ -1,9 +1,12 @@
 # RESULTS_INDEX — every scientific question, its current answer, and where the evidence is
 
-**3 December 2026.** The [dopant–vacancy experiments](results/objective2/defect-transport-2026-12/) cover four-host Na/Sr/Bi association, second-shell Sr migration, the double-Na energy cycle and the transport model. The snapshot includes three reviewed figures, thirteen QE batches and the proposed Na/Bi direct relaxations.
+**Updated 25 December 2026.** Q1 carries a DFT-level restatement, and Q5 to Q9 cover the dopant–vacancy study (October to
+December 2026), which this index did not list by question before. Data and figures of the December work:
+[snapshot of 3 December](results/objective2/defect-transport-2026-12/) and
+[corrected figures of 25 December](results/objective2/defect-transport-2026-12/figures-2026-12-25/).
 
 **One row per question: current conclusion · scope · authoritative file · raw data · next step.**
-Anything not listed here is historical. Restructured 2026-07-28.
+Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 2026-12-25.
 
 ---
 
@@ -12,6 +15,11 @@ Anything not listed here is historical. Restructured 2026-07-28.
 - **Current conclusion:** both GA and Sr are **practically equivalent to no effect** at the
   10×-rate threshold (±59.5 meV). GA: n=11, +6.8 meV, CI [−25.0, +38.6], TOST p=0.0021.
   Sr: n=12, −4.3 meV, CI [−42.2, +33.6], TOST p=0.0042. No GA-vs-Sr ranking.
+- **At DFT level (added 2026-12-25; result of 2026-10-26): the MACE numbers above are downgraded.** On 9 of these hosts the
+  MACE and fixed-geometry DFT values of ΔE_a differ by 31.2 meV RMS, so the pre-registered transfer test failed (limit 20 meV).
+  Restated with DFT single points on the MACE paths: GA +11.9 meV, CI [−27.8, +51.6], inside ±59.5 meV; Sr +7.9 meV,
+  CI [−44.1, +59.8], **outside by 0.3 meV, so equivalence of Sr is not established at DFT level**. Provisional: no relaxed DFT
+  barrier exists. `results/objective2/dopant_shell/WP2B_RESULT.md`.
 - **Scope:** MACE-MP-0 level ONLY; 36-host disordered FA₁₉Cs₁ ensemble; pure asymmetric hops;
   equilibrium forward barriers. Not transferable to DFT, other compositions, or other mechanisms.
 - **Authoritative:** `results/objective2/CURRENT_STATUS.md` →
@@ -138,6 +146,82 @@ Anything not listed here is historical. Restructured 2026-07-28.
   in `results/objective2/analysis/ANALYSIS_objective2.md`.)*
 - **Raw data:** `results/fa_host/pool_v3_harmonised/*.extxyz` + HOST_MANIFEST.json
 - **Next:** none; the manifest is the single ledger.
+
+## Q5. Which substituents on Pb attract or repel the iodide vacancy? (Objective 2, dopant–vacancy study)
+
+- **Current conclusion:** Na attracts V_I⁺ (−132 meV, 95 % CI [−165, −98]); Sr (+138 meV, [+96, +180]) and Bi (+209 meV,
+  [+159, +259]) repel it. The signs hold in all four hosts. The order of Sr and Bi is not resolved.
+  **This is for Na on the Pb site, which is assumed and has not been tested.** Interstitial Na⁺ repelled the vacancy in one
+  exploratory test (+304 meV, near minus far, m02, unrelaxed DFT forces up to 0.8 eV/Å).
+- **Eight production hosts, pre-registered evaluation (2026-11-24):** Sr repels, +123.7 meV [60.4, 186.9]; one host (m06) was an
+  unfinished formamidinium turn, and with that host repaired (post hoc) the mean is +141.2 meV [118.8, 163.6]. Cl, Cs and GA show
+  no resolved effect: Cl +1.0 [−20.1, +21.9], Cs −21.4 [−60.0, +17.3], GA −13.2 [−28.0, +1.6] meV (GA failed a control).
+- **Dispersion (D3) test:** "Sr repels" holds in all three variants. **The class of Cl does not:** "no interaction beyond k_BT"
+  becomes "not resolved" in all three.
+- **After DFT relaxation:** one first-shell Sr quartet (m30) keeps its repulsion, +132.3 meV against +120.5 meV at fixed geometry.
+  Na and Bi have not been relaxed.
+- **Twelve substituents, one host (m02), exploratory:** acceptors attract (Ag, Tl, Na, K), donors repel (Sb, Bi, Y, La), neutral
+  ones go either way (Sn −57, Ca +52, Sr +155, Ba +195 meV). Two simple models failed a blind test (RMS error 212 and 169 meV), so
+  this is a description, not a predictive rule.
+- **Scope:** PBE single points on MACE-MP-0 geometries, 233-atom FA₁₉Cs₁Pb₂₀I₆₀ cells, first shell relative to far sites; the
+  relaxation error is not bounded.
+- **Authoritative:** `results/objective2/defect-transport-2026-12/figures-2026-12-25/README.md` (Figure 1) ·
+  `results/objective2/s2/S2B_RESULT.md` · `results/objective2/s2/S3A_HINGE_RESULT.md` ·
+  `results/objective2/s2/d3bj_sensitivity/D3BJ_SENSITIVITY_STAGE1.md` ·
+  `results/objective2/defect-transport-2026-12/science/m06_repair/m06_repair_reading.json` ·
+  `results/objective2/defect-transport-2026-12/dft-readings/matrix_m02_table.csv`
+- **Raw data:** `results/objective2/defect-transport-2026-12/qe/` (thirteen batches). Host, vacancy and Sr outputs of m12, m16 and
+  m26 behind the four-host values are not public; only their energies are (`dft-readings/batch8_readings.json`). The 544 single points of the eight-host
+  campaign are in a private archive; their manifest hash is in `results/objective2/s2/C3B_NOTE.md`.
+- **Next:** a check of which site Na occupies; DFT relaxation of Na and Bi in m30; inputs in
+  `results/objective2/defect-transport-2026-12/prepared-runs/m30-na-bi-relax/`.
+
+## Q6. Does Sr change the migration barrier outside its first shell?
+
+- **Current conclusion:** no tested shift exceeds 7 meV (k_BT = 26 meV at 300 K). The sign is not established. The converged DFT
+  bands of one hop give 413.2 meV without Sr and 406.7 meV with Sr in the second shell.
+- **Scope:** four hops in three hosts, DFT single points on ORB bands with free formamidinium, plus two fixed-formamidinium tests
+  and one converged NEB (0.05 eV/Å). The far position is only about 10 Å from the hop.
+- **Authoritative:** `results/objective2/defect-transport-2026-12/figures-2026-12-25/README.md` (Figure 2)
+- **Raw data:** `results/objective2/defect-transport-2026-12/qe/` (b3, b5, b7, m00-converged-NEB)
+- **Next:** none scheduled.
+
+## Q7. Can Na on Pb lower the number of mobile iodide vacancies?
+
+- **Current conclusion:** only if few of its charges are compensated by iodide vacancies. For 1 % random Na the free vacancy
+  content exceeds the native one once 3.3 % (native 10⁻⁵ per formula unit) or 4.6 % (5 × 10⁻⁵) of the Na charge is compensated by
+  vacancies, and up to about 9 % within the uncertainty of the single-Na energy. If Na rearranges near 400 K the limit is about 3 to
+  32 %.
+- **Scope:** a site model at 300 K for Na on the Pb site, which is assumed and not tested. The native contents are assumed too, and
+  the limit rises with them: about 16 % at 3.9 × 10⁻⁴ and 40 % at 1.2 × 10⁻³ per formula unit. The energy between two Na (−502 meV relative to far sites)
+  comes from one host and one site pair. Na mobility is unknown.
+- **Authoritative:** `results/objective2/defect-transport-2026-12/figures-2026-12-25/README.md` (Figure 3), which supersedes the
+  thresholds of 3 December in `results/objective2/defect-transport-2026-12/main-figures/`.
+- **Raw data:** `results/objective2/defect-transport-2026-12/qe/` (b4, b6) and
+  `results/objective2/defect-transport-2026-12/figures-2026-12-25/na_threshold_model.py`
+- **Next:** the two-Na energy in hosts m12, m16 and m26; inputs and reading rules in
+  `results/objective2/defect-transport-2026-12/prepared-runs/na-pair-hosts/`.
+
+## Q8. Can fine-tuning MACE on DFT data replace DFT here? (methodology)
+
+- **Current conclusion:** no. Fine-tuning lowered the force error about five-fold (validation host, 79.8 to 15.6 meV/Å) but removed most of the Sr repulsion (+11.6 meV
+  against +129.4 meV in DFT at the m30 site). None of the re-tests V1 to V6 reached low force errors and kept the repulsion. No
+  fine-tuned model is adopted.
+- **Scope:** MACE-MP-0 medium, one training set; validation and held-out hosts as listed in the notes. The cause is not identified.
+- **Authoritative:** `results/objective2/dopant_shell/WP3_RESULT.md` ·
+  `results/objective2/dopant_shell/wp3_retests/` (`WP3_RETESTS.md`, `WP3_RETESTS_V4V5.md`, `WP3_RETESTS_V6.md`)
+- **Raw data:** `results/objective2/dopant_shell/wp3/`
+- **Next:** none scheduled.
+
+## Q9. Which untrained potentials reproduce these binding energies? (methodology)
+
+- **Current conclusion:** of 14 potentials, the two ORB v3 conservative models come closest for first-shell binding relative to far
+  sites (RMSE 8.9 and 9.5 meV); MACE-MP-0, which made the geometries, has 36.0 meV. All 14 rank Sr as the most repulsive of Sr, Cl,
+  Cs and GA by more than 50 meV.
+- **Scope:** post hoc; 544 fixed geometries, all stationary points of MACE-MP-0; no thermal configurations.
+- **Authoritative:** `results/objective2/defect-transport-2026-12/science/mlip-benchmark/MLIP_ZEROSHOT_BENCHMARK.md`
+- **Raw data:** `results/objective2/defect-transport-2026-12/science/mlip-benchmark/` (per-cell and per-quartet tables)
+- **Next:** none scheduled.
 
 ## Historical (retained, superseded, do not cite as current)
 

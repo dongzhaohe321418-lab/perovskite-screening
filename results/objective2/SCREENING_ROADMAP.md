@@ -542,3 +542,19 @@ kept with the private c3b archive until the S2b result note.
 4. **V6 ended** on 2026-11-24 at 23:01 UTC after 100 epochs. By its pre-specified reading it is "under-trained"
    (`dopant_shell/wp3_retests/WP3_RETESTS_V6.md`); no further fine-tuning arm follows from it. Node work ended at
    23:17 UTC.
+
+## Update 2026-12-25 — results since 26 November, corrected figures, next runs
+
+An index. Numbers and limits are in the files named.
+
+1. **Charged substituents.** Na, Sr and Bi in four hosts, twelve substituents in m02, pairs of substituents, the cut-off test and the
+   iodide-interstitial pilot (pilot only, no conclusion): `defect-transport-2026-12/` (published 3 December).
+2. **The three follow-ups that `s2/S2B_RESULT.md` section 12 announced are done:** the hinge read (`s2/S3A_HINGE_RESULT.md`), the
+   diagnosis and repair of host m06 (`s2/m06/`, `defect-transport-2026-12/science/m06_repair/`), and stage 1 of the D3 sensitivity
+   study (`s2/d3bj_sensitivity/`, finished 26 November, added here today). Under D3 the class of Cl changes to "not resolved"; "Sr
+   repels" holds. Stage 2 of that study has not been run.
+3. **Figures corrected** (`defect-transport-2026-12/figures-2026-12-25/`). The Na compensation threshold of 3 December is superseded.
+4. **Next DFT runs** (`defect-transport-2026-12/prepared-runs/`): two Na beside one vacancy in m12, m16 and m26, with reading rules
+   fixed before any run; then Na and Bi in m30, relaxed and at fixed geometry. No result existed when this entry was written.
+   All of them put Na on the Pb site, which has not been tested; that check comes before the Na relaxations.
+5. **No fine-tuned potential is adopted**, and none of the re-tests changes that.

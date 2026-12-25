@@ -1,0 +1,1 @@
+13 cells repeated; largest |difference| of E_D3 = 0.000e+00 hartree = 0.000e+00 meV

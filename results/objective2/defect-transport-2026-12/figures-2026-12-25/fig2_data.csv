@@ -1,0 +1,18 @@
+series,hop,Sr_position,barrier_shift_meV
+"free FA, DFT on ORB band",m00p0,nearest,43.18
+"free FA, DFT on ORB band",m01p0,nearest,-14.34
+"free FA, DFT on ORB band",m02p0,nearest,-10.96
+"free FA, DFT on ORB band",m02p1,nearest,35.85
+"free FA, DFT on ORB band",m00p0,second shell,-6.54
+"free FA, DFT on ORB band",m01p0,second shell,3.42
+"free FA, DFT on ORB band",m02p0,second shell,-3.04
+"free FA, DFT on ORB band",m02p1,second shell,0.19
+"free FA, DFT on ORB band",m00p0,far,2.85
+"free FA, DFT on ORB band",m01p0,far,5.69
+"free FA, DFT on ORB band",m02p0,far,2.23
+"free FA, DFT on ORB band",m02p1,far,4.77
+"fixed FA, DFT on MACE band",m00p0,second shell,6.27
+"fixed FA, DFT on MACE band",m01p0,second shell,4.63
+"fixed FA, DFT on MACE band",m00p0,far,2.76
+"fixed FA, DFT on MACE band",m01p0,far,2.58
+converged DFT NEB,m00p0,second shell,-6.51
