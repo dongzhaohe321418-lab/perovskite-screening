@@ -46,6 +46,13 @@ to −0.7), but +3.5 and +2.1 meV with FA fixed. With the two m02 hops averaged 
 supported claim is a size: no tested shift outside the first shell exceeds 7 meV, against k_BT = 26 meV at 300 K. It should not be
 written as "barriers are unchanged". The ORB bands are not converged DFT saddles, and the runs at 0.02 eV/Å did not converge.
 
+**Open question (added later on 25 December): were these barrier tops true saddle points?** A check with a learned potential only
+says no. The tops of the four Sr-free hops had about 7 to 15 downhill directions besides the hop itself, nearly all rotations of FA. After
+converging to true saddles, the barriers of these hops in the potential fell by 35 to 196 meV (from 438, 277, 324 and 361 to 242,
+221, 289 and 325 meV). DFT has not checked this, and the files of the check are not in this repository yet. If it holds, the
+absolute barriers here, including 413.2 and 406.7 meV, are probably too high. The Sr shifts compare matched structures, so they may
+survive, but they need to be recomputed at true saddles. The numbers above are unchanged.
+
 ## Figure 3. Vacancies that compensate Na can undo the trapping
 
 ![Na and vacancies](fig3_na_vacancies.png)

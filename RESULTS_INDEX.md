@@ -182,9 +182,12 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
   bands of one hop give 413.2 meV without Sr and 406.7 meV with Sr in the second shell.
 - **Scope:** four hops in three hosts, DFT single points on ORB bands with free formamidinium, plus two fixed-formamidinium tests
   and one converged NEB (0.05 eV/Å). The far position is only about 10 Å from the hop.
+- **Open question (2026-12-25):** a check with a learned potential only found that the barrier tops of the four Sr-free hops were not
+  true saddle points, because FA could still rotate. The absolute barriers are therefore probably too high, and the Sr shifts need
+  rechecking at true saddles. DFT has not checked this; the numbers are left as they are.
 - **Authoritative:** `results/objective2/defect-transport-2026-12/figures-2026-12-25/README.md` (Figure 2)
 - **Raw data:** `results/objective2/defect-transport-2026-12/qe/` (b3, b5, b7, m00-converged-NEB)
-- **Next:** none scheduled.
+- **Next:** a DFT check of the barriers and Sr shifts at true saddle points (being prepared).
 
 ## Q7. Can Na on Pb lower the number of mobile iodide vacancies?
 

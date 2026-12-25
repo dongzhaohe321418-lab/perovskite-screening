@@ -7,6 +7,8 @@ and Q5 to Q9.
    eight-host evaluation. Na is assumed
    to sit on Pb; this has not been tested. Fixed-geometry DFT; only one first-shell Sr quartet has been relaxed.
 2. **Barriers outside the first shell.** Sr shifts them by less than 7 meV in every tested hop; the sign is not established.
+   Open question: the barrier tops may not be true saddle points (learned potential only, not checked in DFT), so the absolute
+   barriers are probably too high and the shifts need rechecking.
 3. **Transport.** Trapping by Na is undone when more than about 3 to 5 % of its charge is compensated by iodide vacancies (1 %
    random Na on Pb, assumed native contents of 1 to 5 × 10⁻⁵ per formula unit; the limit rises with the native content).
 4. **The 108-path headline below is MACE level only.** At DFT level GA stays inside the ±59.5 meV band and Sr misses it by 0.3 meV
