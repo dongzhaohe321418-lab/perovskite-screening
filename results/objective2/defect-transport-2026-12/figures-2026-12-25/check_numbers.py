@@ -6,7 +6,7 @@ From raw pw.x and neb.x outputs (../qe/): the two-substituent energies in m02, t
 (Pb124, Pb136), the barrier shifts and the converged NEB. The four-host binding table is read from
 ../dft-readings/batch8_readings.json, because the raw single points of the hosts, vacancy cells and Sr cells of m12, m16 and
 m26 are in the private c3b archive."""
-import csv, gzip, io, json, os, re, tarfile
+import csv, gzip, io, json, os, re, sys, tarfile
 import numpy as np
 from scipy import stats
 
@@ -80,4 +80,9 @@ close('NEB barrier without Sr', neb['host'], 413.2); close('NEB barrier with sec
 d = np.array([K[p, 'S2'] - K[p, 'F'] for p in P])
 for n, v, x in zip(('mean', 'low', 'high'), ci(d), (-5.4, -10.1, -.7)): close(f'second shell minus far, 4 hops, {n}', v, x)
 for n, v, x in zip(('mean', 'low', 'high'), ci([d[0], d[1], d[2:].mean()]), (-5.5, -14.5, 3.4)): close(f'second shell minus far, 3 hosts, {n}', v, x)
+# Figure 3c. Importing the model prints its table; CS_WORKDIR keeps it from redrawing the figure.
+os.chdir(HERE); os.environ.setdefault('CS_WORKDIR', HERE); sys.path.insert(0, HERE); import na_threshold_model as M
+for r in csv.DictReader(open(f'{HERE}/fig3_threshold_vs_native.csv')):
+    v = float(r['native_cm3']) * M.VOL if 'device' in r['source_of_content'] else float(r['native_per_fu'])
+    close(f"Fig 3c threshold at {r['native_per_fu']}", M.threshold(v), float(r['threshold_percent']), .01)
 print('all numbers reproduced')

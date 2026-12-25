@@ -1,0 +1,7 @@
+native_per_fu,native_cm3,source_of_content,threshold_percent,threshold_E1_-98,threshold_E1_-165,threshold_pair_like_one_Na,free_over_native_no_compensation,approx_3c_plus_2v0exp
+1e-05,3.6e+16,assumed,3.33,3.08,4.21,0.33,3.8e-05,3.33
+5e-05,1.8e+17,assumed,4.65,3.45,8.98,1.66,4.4e-05,4.64
+0.0001,3.6e+17,grid,6.29,3.9,14.85,3.3,5.5e-05,6.27
+0.0002,7.2e+17,grid,9.54,4.8,26.23,6.57,0.00011,9.54
+0.000387,1.4e+18,aged MAPbI3 device,15.51,6.47,46.33,12.57,0.052,15.65
+0.00122,4.4e+18,aged triple-cation device,40.62,13.76,not reached,37.81,0.18,42.75

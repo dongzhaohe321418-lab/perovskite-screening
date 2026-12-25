@@ -193,7 +193,8 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
   vacancies, and up to about 9 % within the uncertainty of the single-Na energy. If Na rearranges near 400 K the limit is about 3 to
   32 %.
 - **Scope:** a site model at 300 K for Na on the Pb site, which is assumed and not tested. The native contents are assumed too, and
-  the limit rises with them: about 16 % at 3.9 × 10⁻⁴ and 40 % at 1.2 × 10⁻³ per formula unit. The energy between two Na (−502 meV relative to far sites)
+  the limit rises with them: about 16 % at 3.9 × 10⁻⁴ and 41 % at 1.2 × 10⁻³ per formula unit, the ion densities reported for two
+  aged devices (arXiv:2508.19403) if all those ions were iodide vacancies. The energy between two Na (−502 meV relative to far sites)
   comes from one host and one site pair. Na mobility is unknown.
 - **Authoritative:** `results/objective2/defect-transport-2026-12/figures-2026-12-25/README.md` (Figure 3), which supersedes the
   thresholds of 3 December in `results/objective2/defect-transport-2026-12/main-figures/`.

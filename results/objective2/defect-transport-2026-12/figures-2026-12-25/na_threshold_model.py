@@ -1,4 +1,4 @@
-"""Compensation thresholds for Na on Pb, and Figure 3 (25 December 2026).
+"""Compensation thresholds for Na on Pb, and Figure 3 (25 December 2026, revised with panel c). Na is assumed to sit on Pb.
 Threshold: share (%) of the Na charge compensated by iodide vacancies at which the free vacancies (sites without a Na
 neighbour, 300 K) reach the native content v0. All energies in meV. Usage: python na_threshold_model.py [cache folder]
 The Coulomb lattice takes about 3 min; its result is kept in <cache folder>/coulomb_thresholds.json."""
@@ -63,11 +63,14 @@ if 'panel_letter' not in globals():
     def panel_letter(ax,l,dx=-.18,dy=1.02): ax.text(dx,dy,l,transform=ax.transAxes,fontweight='bold')
 
 import matplotlib.pyplot as plt
-plt.rcParams.update({'font.size':7.5,'axes.labelsize':8,'axes.titlesize':8,'xtick.labelsize':7,'ytick.labelsize':7,'legend.fontsize':6.5,'legend.frameon':False,'axes.linewidth':.7,'axes.spines.top':False,'axes.spines.right':False})
 from matplotlib.lines import Line2D
 CN,CB,G='#0072B2','#C45100','#6B6B6B'
+plt.rcParams.update({'font.size':7.5,'axes.labelsize':8,'axes.titlesize':8,'xtick.labelsize':7,'ytick.labelsize':7,'legend.fontsize':6.5,'legend.frameon':False,'axes.linewidth':.7,'axes.spines.top':False,'axes.spines.right':False})
+VOL=276.17e-24  # cm3 per formula unit, host m02
+# total mobile-ion densities (cm-3) from arXiv:2508.19403, Table 1, read as if all ions were iodide vacancies
+MEAS=[(1.8e17,'fresh devices','left',1.06),(1.4e18,'aged MAPbI$_3$','center',.93),(4.4e18,'aged triple\ncation','center',1.12)]
 def fig3():
-    fig=plt.figure(figsize=(6.9,6.6),layout='constrained'); gs=fig.add_gridspec(2,2,height_ratios=[1,1.05]); a,b,c=fig.add_subplot(gs[0,0]),fig.add_subplot(gs[0,1]),fig.add_subplot(gs[1,:])
+    fig=plt.figure(figsize=(6.9,8.9),layout='constrained'); gs=fig.add_gridspec(3,2,height_ratios=[1,.95,1.1]); a,b,n,c=fig.add_subplot(gs[0,0]),fig.add_subplot(gs[0,1]),fig.add_subplot(gs[1,:]),fig.add_subplot(gs[2,:])
     v=np.logspace(-6,-2,200)
     for e2,cc,ls,l in [(E2,CN,'-','DFT pair energy (\u2212502 meV)'),(2*E1,CB,'--','twice the single value (\u2212264 meV)'),(E1,G,':','same as one Na (\u2212132 meV)')]:
         a.plot(v,[x/occ(x,rand(C0),(0,E1,e2))[0] for x in v],color=cc,ls=ls,lw=1.8,label=l)
@@ -82,6 +85,14 @@ def fig3():
     b.text(.012,2.2,'more free vacancies\nthan undoped',fontsize=7,va='bottom'); b.text(.012,.012,'fewer than undoped',fontsize=7,va='bottom')
     b.legend(handles=[Line2D([],[],color=CN,lw=1.8,label='DFT pair energy'),Line2D([],[],color='#8C8C8C',lw=1.1,label='same as one Na'),Line2D([],[],color='k',lw=1.1,label='native 10$^{-5}$'),Line2D([],[],color='k',lw=1.1,ls='--',label='native 5\u00d710$^{-5}$')],loc='lower right',fontsize=7,handlelength=1.8)
     b.set_xlabel('Na charge compensated by V$_\\mathrm{I}^{+}$ (%)'); b.set_ylabel('Free vacancies / native content')
+    x=np.logspace(-6,-2.35,90); cap=lambda t:np.where(np.isnan(t),100,t); T=lambda e1,e2:cap(np.array([threshold(q,e1,e2) for q in x]))
+    n.fill_between(x,T(-98.2,-98.2-E1+E2),T(-165.3,-165.3-E1+E2),color='#CFE3F1',lw=0,label='same, one-Na energy \u221298 to \u2212165 meV')
+    n.plot(x,[threshold(q) for q in x],color=CN,lw=1.8,label='random Na, DFT energies'); n.plot(x,[threshold(q,E1,E1) for q in x],color='#8C8C8C',lw=1.1,label='pair traps like one Na')
+    for q,mk,cc in zip(V0,'os',('#222222','#00876C')): n.plot(q,threshold(q),mk,ms=5,color=cc,zorder=4)
+    for d,l,ha,dx in MEAS:
+        q=d*VOL; n.axvline(q,color='k',lw=.7,ls=(0,(2,2)),ymax=.80,zorder=1); n.text(q*dx,.2 if ha=='left' else 155,l,fontsize=7,ha=ha,va='center')
+    n.set(xscale='log',yscale='log',xlim=(1e-6,4.4e-3),ylim=(.1,300)); n.set_yticks([.1,1,10,100],['0.1','1','10','100']); n.legend(loc='upper left',fontsize=7)
+    n.set_xlabel('Native vacancies per formula unit'); n.set_ylabel('Threshold (% of Na charge)')
     y=0; yt=[]; 
     for r,(name,val,ok) in enumerate(rows):
         if r in (1,4,6): y+=.45
@@ -97,7 +108,7 @@ def fig3():
     c.axvspan(3.33,4.65,color='#EDEDED',lw=0,zorder=0); c.tick_params(axis='y',length=0)
     c.set_xlabel('Threshold: Na charge compensated by V$_\\mathrm{I}^{+}$ above which doping adds free vacancies (%)')
     fig.legend(handles=[Line2D([],[],marker='o',color='#222222',lw=1.6,ms=5,label='native 10$^{-5}$'),Line2D([],[],marker='s',color='#00876C',lw=1.6,ms=5,label='native 5\u00d710$^{-5}$'),Line2D([],[],marker='o',ls='',color=G,mfc='white',mew=1.1,ms=5,label='open: Na\u2013vacancy clusters should grow, not a prediction'),Line2D([],[],marker='>',ls='',color=G,mfc='white',mew=1.1,ms=5,label='not reached')],loc='outside lower center',ncols=4,fontsize=7,handletextpad=.4,columnspacing=1.4)
-    for ax,l,dx in ((a,'a',-.17),(b,'b',-.17),(c,'c',-.37)): panel_letter(ax,l,dx=dx)
+    for ax,l,dx in ((a,'a',-.17),(b,'b',-.17),(n,'c',-.075),(c,'d',-.37)): panel_letter(ax,l,dx=dx)
     return fig
 
-if __name__=='__main__' and 'CS_WORKDIR' not in os.environ: fig3().savefig("fig3_na_vacancies.png",dpi=300)
+if __name__=='__main__' and 'CS_WORKDIR' not in os.environ: fig3().savefig('fig3_na_vacancies.png',dpi=300)

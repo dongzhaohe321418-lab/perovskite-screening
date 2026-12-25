@@ -53,7 +53,10 @@ written as "barriers are unchanged". The ORB bands are not converged DFT saddles
 Site model at 300 K with 1 % Na on Pb. An iodide site has zero, one or two Na neighbours; "free" vacancies sit on sites with none.
 Energies: −131.8 meV beside one Na (Figure 1) and −501.8 meV between two Na (host m02 only, relative to far sites). (a) Total over
 free vacancies at fixed total content, random Na. (b) Free vacancies relative to the native content when a share of the Na charge
-is compensated by vacancies. (c) The threshold share above which doping adds free vacancies, with one assumption changed at a time.
+is compensated by vacancies. (c) The threshold share, above which
+doping adds free vacancies, against the native vacancy content; band: one-Na energy over its 95 % interval. Dotted lines: mobile-ion
+densities measured in fresh and aged devices ([arXiv:2508.19403](https://arxiv.org/abs/2508.19403), Table 1, a preprint), read as if
+every mobile ion were an iodide vacancy. (d) The threshold with one assumption changed at a time.
 Filled marks lie inside the range of the model; open marks lie outside it, because Na–vacancy clusters should grow.
 
 | 1 % Na | threshold, native 10⁻⁵ per formula unit | native 5 × 10⁻⁵ |
@@ -66,11 +69,20 @@ Filled marks lie inside the range of the model; open marks lie outside it, becau
 
 At 5 % random Na the thresholds are 15.3 and 16.7 %. All rows: [`fig3_thresholds.csv`](fig3_thresholds.csv).
 
+| native vacancies per formula unit | cm⁻³ | threshold, 1 % random Na | one-Na energy over its 95 % interval |
+|---|---|---|---|
+| 10⁻⁵ (assumed) | 3.6 × 10¹⁶ | 3.3 % | 3.1 to 4.2 % |
+| 5 × 10⁻⁵ (assumed; close to fresh devices) | 1.8 × 10¹⁷ | 4.6 % | 3.4 to 9.0 % |
+| 3.9 × 10⁻⁴ (aged MAPbI₃ device) | 1.4 × 10¹⁸ | 16 % | 6.5 to 46 % |
+| 1.2 × 10⁻³ (aged triple-cation device) | 4.4 × 10¹⁸ | 41 % | 14 % to not reached |
+
+These rows and two more: [`fig3_threshold_vs_native.csv`](fig3_threshold_vs_native.csv).
+
 **What it shows.** For random Na at 1 % and these two native contents, Na lowers the number of free vacancies only if more than about nine tenths of its charge is
 compensated by something other than iodide vacancies. If Na can rearrange near 400 K, the limit can be much higher.
 
 **What it assumes.** Na sits on the Pb site, which is not tested. The two native contents are assumed, not computed, and the threshold
-depends on them: the same model (random Na) gives about 16 % at 3.9 × 10⁻⁴ and 40 % at 1.2 × 10⁻³ per formula unit. The pair energy comes from one host and one site pair. How
+depends on them (panel c). The pair energy comes from one host and one site pair. How
 mobile Na is on the Pb site is unknown. Other compensating defects, larger clusters and the motion of trapped vacancies are left
 out. The model gives a condition; it does not say which case a film realises.
 
@@ -80,7 +92,7 @@ out. The model gives a condition; it does not say which case a film realises.
 |---|---|---|
 | 1 | means only | 95 % intervals; Sr–Bi order stated as unresolved |
 | 2 | m00 shown twice among the hops; no controls | m00 counted once; nearest-neighbour, far and fixed-FA cases added |
-| 3 | two assumed pair rules (equal to one Na, or twice one Na); compensation not in the curves | DFT pair energy, vacancy compensation, Na arrangement and long-range Coulomb field |
+| 3 | two assumed pair rules (equal to one Na, or twice one Na); compensation not in the curves | DFT pair energy, vacancy compensation, native content, Na arrangement and long-range Coulomb field |
 
 Withdrawn: the threshold of 0.4 to 2 % in section 3 of `../main-figures/Claude_Science_review.md` (it left out the vacancies held
 between two Na), the dilution factor of about 4.2 × 10⁴ (the consistent energies give 2.6 × 10⁴ at a total of 10⁻⁵ per
