@@ -1,0 +1,49 @@
+&CONTROL
+   calculation      = 'relax'
+   verbosity        = 'low'
+   tstress          = .true.
+   tprnfor          = .true.
+   outdir           = './tmp'
+   prefix           = 's7_bulk_CsI_exp'
+   disk_io          = 'low'
+   pseudo_dir = '/data/pseudo'
+   nstep            = 60
+   etot_conv_thr    = 1e-06
+   forc_conv_thr    = 1e-04
+/
+&SYSTEM
+   ecutwfc          = 50.0
+   ecutrho          = 400.0
+   occupations      = 'smearing'
+   degauss          = 0.005
+   smearing         = 'gaussian'
+   nspin            = 1
+   ntyp             = 2
+   nat              = 2
+   ibrav            = 0
+/
+&ELECTRONS
+   electron_maxstep = 200
+   conv_thr         = 1e-10
+   mixing_beta      = 0.3
+/
+&IONS
+/
+&CELL
+   press_conv_thr   = 0.2
+/
+ATOMIC_SPECIES
+Cs 132.90545196 Cs.pbe-spn-rrkjus_psl.1.0.0.UPF
+I 126.90447 I.pbe-n-rrkjus_psl.1.0.0.UPF
+
+K_POINTS automatic
+8 8 8 0 0 0
+
+CELL_PARAMETERS angstrom
+4.5670000000 0.0000000000 0.0000000000
+0.0000000000 4.5670000000 0.0000000000
+0.0000000000 0.0000000000 4.5670000000
+
+ATOMIC_POSITIONS crystal
+Cs 0.0000000000 0.0000000000 0.0000000000
+I 0.5000000000 0.5000000000 0.5000000000

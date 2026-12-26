@@ -1,0 +1,46 @@
+{
+ "m00p0": {
+  "host": "m00",
+  "hostfile": "pilot/sr-outer-shell-20261127/m00.extxyz",
+  "i": 1,
+  "j": 126,
+  "sites": {
+   "N": 0,
+   "S2": 196,
+   "F": 172
+  }
+ },
+ "m01p0": {
+  "host": "m01",
+  "hostfile": "pilot/sr-outer-shell-20261127/m01.extxyz",
+  "i": 2,
+  "j": 13,
+  "sites": {
+   "N": 0,
+   "S2": 124,
+   "F": 112
+  }
+ },
+ "m02p0": {
+  "host": "m02",
+  "hostfile": "hosts/m02.extxyz",
+  "i": 38,
+  "j": 53,
+  "sites": {
+   "N": 52,
+   "S2": 48,
+   "F": 172
+  }
+ },
+ "m02p1": {
+  "host": "m02",
+  "hostfile": "hosts/m02.extxyz",
+  "i": 221,
+  "j": 223,
+  "sites": {
+   "N": 220,
+   "S2": 124,
+   "F": 136
+  }
+ }
+}

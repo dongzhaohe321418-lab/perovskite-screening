@@ -1,0 +1,29 @@
+m00p0 host KRA +224.7 d -26.1 gKRA +1.8 gd -1.2 force rms [0.029 0.027 0.028]
+m00p0 Sr_S2 KRA +216.2 d -25.6 gKRA +1.5 gd -0.3 force rms [0.029 0.028 0.028]
+   shift dK -8.5 dd +0.5 gdK -0.3 dK_common -8.5 fwd -8.2 rev -8.7
+m00p0 Sr_F KRA +237.8 d -32.6 gKRA +1.0 gd +0.9 force rms [0.03  0.029 0.029]
+   shift dK +13.2 dd -6.5 gdK -0.8 dK_common +13.2 fwd +9.9 rev +16.4
+m01p0 host KRA +177.4 d -39.3 gKRA +7.1 gd -7.4 force rms [0.027 0.026 0.027]
+m01p0 Sr_S2 KRA +185.4 d -25.3 gKRA +5.6 gd -8.0 force rms [0.029 0.028 0.028]
+   shift dK +8.0 dd +13.9 gdK -1.5 dK_common +8.0 fwd +15.0 rev +1.1
+m01p0 Sr_F KRA +187.1 d -11.3 gKRA +8.0 gd -7.4 force rms [0.028 0.027 0.028]
+   shift dK +9.7 dd +27.9 gdK +0.9 dK_common +9.7 fwd +23.7 rev -4.2
+m02p0 host KRA +249.5 d +12.5 gKRA +4.0 gd +1.5 force rms [0.028 0.028 0.03 ]
+m02p0 Sr_S2 KRA +244.9 d -0.1 gKRA +3.7 gd +0.5 force rms [0.029 0.029 0.031]
+   shift dK -4.6 dd -12.6 gdK -0.3 dK_common -4.6 fwd -10.9 rev +1.6
+m02p0 Sr_F KRA +249.9 d +17.5 gKRA +4.1 gd +1.6 force rms [0.03  0.03  0.031]
+   shift dK +0.4 dd +5.0 gdK +0.0 dK_common +0.4 fwd +2.9 rev -2.1
+m02p1 host KRA +293.0 d -78.4 gKRA +1.7 gd +4.7 force rms [0.028 0.027 0.028]
+m02p1 Sr_S2 KRA +298.1 d -85.1 gKRA +2.0 gd +4.8 force rms [0.029 0.028 0.029]
+   shift dK +5.1 dd -6.7 gdK +0.3 dK_common +5.1 fwd +1.7 rev +8.4
+m02p1 Sr_F KRA +299.3 d -77.1 gKRA +1.7 gd +5.7 force rms [0.03  0.029 0.03 ]
+   shift dK +6.3 dd +1.4 gdK -0.0 dK_common +6.3 fwd +7.0 rev +5.6
+A1 m00p0 true saddle minus archived top -194.7
+m00p0 KRA with connected end points +225.0
+A1 m01p0 true saddle minus archived top -74.6
+A1 m02p0 true saddle minus archived top -21.3
+A1 m02p1 true saddle minus archived top -40.3
+m02p1 KRA with connected end points +290.2
+Rule 1 Sr S2 dKRA -0.0 [-12.4, +12.4] n=4 -> no shift that matters
+Rule 1 Sr F dKRA +7.4 [-1.2, +16.1] n=4 -> no shift that matters
+Rule 4 relaxation change of dKRA: mean 0.5, largest 1.5

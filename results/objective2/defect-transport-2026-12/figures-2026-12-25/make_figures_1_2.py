@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figures 1 and 2 from fig1_data.csv, fig2_data.csv and the converged NEB in ../qe/. usage: python make_figures_1_2.py
+"""Figure 1 and the superseded Figure 2 (old barrier tops) from fig1_data.csv, fig2_data.csv and the converged NEB in ../qe/. usage: python make_figures_1_2.py
 Figure 3 is drawn by na_threshold_model.py. The numbers are checked against the raw outputs by check_numbers.py."""
 import csv, io, os, tarfile
 import numpy as np
@@ -66,7 +66,7 @@ def fig2():
            Line2D([], [], color=GREY, marker='|', ms=5, label='mean, 95 % CI (filled points)')]
     fig.legend(handles=hd, loc='outside lower center', ncols=4, fontsize=7, handletextpad=.4, columnspacing=1.4)
     for ax, l, dx in ((a, 'a', -.55), (b, 'b', -.17), (c, 'c', -.24)): letter(ax, l, dx)
-    fig.savefig(os.path.join(HERE, 'fig2_sr_barriers.png'), dpi=300)
+    fig.savefig(os.path.join(HERE, 'fig2_sr_barriers_old_tops.png'), dpi=300)
 
 
 fig1(); fig2()

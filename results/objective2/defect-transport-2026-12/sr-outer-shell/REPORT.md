@@ -1,3 +1,5 @@
+> **Barriers superseded, 2026-12-26.** The band tops used here were not true saddle points. DFT at true saddles: [study 02](../../studies-2026-12/02-true-saddles/). Text below unchanged.
+
 # Sr substitution and an iodide hop outside the first coordination shell
 
 Moving Sr from the distant reference to the nearest B site outside both endpoint first shells shifted the symmetric barrier by +9.0 and -8.2 meV on the two locally relaxed paths. At the same geometries ORB gave +3.6 and +3.6 meV. These two paths give no evidence for a uniform outer-shell penalty of order 0.1 eV. The sign and prevalence of a smaller effect in the charged vacancy remain unresolved.

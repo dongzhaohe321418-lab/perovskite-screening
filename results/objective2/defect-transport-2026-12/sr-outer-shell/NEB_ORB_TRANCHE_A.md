@@ -1,3 +1,5 @@
+> **Barriers superseded, 2026-12-26.** The band tops used here were not true saddle points. DFT at true saddles: [study 02](../../studies-2026-12/02-true-saddles/). Text below unchanged.
+
 # Paired ORB NEB test of Sr beyond the first shell: tranche A (hosts m00 and m01)
 
 Prepared 27 November 2026, 19:00 UTC; file links and this sentence added at 21:10 UTC, numbers unchanged. Tranche B is in `NEB_ORB_TRANCHE_B.md` (private archive); it adds one finding that bears on section 4 here: a force of 0.005 eV/A is not a safe stopping point either (one end point fell a further 52 meV after passing it), whereas all 16 end points of this tranche changed by at most 1.3 meV between 0.005 and 0.002 eV/A. Every energy in this note is an ORB v3 number (a charge-blind machine-learned potential). They are potential-level numbers, not results about the material; the DFT single points prepared here are what can turn them into results.

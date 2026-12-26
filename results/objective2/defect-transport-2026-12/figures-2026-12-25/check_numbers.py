@@ -85,4 +85,11 @@ os.chdir(HERE); os.environ.setdefault('CS_WORKDIR', HERE); sys.path.insert(0, HE
 for r in csv.DictReader(open(f'{HERE}/fig3_threshold_vs_native.csv')):
     v = float(r['native_cm3']) * M.VOL if 'device' in r['source_of_content'] else float(r['native_per_fu'])
     close(f"Fig 3c threshold at {r['native_per_fu']}", M.threshold(v), float(r['threshold_percent']), .01)
+# Figure 3, thresholds by host. The pair energies themselves are recomputed by ../../studies-2026-12/01-two-na-pairs/check_pairs.py.
+P2 = {r['host']: r for r in csv.DictReader(open(f'{HERE}/fig3_pair_energies.csv')) if r['element'] == 'Na'}
+for r in csv.DictReader(open(f'{HERE}/fig3_thresholds_by_host.csv')):
+    if r['case'].startswith(('Random Na: pair', 'One-Na and pair')):
+        p = P2[r['host_or_end']]; e1 = M.E1 if r['case'].startswith('Random') else float(p['E_1_meV'])
+        for v0, k in ((1e-5, 'threshold_pct_native_1e-5'), (5e-5, 'threshold_pct_native_5e-5')):
+            close(f"Fig 3 {r['case']}, {r['host_or_end']}, native {v0}", M.threshold(v0, e1, float(p['E_2_meV'])), float(r[k]), .011)
 print('all numbers reproduced')

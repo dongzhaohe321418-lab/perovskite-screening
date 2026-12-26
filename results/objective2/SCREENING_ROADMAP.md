@@ -554,7 +554,26 @@ An index. Numbers and limits are in the files named.
    study (`s2/d3bj_sensitivity/`, finished 26 November, added here today). Under D3 the class of Cl changes to "not resolved"; "Sr
    repels" holds. Stage 2 of that study has not been run.
 3. **Figures corrected** (`defect-transport-2026-12/figures-2026-12-25/`). The Na compensation threshold of 3 December is superseded.
-4. **Next DFT runs** (`defect-transport-2026-12/prepared-runs/`): two Na beside one vacancy in m12, m16 and m26, with reading rules
+4. **Next DFT runs** (now in `studies-2026-12/01-two-na-pairs/` and `07-m30-relaxation/`): two Na beside one vacancy in m12, m16 and m26, with reading rules
    fixed before any run; then Na and Bi in m30, relaxed and at fixed geometry. No result existed when this entry was written.
    All of them put Na on the Pb site, which has not been tested; that check comes before the Na relaxations.
 5. **No fine-tuned potential is adopted**, and none of the re-tests changes that.
+
+## Update 2026-12-26 — nine follow-up studies
+
+One folder per question in `studies-2026-12/`; its README has the status table.
+
+1. **Two Na beside one vacancy (DFT, done).** The extra binding repeats in m12, m16 and m26 (−213, −206, −79 meV; m02 −225). m26 is much weaker,
+   so the Na threshold is a range over hosts.
+2. **True saddle points (DFT, Sr done).** The old barrier tops were not saddles; the four barriers fall from 414, 234, 269 and 325 to 225, 177, 250 and 293 meV. Sr outside its first
+   shell shifts them by less than 14 meV (before: 7).
+3. **Strain (DFT, done).** 1 % compression +40 meV, 1 % stretch −45 meV, four hops, strain equal in three directions.
+4. **Sr at 300 K (potential only).** +109 meV [57, 162]: still repels.
+5. **Blocking (lattice model).** A Pb-site dopant that closes its first shell slows vacancies by 2 % at 1 %.
+6. **Withdrawn:** the Ag value in m02 (−292.9 meV); Ag leaves the Pb site.
+7. **Site of Na (DFT): not settled.** On Pb: 52 to 99 % without dispersion, 50 % with it; the rest interstitial, which repels the vacancy. Na claims hold for Na on the Pb site only.
+8. **A fifth host (DFT, fixed geometry).** m30: Na −123, Bi +222 meV.
+9. **Queued in DFT:** 300 K frames, the Sr site, first Bi barriers, La/Y part 1, 12 cells to settle the site of Na, four Bi relaxations. On hold: four Na relaxations and nine dopants in m26.
+
+**Why this order.** At low doping, blocking alone cannot stabilise the material (item 5). The next candidates act on the whole lattice (strain) or on
+the number of vacancies (La, Y).

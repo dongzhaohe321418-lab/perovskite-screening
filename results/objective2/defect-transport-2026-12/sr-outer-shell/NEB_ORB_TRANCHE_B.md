@@ -1,3 +1,5 @@
+> **Barriers superseded, 2026-12-26.** The band tops used here were not true saddle points. DFT at true saddles: [study 02](../../studies-2026-12/02-true-saddles/). Text below unchanged.
+
 # Paired ORB NEB test of Sr beyond the first shell: tranche B (host m02, two hops)
 
 Prepared 27 November 2026, 21:05 UTC. Companion to [NEB_ORB_TRANCHE_A.md](NEB_ORB_TRANCHE_A.md); the method is the same and is repeated in section 2. Every energy in this note is an ORB v3 number (a charge-blind machine-learned potential). They are potential-level numbers, not results about the material.

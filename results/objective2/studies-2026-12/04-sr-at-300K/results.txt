@@ -1,0 +1,19 @@
+m02 frames 28 T 288 near (124, 135) empty-site census [(((124, 135),), 28)] pairs 60 I 59
+   near-far: cumulant 109.2 exp 125.9 mean gap only 141.9 | halves 132.6 107.8 | sigma near 80 far 68 | near sites [124.  95.] | SD over far sites 27 | FA axis turned: median 70, >45 deg 16 of 19
+m12 frames 28 T 280 near (124, 135) empty-site census [(((124, 135),), 28)] pairs 60 I 59
+   near-far: cumulant 155.8 exp 139.0 mean gap only 154.2 | halves 132.7 171.7 | sigma near 68 far 67 | near sites [119. 192.] | SD over far sites 35 | FA axis turned: median 55, >45 deg 10 of 19
+m16 frames 28 T 294 near (124, 135) empty-site census [(((124, 135),), 28)] pairs 60 I 59
+   near-far: cumulant 90.7 exp 111.4 mean gap only 142.9 | halves 65.5 118.6 | sigma near 88 far 71 | near sites [ 56. 125.] | SD over far sites 39 | FA axis turned: median 64, >45 deg 15 of 19
+m26 frames 28 T 284 near (124, 135) empty-site census [(((124, 135),), 28)] pairs 60 I 59
+   near-far: cumulant 81.6 exp 130.1 mean gap only 139.0 | halves 119.8 47.7 | sigma near 87 far 68 | near sites [ 35. 128.] | SD over far sites 41 | FA axis turned: median 77, >45 deg 16 of 19
+MEAN 109.3  95% t interval 56.8 to 161.9  (2kT = 51.7)
+m02 Sr 124 near n 13 T 287 swap free energy: forward -1096 Bennett -1056 reverse -1073 empty [(((124, 135),), 13)]
+m02 Sr 76 far n 13 T 293 swap free energy: forward -1230 Bennett -1192 reverse -1194 empty [(((124, 135),), 13)]
+m16 Sr 124 near n 13 T 300 swap free energy: forward -1176 Bennett -1091 reverse -1088 empty [(((124, 135),), 13)]
+m16 Sr 76 far n 13 T 292 swap free energy: forward -1227 Bennett -1198 reverse -1200 empty [(((124, 135),), 13)]
+m02 near minus far for this pair: forward 134 Bennett 137 reverse 120
+m16 near minus far for this pair: forward 51 Bennett 107 reverse 113
+m02 mean near-far gap mpa 144.5 omat 159.5 | per-frame RMS difference 15.7 | per-site r 0.992
+m12 mean near-far gap mpa 137.2 omat 150.5 | per-frame RMS difference 17.5 | per-site r 0.993
+m16 mean near-far gap mpa 128.7 omat 142.7 | per-frame RMS difference 14.5 | per-site r 0.994
+m26 mean near-far gap mpa 127.5 omat 138.7 | per-frame RMS difference 13.3 | per-site r 0.991

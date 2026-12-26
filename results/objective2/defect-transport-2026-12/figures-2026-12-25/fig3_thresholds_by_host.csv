@@ -1,0 +1,27 @@
+case,host_or_end,threshold_pct_native_1e-5,within_model_range_1e-5,threshold_pct_native_5e-5,within_model_range_5e-5
+Random Na: pair energy of each host,m02,3.33,True,4.65,True
+Random Na: pair energy of each host,m12,3.33,True,4.65,True
+Random Na: pair energy of each host,m16,3.32,True,4.65,True
+Random Na: pair energy of each host,m26,0.81,True,3.10,True
+One-Na and pair energy of each host,m02,3.42,True,5.11,True
+One-Na and pair energy of each host,m12,3.67,True,6.36,True
+One-Na and pair energy of each host,m16,3.40,True,5.03,True
+One-Na and pair energy of each host,m26,0.58,True,1.97,True
+Equal mix of the four hosts,,2.77,True,4.62,True
+Pair energy -264 meV (two single Na),,0.58,True,2.59,True
+One-Na energy -98 to -165 meV*,-98 meV,3.08,True,3.45,True
+One-Na energy -98 to -165 meV*,-165 meV,4.21,True,8.98,True
+"Long-range Coulomb, eps = 50*",,4.15,True,8.45,True
+"Long-range Coulomb, eps = 25*",,4.57,True,8.37,True
+"Na equilibrated at 500 K, each host",m02,2.80,True,8.13,True
+"Na equilibrated at 500 K, each host",m12,3.25,True,10.78,True
+"Na equilibrated at 500 K, each host",m16,3.38,True,8.33,True
+"Na equilibrated at 500 K, each host",m26,2.63,True,7.95,False
+"Na equilibrated at 400 K, each host",m02,13.40,False,38.71,False
+"Na equilibrated at 400 K, each host",m12,14.43,False,44.77,False
+"Na equilibrated at 400 K, each host",m16,15.31,False,38.18,False
+"Na equilibrated at 400 K, each host",m26,3.90,False,14.21,False
+"Na equilibrated at 300 K, each host",m02,not reached,False,not reached,False
+"Na equilibrated at 300 K, each host",m12,not reached,False,not reached,False
+"Na equilibrated at 300 K, each host",m16,not reached,False,not reached,False
+"Na equilibrated at 300 K, each host",m26,6.77,False,29.22,False
