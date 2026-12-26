@@ -11,7 +11,7 @@ change the number. *Lattice model*: a random-walk calculation with assumed energ
 | # | question | answer so far | evidence | status |
 |---|---|---|---|---|
 | [01](01-two-na-pairs/) | Do two Na hold a vacancy more strongly than two separate Na? | Yes in all four hosts, by 79 to 225 meV; how much depends on the host | DFT, fixed geometry | **done** |
-| [02](02-true-saddles/) | Does Sr shift the vacancy barrier at true saddle points? | By less than 14 meV beyond its first shell. The earlier absolute barriers were too high | DFT at saddles from the potential | Sr **done**; Bi queued |
+| [02](02-true-saddles/) | Do Sr and Bi shift the vacancy barrier at true saddle points? | Sr: by less than 14 meV beyond its first shell. Bi: undecided, single hops move by up to 49 meV. The earlier absolute barriers were too high | DFT at saddles from the potential | **done** beyond the first shell; at its edge potential only |
 | [03](03-barrier-vs-strain/) | Does strain change the barrier? | 1 % compression raises it by 40 meV, 1 % stretch lowers it by 45 meV. Squeezed only in its plane: about 15 to 18 meV per 1 % (estimate) | DFT at saddles from the potential | **done**, equal strain in three directions |
 | [04](04-sr-at-300K/) | Does Sr still repel the vacancy at 300 K? | Yes, +127 meV (95 % 110 to 143, eight hosts) | potential; energies checked by DFT in 4 of 8 hosts | **done** |
 | [05](05-dopant-coverage/) | How much can a dopant slow vacancies by blocking its neighbours? | About 2 % at 1 % dopant, 8 % at 5 % | lattice model | **done** |

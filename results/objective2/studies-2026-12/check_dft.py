@@ -21,7 +21,7 @@ def add(name, text, relaxed=False):
 
 for p in sorted(glob.glob(f'{HERE}/0[23467]-*/**/*.out.gz', recursive=True)):
     n = re.sub(r'(\.p1)?\.out\.gz$', '', os.path.basename(p)); add(n, gzip.open(p, 'rt', errors='replace').read(), 'bulk' in n)
-expected = 39 + 24 + 16 + 28 + 12 + 8
+expected = 39 + 27 + 24 + 16 + 28 + 12 + 8
 assert len(E) == expected, f'{len(E)} converged outputs, expected {expected}'
 for b in ('b1', 'b2', 'b4', 'b6', 'b8', 'b11'):
     with tarfile.open(f'{DT}/qe/{b}.tar.gz') as t:
@@ -62,15 +62,28 @@ for q, want in (('S2', (-.1, -20.6, 20.4)), ('F', (8.8, -3.6, 21.1))):
     check(f'{q}, 3 hosts, m02 averaged', interval([sr['m00p0', q], sr['m01p0', q], (sr['m02p0', q] + sr['m02p1', q]) / 2]), want)
 oneway = [E[f's8_{h}_Sr_{q}_ts'] - E[f's8_{h}_Sr_{q}_{x}'] - E[f's8_{h}_host_ts'] + E[f's8_{h}_host_{x}'] for h in HOPS for q in ('S2', 'F') for x in ('ini', 'fin')]
 check('largest change of a one-way barrier', max(map(abs, oneway)), 23.7)
+# Bi, against the host in the same FA state: a 'match' cell replaces a host point where an FA turned near Bi
+def matched(h, q):
+    p = [E.get(f's8_{h}_match_Bi_{q}_{x}', E[f's8_{h}_host_{x}']) for x in ('ini', 'ts', 'fin')]; return p[1] - (p[0] + p[2]) / 2, p
+
+
+bi = {(h, q): barrier(f's8_{h}_Bi_{q}') - matched(h, q)[0] for h in HOPS for q in ('S2', 'F')}
+check('shift by Bi, second shell', [bi[h, 'S2'] for h in HOPS], (17.0, -6.7, -3.5, 20.8)); check('shift by Bi, far', [bi[h, 'F'] for h in HOPS], (-46.8, 49.4, 3.0, 15.0))
+check('Bi, second shell, mean and 95 %, 4 hops', interval([bi[h, 'S2'] for h in HOPS]), (6.9, -15.4, 29.2)); check('Bi, far, mean and 95 %, 4 hops', interval([bi[h, 'F'] for h in HOPS]), (5.1, -58.2, 68.5))
+for q, want in (('S2', (6.3, -23.5, 36.2)), ('F', (3.9, -116, 124))):
+    check(f'Bi, {q}, 3 hosts, m02 averaged', interval([bi['m00p0', q], bi['m01p0', q], (bi['m02p0', q] + bi['m02p1', q]) / 2]), want, .06 if q == 'S2' else .51)
+tilt = [E[f's8_{h}_Bi_{q}_ts'] - E[f's8_{h}_Bi_{q}_{x}'] - matched(h, q)[1][1] + matched(h, q)[1][i] for h in HOPS for q in ('S2', 'F') for x, i in (('ini', 0), ('fin', 2))]; check('Bi, largest change of a one-way barrier', max(map(abs, tilt)), 99, .51)
+orb = {(r['hop'], r['position']): float(r['dKRA_matched_meV']) for r in csv.DictReader(open(f'{HERE}/02-true-saddles/true_saddle_orb.csv')) if r['dopant'] == 'Bi'}
+check('Bi, largest difference between potential and DFT', max(abs(orb[k] - bi[k]) for k in bi), 12.7, .06)
 path = f'{HERE}/02-true-saddles/true_saddle_dft.csv'
 if '--write' not in sys.argv:
     for r in csv.DictReader(open(path)):
-        h = r['hop']; got = (old[h], host[h], sr[h, 'S2'], sr[h, 'F']); assert np.allclose([float(v) for v in list(r.values())[1:]], got, atol=.006), (r, got)
+        h = r['hop']; got = (old[h], host[h], sr[h, 'S2'], sr[h, 'F'], bi[h, 'S2'], bi[h, 'F']); assert len(r) == 7 and np.allclose([float(v) for v in list(r.values())[1:]], got, atol=.006), (r, got)
     print('ok  true_saddle_dft.csv agrees with the outputs')
 else:
     with open(path, 'w', newline='') as f:
-        w = csv.writer(f, lineterminator='\n'); w.writerow(['hop', 'KRA_old_top_meV', 'KRA_true_saddle_meV', 'Sr_shift_second_shell_meV', 'Sr_shift_far_meV'])
-        for h in HOPS: w.writerow([h] + [f'{v:.2f}' for v in (old[h], host[h], sr[h, 'S2'], sr[h, 'F'])])
+        w = csv.writer(f, lineterminator='\n'); w.writerow(['hop', 'KRA_old_top_meV', 'KRA_true_saddle_meV', 'Sr_shift_second_shell_meV', 'Sr_shift_far_meV', 'Bi_shift_second_shell_meV', 'Bi_shift_far_meV'])
+        for h in HOPS: w.writerow([h] + [f'{v:.2f}' for v in (old[h], host[h], sr[h, 'S2'], sr[h, 'F'], bi[h, 'S2'], bi[h, 'F'])])
 
 print('\n03 barrier against strain (meV)')
 rows = {(r['hop'], int(r['strain_pct'])): float(r['KRA_dft']) for r in csv.DictReader(open(f'{HERE}/03-barrier-vs-strain/strain_dft.csv'))}

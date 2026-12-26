@@ -14,7 +14,7 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 | Q3 | V_I⁰ shows no thermally significant polaron; it looks like a conduction-band state | DFT, one distortion mode |
 | Q4 | The host pool meets its force targets; differences between hosts are large, so comparisons are paired by host | method |
 | Q5 | On the Pb site, Na attracts the vacancy; Sr and Bi repel it | DFT |
-| Q6 | Sr beyond its first shell shifts the symmetric barrier by less than 14 meV and one-way barriers by up to 24 meV, both below the thermal energy | DFT |
+| Q6 | Sr beyond its first shell shifts the symmetric barrier by less than 14 meV and one-way barriers by up to 24 meV, both below the thermal energy. For Bi the mean shift is undecided | DFT |
 | Q7 | Na helps only if vacancies compensate little of its charge; with dispersion they compensate little in 34 of 36 cases (Q13) | DFT and site model |
 | Q8 | Fine-tuned MACE cannot replace DFT here | method |
 | Q9 | ORB v3 comes closest to DFT among 14 untrained potentials | method |
@@ -195,17 +195,19 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 - **Next:** which site Sr occupies (`results/objective2/studies-2026-12/06-site-check/`, queued); DFT relaxation of Bi in m30
   (`07-m30-relaxation/`; the Na relaxations are cancelled, see Q13); nine more dopants in a second host (`08-second-host-dopants/`, on hold).
 
-## Q6. Does Sr change the migration barrier outside its first shell?
+## Q6. Do Sr and Bi change the migration barrier outside their first shell?
 
-- **Current conclusion (DFT, 2026-12-26):** the symmetric barrier (saddle minus the mean of both ends) by less than 14 meV, below k_BT at 300 K (26 meV). Second shell: 0.0 meV on average, 95 % CI [−12.4, +12.4]; far (about 10 Å): +7.4 [−1.2, +16.1].
+- **Current conclusion for Sr (DFT, 2026-12-26):** the symmetric barrier (saddle minus the mean of both ends) by less than 14 meV, below k_BT at 300 K (26 meV). Second shell: 0.0 meV on average, 95 % CI [−12.4, +12.4]; far (about 10 Å): +7.4 [−1.2, +16.1].
   With the two m02 hops averaged (3 hosts): [−20.6, +20.4] and [−3.6, +21.1]. One-way barriers move by up to 24 meV.
+- **Current conclusion for Bi (DFT, 2026-12-26): undecided** by the rule fixed beforehand. Second shell: +6.9 meV on average, 95 % CI [−15.4, +29.2]; far: +5.1 [−58.2, +68.5]. No mean shift is shown and none is excluded. Two single hops with Bi 10 Å away move by −47 and +49 meV,
+  so a dopant effect read from one hop is unreliable. The long-range charge does not explain this; the cause is not established.
+- **Potential only:** hops into and out of a dopant's first shell. Not DFT.
 - **Absolute barriers:** 225, 177, 250 and 293 meV for the hops m00p0, m01p0, m02p0 and m02p1 without a dopant.
 - **Superseded (kept as a record):** 414, 234, 269 and 325 meV for the same hops, the converged bands of m00p0 (413.2 and 406.7 meV) and the limit of 7 meV on the Sr shift. Their barrier tops were not true
   saddle points; FA could still rotate.
 - **Scope:** four hops in three hosts; DFT energies at saddles located with a potential (ORB v3), DFT curvatures not computed; 0 K; PBE without dispersion. Not tested: whether the MACE paths behind Q1 have the same flaw.
-- **Authoritative:** `results/objective2/studies-2026-12/02-true-saddles/README.md` · `results/objective2/studies-2026-12/02-true-saddles/RESULT_A.md`
+- **Authoritative:** `results/objective2/studies-2026-12/02-true-saddles/README.md` · `results/objective2/studies-2026-12/02-true-saddles/RESULT_A.md` · `results/objective2/studies-2026-12/02-true-saddles/RESULT_B1.md`
 - **Raw data:** `results/objective2/studies-2026-12/02-true-saddles/dft-outputs/`; older bands: `results/objective2/defect-transport-2026-12/qe/` (b3, b5, b7, m00-converged-NEB)
-- **Next:** 27 DFT points for Bi outside its first shell, queued.
 
 ## Q7. Can Na on Pb lower the number of mobile iodide vacancies?
 

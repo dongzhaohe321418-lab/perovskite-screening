@@ -104,28 +104,29 @@ def fig2():
 
 
 def fig3():
-    """DFT barriers and Sr shifts at true saddle points, from raw outputs by results/objective2/studies-2026-12/check_dft.py."""
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.7), layout='constrained', width_ratios=[1, 1.35])
+    """DFT barriers and the shifts by Sr and Bi at true saddle points, from raw outputs by results/objective2/studies-2026-12/check_dft.py."""
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.2, 3.9), layout='constrained', width_ratios=[1, 1.25, 1.25]); c.sharey(b)
     R = {r['hop']: r for r in table(f'{ST}/02-true-saddles/true_saddle_dft.csv')}
     for h in HOPS:
         y = [float(R[h][k]) for k in ('KRA_old_top_meV', 'KRA_true_saddle_meV')]
         a.plot([0, 1], y, '-', color=GREY, lw=1); a.plot(0, y[0], MARK[h], color=GREY, mfc='white', mew=1.3, ms=6); a.plot(1, y[1], MARK[h], color=BLUE, ms=6)
     a.set_xticks([0, 1], ['old top\n(superseded)', 'true\nsaddle']); a.set_xlim(-.4, 1.4); a.set_ylim(150, 440); a.grid(axis='y', color='#E6E6E6', lw=.6)
-    a.set_ylabel('Barrier without dopant (meV)'); a.set_title('The old barriers were too high (DFT)'); a.set_xlabel('Where the barrier is read')
-    P = {(r['hop'], r['position']): float(r['dKRA_matched_meV']) for r in table(f'{ST}/02-true-saddles/true_saddle_orb.csv') if r['dopant'] == 'Sr'}
-    for x, (k, p) in enumerate((('Sr_shift_second_shell_meV', 'S2'), ('Sr_shift_far_meV', 'F'))):
-        v = [float(R[h][k]) for h in HOPS]; m, e = interval(v)
-        for i, h in enumerate(HOPS):
-            b.plot(x + (i - 1.5) * .11 - .1, v[i], MARK[h], color=BLUE, ms=6); b.plot(x + (i - 1.5) * .11 - .06, P[h, p], MARK[h], color=ORANGE, mfc='none', ms=4.5)
-        b.errorbar(x + .25, m, e, fmt='_', color=DARK, ms=12, mew=2.2, lw=2, capsize=4)
-    b.axhspan(-25.9, 25.9, color='#EEEEEE', lw=0); b.axhline(0, color='k', lw=.8); b.set_ylim(-32, 32); b.set_xlim(-.5, 1.5)
-    b.set_xticks([0, 1], ['second shell\n(about 7 Å)', 'far\n(about 10 Å)']); b.set_xlabel('Position of Sr'); b.text(1.46, -24.5, 'grey: ±$k_BT$, 300 K', ha='right', fontsize=8)
-    b.set_ylabel('Change of the barrier by Sr (meV)'); b.set_title('Sr changes them by less than the thermal energy')
+    a.set_ylabel('Barrier without dopant (meV)'); a.set_title('Old barriers were\ntoo high (DFT)'); a.set_xlabel('Where the barrier is read')
+    P = {(r['dopant'], r['hop'], r['position']): float(r['dKRA_matched_meV']) for r in table(f'{ST}/02-true-saddles/true_saddle_orb.csv') if r['dopant'] != 'none'}
+    for ax, d, title in ((b, 'Sr', 'Sr: less than the\nthermal energy'), (c, 'Bi', 'Bi: no clear mean shift,\nlarge scatter')):
+        for x, (k, p) in enumerate((('second_shell', 'S2'), ('far', 'F'))):
+            v = [float(R[h][f'{d}_shift_{k}_meV']) for h in HOPS]; m, e = interval(v)
+            for i, h in enumerate(HOPS):
+                ax.plot(x + (i - 1.5) * .14 - .1, v[i], MARK[h], color=BLUE, ms=5.5); ax.plot(x + (i - 1.5) * .14 - .04, P[d, h, p], MARK[h], color=ORANGE, mfc='none', ms=4.5)
+            ax.errorbar(x + .32, m, e, fmt='_', color=DARK, ms=9, mew=2.2, lw=2, capsize=3)
+        ax.axhspan(-25.9, 25.9, color='#EEEEEE', lw=0); ax.axhline(0, color='k', lw=.8); ax.set_ylim(-75, 75); ax.set_xlim(-.5, 1.5)
+        ax.set_xticks([0, 1], ['2nd shell\n(about 7 Å)', 'far\n(about 10 Å)']); ax.set_xlabel(f'Position of {d}'); ax.set_title(title)
+    b.text(-.46, -37, 'grey: ±$k_BT$, 300 K', fontsize=8); b.set_ylabel('Change of the barrier (meV)'); c.tick_params(labelleft=False)
     L = [plt.Line2D([], [], marker=MARK[h], ls='', color=GREY, ms=5.5, label=f'hop {h}') for h in HOPS]
     L += [plt.Line2D([], [], marker='o', ls='', color=BLUE, ms=6, label='DFT'), plt.Line2D([], [], marker='o', ls='', color=ORANGE, mfc='none', ms=4.5, label='potential'),
           plt.Line2D([], [], marker='_', ls='', color=DARK, ms=12, mew=2.2, label='DFT mean, 95 %')]
     fig.legend(handles=L, loc='outside lower center', ncols=4)
-    letter(a, 'a', -.24); letter(b, 'b', -.15)
+    letter(a, 'a', -.33); letter(b, 'b', -.24); letter(c, 'c', -.06)
     return save(fig, 'fig3_sr_barriers.png')
 
 

@@ -42,13 +42,14 @@ mobile vacancies than the undoped crystal. Dotted lines: mobile-ion densities me
 **Where real Na lies.** From the data of figure 8: with dispersion the share is below 0.8 % in 33 of 36 cases, below the limit. In m02 with D4 it is 21, 5.7 and 1.4 %, above the limit in the first two. (Each case is compared with the limit for the Na that is actually on Pb. For the 0.5 to 0.6 % in m02 this is 2 % at a native content of 10⁻⁵ and 4 % at 5 × 10⁻⁵, lower than the plotted lines for 1 %.) Without dispersion it is 6 to 99 %, above the limit for the two lower contents in all twelve cases. This joins a 400 K and a 300 K model, so it is a consistency check only.
 *Limits:* for Na on the Pb site (see figure 8); 1 % Na is assumed and may exceed what dissolves; Na placed at random at 300 K; the native vacancy content is an input, not a result.
 
-## Figure 3. Beyond its first shell, Sr changes the barrier by less than the thermal energy
+## Figure 3. Beyond its first shell, Sr changes the barrier by less than the thermal energy; for Bi the mean shift is undecided
 
 ![Figure 3](fig3_sr_barriers.png)
 
 (a) DFT barriers of four hops without a dopant. The old values (414, 234, 269, 325 meV) were read at tops that were not true saddle points. At true saddles they are 225, 177, 250 and 293 meV. (b) Change of these symmetric barriers (saddle minus the mean of both ends) by one Sr. Blue: DFT. Orange: the
 potential alone. Bars: DFT mean and 95 % interval over the four hops, 0.0 [−12.4, +12.4] and +7.4 [−1.2, +16.1] meV. Largest DFT shift: +13.2 meV.
-*Limits:* DFT energies at saddles located with the potential; two of the four hops share a host; one-way barriers move by up to 24 meV.
+(c) The same for one Bi: +6.9 [−15.4, +29.2] and +5.1 [−58.2, +68.5] meV. By the rule fixed beforehand both are undecided: no mean shift is shown and none is excluded. Largest DFT shift: +49.4 meV.
+*Limits:* DFT energies at saddles located with the potential; two of the four hops share a host; one-way barriers move by up to 24 meV (Sr) and 99 meV (Bi).
 
 ## Figure 4. Squeezing the crystal raises the barrier
 

@@ -11,7 +11,7 @@ and Q5 to Q13. Graphs: [`../../figures/`](../../figures/). Studies and their sta
    3 to 5 % (three hosts) or 1 to 3 % (m26) of the Na charge is compensated by iodide vacancies (1 % random Na, native contents of 1 to 5 × 10⁻⁵ per formula
    unit; the limit rises with the native content). With dispersion, Na stays below this limit in 34 of 36 cases (item 2).
 4. **Barriers (DFT at true saddles).** 225, 177, 250 and 293 meV for four hops; the older 414, 234, 269 and 325 meV are superseded. Sr outside its first shell shifts the symmetric barrier by less than 14 meV
-   and one-way barriers by up to 24 meV (k_BT is 26 meV).
+   and one-way barriers by up to 24 meV (k_BT is 26 meV). For Bi the mean shift is undecided: +7 meV [−15, +29] at about 7 Å, +5 [−58, +68] at about 10 Å; single hops move by up to 49 meV. Hops into or out of the first shell: potential only.
 5. **Strain (DFT).** 1 % compression raises the barrier by 40 meV, 1 % stretch lowers it by 45 meV. **Temperature (runs with the potential, energies checked by DFT in 4 of 8 hosts):** Sr still repels at 300 K, +127 meV [110, 143].
 6. **Blocking (lattice model).** A Pb-site dopant that closes its first shell slows vacancies by only 2 % at 1 %.
 7. **The 108-path headline below is MACE level only.** At DFT level GA stays inside the ±59.5 meV band and Sr misses it by 0.3 meV

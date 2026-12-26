@@ -50,9 +50,11 @@ This rests on dispersion being included, and holds for equilibrium at 400 K. A r
 
 ![Site of Na](figures/fig8_na_site.png)
 
-### 4. Beyond its nearest neighbours, Sr hardly changes the barrier (DFT)
+### 4. Beyond its nearest neighbours, Sr hardly changes the barrier; for Bi this is undecided (DFT)
 
-Every shift of the symmetric barrier (saddle minus the mean of both ends) is below 14 meV, and one-way barriers move by up to 24 meV. Both are less than the thermal energy (26 meV at 300 K). The barriers themselves are 177 to 293 meV. Older values of 234 to 414 meV were read at points that were not true saddles and are superseded.
+Sr: every shift of the symmetric barrier (saddle minus the mean of both ends) is below 14 meV, and one-way barriers move by up to 24 meV. Both are less than the thermal energy (26 meV at 300 K). The barriers themselves are 177 to 293 meV. Older values of 234 to 414 meV were read at points that were not true saddles and are superseded.
+
+Bi: the mean shift is +7 meV [−15, +29] at about 7 Å and +5 meV [−58, +68] at about 10 Å, so none is shown and none is excluded. Single hops move by up to 49 meV in either direction, so a dopant effect read from one hop can mislead.
 
 ![Sr and the barrier](figures/fig3_sr_barriers.png)
 
@@ -80,6 +82,7 @@ One more graph, on the GA and Sr additives, is in [`figures/`](figures/), with c
 ## What is not known yet
 
 - Which site Sr occupies (DFT under way).
+- Whether Bi shifts distant barriers on average, and, in DFT, what hops into or out of a dopant's first shell cost.
 - How Na behaves in a real film, away from equilibrium, and how much of it dissolves.
 - Whether heat weakens the Sr repulsion: the change from 0 K to 300 K is smaller than its uncertainty.
 - Whether the Bi energies survive relaxation in DFT (queued). For Na this was cancelled, because only half of it sits on the Pb site. For Sr, one near site in one host kept its repulsion.
