@@ -1,0 +1,93 @@
+{
+ "read_at": "2026-11-27T14:43:42Z",
+ "probing": [
+  {
+   "host": "m02",
+   "site": "X49",
+   "start_minus_archived_meV": 6.933325153616938
+  },
+  {
+   "host": "m12",
+   "site": "X125",
+   "start_minus_archived_meV": 58.19291005436872
+  },
+  {
+   "host": "m16",
+   "site": "X126",
+   "start_minus_archived_meV": 11.644160340507998
+  },
+  {
+   "host": "m22",
+   "site": "X137",
+   "start_minus_archived_meV": 43.428283994003685
+  },
+  {
+   "host": "m23",
+   "site": "X137",
+   "start_minus_archived_meV": 3.5623786241990643
+  },
+  {
+   "host": "m26",
+   "site": "X125",
+   "start_minus_archived_meV": -31.182207782468364
+  }
+ ],
+ "m06_secondary": [
+  {
+   "region": "X102",
+   "dopant_cell": "Cl102",
+   "turn_V_meV": -124.60311453086973,
+   "Eb_archived_meV": -67.8114548044985,
+   "Eb_form1_meV": 56.791659726371236
+  },
+  {
+   "region": "X137",
+   "dopant_cell": "Cl137",
+   "turn_V_meV": -98.21079100543986,
+   "Eb_archived_meV": -69.52277887880595,
+   "Eb_form1_meV": 28.688012126633904
+  },
+  {
+   "region": "X138",
+   "dopant_cell": "Cl138",
+   "turn_V_meV": -106.77666328657587,
+   "Eb_archived_meV": -99.5855102401898,
+   "Eb_form1_meV": 7.191153046386074
+  },
+  {
+   "region": "X175",
+   "dopant_cell": "Cl175",
+   "turn_V_meV": -104.70914215907165,
+   "Eb_archived_meV": -107.73382378523044,
+   "Eb_form1_meV": -3.0246816261587983
+  },
+  {
+   "region": "A92",
+   "dopant_cell": "Cs92",
+   "turn_V_meV": -120.02656752562206,
+   "Eb_archived_meV": -226.7908496386489,
+   "Eb_form1_meV": -106.76428211302684
+  },
+  {
+   "region": "A92",
+   "dopant_cell": "GA92",
+   "turn_V_meV": -120.02656752562206,
+   "Eb_archived_meV": -295.28313332882976,
+   "Eb_form1_meV": -175.2565658032077
+  },
+  {
+   "region": "A164",
+   "dopant_cell": "Cs164",
+   "turn_V_meV": -142.7735176979294,
+   "Eb_archived_meV": -151.9656600307137,
+   "Eb_form1_meV": -9.192142332784293
+  },
+  {
+   "region": "A200",
+   "dopant_cell": "GA200",
+   "turn_V_meV": -117.72530061210782,
+   "Eb_archived_meV": -142.19500363145073,
+   "Eb_form1_meV": -24.469703019342912
+  }
+ ]
+}

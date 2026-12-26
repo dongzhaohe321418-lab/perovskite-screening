@@ -1,0 +1,98 @@
+{
+  "method": "PBE q=+1 single points on two constrained MACE paths. Images 0 and 4 are endpoints and image 2 is the MACE climbing image. FA and Cs were fixed. The DFT saddle has not been optimised.",
+  "source": "Independent parsing of 18 remote pw.x outputs in b3 with electronic convergence, total energy and JOB DONE. All 18 remote inputs match the local prepared inputs by SHA256.",
+  "energies_Ry": {
+    "m00-0-F-0": "-5796.84038136",
+    "m00-0-F-2": "-5796.79424174",
+    "m00-0-F-4": "-5796.81715081",
+    "m00-0-S2-0": "-5796.84236121",
+    "m00-0-S2-2": "-5796.79594183",
+    "m00-0-S2-4": "-5796.81908679",
+    "m00-0-host-0": "-5861.84045825",
+    "m00-0-host-2": "-5861.79468961",
+    "m00-0-host-4": "-5861.81756435",
+    "m01-0-F-0": "-5796.83401624",
+    "m01-0-F-2": "-5796.80832595",
+    "m01-0-F-4": "-5796.81673617",
+    "m01-0-S2-0": "-5796.83197795",
+    "m01-0-S2-2": "-5796.80631670",
+    "m01-0-S2-4": "-5796.81505854",
+    "m01-0-host-0": "-5861.83283523",
+    "m01-0-host-2": "-5861.80834629",
+    "m01-0-host-4": "-5861.81757916"
+  },
+  "hosts": {
+    "m00": {
+      "barriers_meV": {
+        "host": {
+          "KRA": 466.97,
+          "forward": 622.714,
+          "reverse": 311.227
+        },
+        "S2": {
+          "KRA": 473.236,
+          "forward": 631.568,
+          "reverse": 314.903
+        },
+        "F": {
+          "KRA": 469.728,
+          "forward": 627.762,
+          "reverse": 311.694
+        }
+      },
+      "differences_meV": {
+        "S2-host": {
+          "KRA": 6.265,
+          "forward": 8.854,
+          "reverse": 3.677
+        },
+        "F-host": {
+          "KRA": 2.757,
+          "forward": 5.047,
+          "reverse": 0.467
+        },
+        "S2-F": {
+          "KRA": 3.508,
+          "forward": 3.806,
+          "reverse": 3.209
+        }
+      }
+    },
+    "m01": {
+      "barriers_meV": {
+        "host": {
+          "KRA": 229.404,
+          "forward": 333.189,
+          "reverse": 125.62
+        },
+        "S2": {
+          "KRA": 234.039,
+          "forward": 349.139,
+          "reverse": 118.939
+        },
+        "F": {
+          "KRA": 231.981,
+          "forward": 349.534,
+          "reverse": 114.427
+        }
+      },
+      "differences_meV": {
+        "S2-host": {
+          "KRA": 4.635,
+          "forward": 15.95,
+          "reverse": -6.681
+        },
+        "F-host": {
+          "KRA": 2.576,
+          "forward": 16.345,
+          "reverse": -11.193
+        },
+        "S2-F": {
+          "KRA": 2.058,
+          "forward": -0.395,
+          "reverse": 4.512
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,719 @@
+{
+ "label": "fixed-geometry D3 sensitivity: not D3-relaxed, not the Objective-1 fingerprint",
+ "package": {
+  "name": "simple-dftd3 (conda-forge simple-dftd3 with its Python API, conda-forge dftd3-python)",
+  "version": "1.2.1",
+  "pre_registered_version": "v1.2.1",
+  "fallback_rule_used": false,
+  "reason": "v1.2.1 was installable from conda-forge"
+ },
+ "environment_name": "d3bj",
+ "python": "3.12.16",
+ "ase": "3.29.0",
+ "numpy": "2.5.5",
+ "platform": "macOS-27.0.1-arm64-arm-64bit",
+ "machine": "arm64",
+ "conda_packages": {
+  "_openmp_mutex": {
+   "version": "4.5",
+   "build": "8_kmp_llvm",
+   "channel": "conda-forge",
+   "package_sha256": "c7c98ce74f6a7ff25aaa4706d06fa41d63a333add4d697b73aa4d8d2d7ad7651"
+  },
+  "ase": {
+   "version": "3.29.0",
+   "build": "pyhd8ed1ab_1",
+   "channel": "conda-forge",
+   "package_sha256": "287dbf2b1b20a5caaa0021887aeba5c7fde20c89879338a4ab84115d972ee76b"
+  },
+  "brotli": {
+   "version": "1.2.1",
+   "build": "hf00d406_1",
+   "channel": "conda-forge",
+   "package_sha256": "9d9b0d04641caddc2176600a2b8aa51ec8c9a43f05cbe046c7e81171227d2fa6"
+  },
+  "brotli-bin": {
+   "version": "1.2.1",
+   "build": "he4a93e4_1",
+   "channel": "conda-forge",
+   "package_sha256": "bf143a31a524c763082b4cbf151e3829605d23fcf6b9718bfd21750fd6685020"
+  },
+  "bzip2": {
+   "version": "1.0.8",
+   "build": "h4e30115_10",
+   "channel": "conda-forge",
+   "package_sha256": "8ec22f0ba25cbfc2e64d70cf29459eccd7ffdf6436f6a6ff15bbfef799f7d4f6"
+  },
+  "ca-certificates": {
+   "version": "2026.11.20",
+   "build": "hbd8a1cb_0",
+   "channel": "conda-forge",
+   "package_sha256": "8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1"
+  },
+  "cffi": {
+   "version": "2.1.1",
+   "build": "py312hc892d8b_4",
+   "channel": "conda-forge",
+   "package_sha256": "1ae8978e137e351949cf8a1706428157584d5c9d514a513052ebda13e843d4c4"
+  },
+  "contourpy": {
+   "version": "1.4.0",
+   "build": "py312hbf67821_2",
+   "channel": "conda-forge",
+   "package_sha256": "2e6cc613cf6bcdce0d174089dcd31a7a3b1e3b3f51f2dbbf8c0a80d6b207843e"
+  },
+  "cycler": {
+   "version": "0.12.1",
+   "build": "pyhcf101f3_2",
+   "channel": "conda-forge",
+   "package_sha256": "bb47aec5338695ff8efbddbc669064a3b10fe34ad881fb8ad5d64fbfa6910ed1"
+  },
+  "dftd3-python": {
+   "version": "1.2.1",
+   "build": "py312h4409184_1",
+   "channel": "conda-forge",
+   "package_sha256": "d86f594baeee7b3a9d8c16b5b9aaf6921fa8c949dcf238afd71cf4e61437ec97"
+  },
+  "fonttools": {
+   "version": "4.68.0",
+   "build": "py312h05c94ff_2",
+   "channel": "conda-forge",
+   "package_sha256": "cbbd244d908af2acb1be6dbe26717d9f5233d5f4978371052d5da0872562f933"
+  },
+  "freetype": {
+   "version": "2.14.3",
+   "build": "hce30654_2",
+   "channel": "conda-forge",
+   "package_sha256": "90681f1d0658cb2fd49a074f644eb4774272499290487a4bebb1c4df01d6997b"
+  },
+  "jonquil": {
+   "version": "0.3.2",
+   "build": "gfortran_h04795c8_0",
+   "channel": "conda-forge",
+   "package_sha256": "0a7da05cf55fcfbec807f555a09f1c85d3bbf4a6f8bfc7b822734f853d7af846"
+  },
+  "kiwisolver": {
+   "version": "1.5.1",
+   "build": "py312hbf67821_4",
+   "channel": "conda-forge",
+   "package_sha256": "c743a64656713069b756012d7085d96c8c7d1eb295b44ada8b4293f8f670d3e1"
+  },
+  "lcms2": {
+   "version": "2.20",
+   "build": "hce41798_0",
+   "channel": "conda-forge",
+   "package_sha256": "a5474fb5eea0d8d7219c29362df161327f09f02cb32f11c5ab4fa7460fe7b356"
+  },
+  "lerc": {
+   "version": "4.3.0",
+   "build": "h0699d0c_0",
+   "channel": "conda-forge",
+   "package_sha256": "93b1189cf3e47b93fe613dc08213cf22b892650097e8df77519e50f9301e9f62"
+  },
+  "libblas": {
+   "version": "3.11.0",
+   "build": "12_h51639a9_openblas",
+   "channel": "conda-forge",
+   "package_sha256": "7eb4c80f9a4c16ac056b8f3f9f2b594190fe80ab5f124dc8f7663bc03bd47ff3"
+  },
+  "libbrotlicommon": {
+   "version": "1.2.1",
+   "build": "h1dcdb26_1",
+   "channel": "conda-forge",
+   "package_sha256": "21eb0f62d75c11e4d85b2502eae8978f6f5f918121ac114bb62fb23ed627fcfe"
+  },
+  "libbrotlidec": {
+   "version": "1.2.1",
+   "build": "h5295a6a_1",
+   "channel": "conda-forge",
+   "package_sha256": "52c76b52f9dabe3ef66f146f2abf5c9a42fc119b74885eae7fde269d5194baa6"
+  },
+  "libbrotlienc": {
+   "version": "1.2.1",
+   "build": "h2ddc9cb_1",
+   "channel": "conda-forge",
+   "package_sha256": "b69e43362ea2ec100983f25d414ee7d7d3d852230e130de0784072a8b8548468"
+  },
+  "libcblas": {
+   "version": "3.11.0",
+   "build": "12_hb0561ab_openblas",
+   "channel": "conda-forge",
+   "package_sha256": "9d048e243b3ca39b3011dabecf6923a9fbb3b150e0cdce17b66c5c2d15727382"
+  },
+  "libcxx": {
+   "version": "23.1.6",
+   "build": "hc645fd0_0",
+   "channel": "conda-forge",
+   "package_sha256": "822b2a88313977594230b7be745324e4c50293a35cf9244bb19ecc9c2c385288"
+  },
+  "libdeflate": {
+   "version": "1.26",
+   "build": "h72bfca4_0",
+   "channel": "conda-forge",
+   "package_sha256": "f9c75ef67dbcc8e3c255d37e32948550bc8aa6752102c181686630b9ede96b8d"
+  },
+  "libexpat": {
+   "version": "2.11.0",
+   "build": "h367fcd6_0",
+   "channel": "conda-forge",
+   "package_sha256": "d65a925b2a1c9356d37ee9417ff6e03bf31b91dfb0c3dc519ca5948488b17305"
+  },
+  "libffi": {
+   "version": "3.7.0",
+   "build": "h47dc5ef_1",
+   "channel": "conda-forge",
+   "package_sha256": "2783389a7b9dda04c62cc54c6bbeb03dd3cef24b3fc642715d02a3fa19464a9a"
+  },
+  "libfreetype": {
+   "version": "2.14.3",
+   "build": "hce30654_2",
+   "channel": "conda-forge",
+   "package_sha256": "19ce8bd320414cb6b9889ecbf48a3ded848b0d1068b76ff6bea099bd7387d6f3"
+  },
+  "libfreetype6": {
+   "version": "2.14.3",
+   "build": "h2ed5691_2",
+   "channel": "conda-forge",
+   "package_sha256": "d9b203d6484ad491b5b5f33d49a9d7a91189d776a9adae53d2b63af18ec11e6a"
+  },
+  "libgcc": {
+   "version": "16.2.0",
+   "build": "h3cf6597_7",
+   "channel": "conda-forge",
+   "package_sha256": "deacf62bd6cbbe05eb085dd69a2ca120053597c37066d53c8f7cf6815f26e9eb"
+  },
+  "libgfortran": {
+   "version": "16.2.0",
+   "build": "h07b0088_7",
+   "channel": "conda-forge",
+   "package_sha256": "a5b4b63d0ef4c7c59c37225b9f0307b5cd2a3a8499b2a40b6ddd2b9f072712a8"
+  },
+  "libgfortran5": {
+   "version": "16.2.0",
+   "build": "hdb7a957_7",
+   "channel": "conda-forge",
+   "package_sha256": "19297e5cf39de976cdd1a46499a4e15fdf54d249d3231f3b2a9d43af3be0bc66"
+  },
+  "libjpeg-turbo": {
+   "version": "3.2.1",
+   "build": "hb001647_0",
+   "channel": "conda-forge",
+   "package_sha256": "957469c69b3b9c9e6ae48dc1267c5c9dfe0db9e1aefa5fa9abf9798224aa23c9"
+  },
+  "liblapack": {
+   "version": "3.11.0",
+   "build": "12_hd9741b5_openblas",
+   "channel": "conda-forge",
+   "package_sha256": "fbbba6adc589aa1101579f6eb45d41500a384a58602de8593c15a76a77abea12"
+  },
+  "liblzma": {
+   "version": "5.8.3",
+   "build": "h8088a28_1",
+   "channel": "conda-forge",
+   "package_sha256": "23d0630046a3e8b164d8f80f2b74ed2605af2e7050ab9913018056402fae4311"
+  },
+  "libopenblas": {
+   "version": "0.3.34",
+   "build": "openmp_h5e6e99c_1",
+   "channel": "conda-forge",
+   "package_sha256": "18f167fdaa26f67a123c59766f4730b41866d2c0920b5c29d74a93d3a2e92a96"
+  },
+  "libpng": {
+   "version": "1.6.59",
+   "build": "hf5e6511_0",
+   "channel": "conda-forge",
+   "package_sha256": "4de4dc4cb7432c328c1eaf4f7cc9c6b48c073eab1e9c6723d4533e6d57e7d595"
+  },
+  "libpython": {
+   "version": "3.12.16",
+   "build": "h0677fcb_0_cpython",
+   "channel": "conda-forge",
+   "package_sha256": "8a80694471620730a260bfb158714c9f109945661450c1661f01df0648ed02c3"
+  },
+  "libsqlite": {
+   "version": "3.54.1",
+   "build": "h34a968b_101",
+   "channel": "conda-forge",
+   "package_sha256": "c49adf700ad17332b938ac627845a3fdc70a0810660d3ec3814de25b156fbf60"
+  },
+  "libtiff": {
+   "version": "4.7.2",
+   "build": "h2d8d499_3",
+   "channel": "conda-forge",
+   "package_sha256": "85a81ab1c3b7b72629c4c14f2b48515db0a7c71f4574c3aec74001cdc2aa0e1e"
+  },
+  "libwebp-base": {
+   "version": "1.6.0",
+   "build": "h202fb40_1",
+   "channel": "conda-forge",
+   "package_sha256": "0ff54650d470c7e54cbeffdd53a8c063e055a7bcf784388c0385ce5c4741b0f4"
+  },
+  "libxcb": {
+   "version": "1.17.0",
+   "build": "hbffa61f_3",
+   "channel": "conda-forge",
+   "package_sha256": "0964d8d97845e890097ed71df1dc8b9932bee4d65e098da0c5f1e4ba158fee22"
+  },
+  "libzlib": {
+   "version": "1.3.2",
+   "build": "h8088a28_3",
+   "channel": "conda-forge",
+   "package_sha256": "a18fa5d5bac452401459f966cf0d872224e8080c4ff93c77e168d43ab42ef9d7"
+  },
+  "llvm-openmp": {
+   "version": "23.1.6",
+   "build": "hdb3d66b_0",
+   "channel": "conda-forge",
+   "package_sha256": "b777843f1ced814ea99adf79ece75947ef70ed1570e7c3bf5b5633133a496b9b"
+  },
+  "matplotlib-base": {
+   "version": "3.10.9",
+   "build": "py312hf3defc7_0",
+   "channel": "conda-forge",
+   "package_sha256": "c2dc997012fb8a901163cdad333ba5ba27733aa26d67a28a6501f4b4d69fcbce"
+  },
+  "mctc-lib": {
+   "version": "0.5.2",
+   "build": "gfortran_h0230218_0",
+   "channel": "conda-forge",
+   "package_sha256": "cfcacb3a72e14b2273e545a4a836a9bf11e0745f80a23a93b2d28b9e2e83bc00"
+  },
+  "munkres": {
+   "version": "1.1.4",
+   "build": "pyhd8ed1ab_1",
+   "channel": "conda-forge",
+   "package_sha256": "d09c47c2cf456de5c09fa66d2c3c5035aa1fa228a1983a433c47b876aa16ce90"
+  },
+  "ncurses": {
+   "version": "6.6",
+   "build": "he64c551_1",
+   "channel": "conda-forge",
+   "package_sha256": "7024a48c8c0d0114ed4ab53c76bf9275d50e91ba7cea367a9aead638d3c29c68"
+  },
+  "numpy": {
+   "version": "2.5.5",
+   "build": "py312h5b140a5_1",
+   "channel": "conda-forge",
+   "package_sha256": "25eb6bb082489cc72eb9de9938fce57f68802a6b3a2d5344ea67b085d28f6c15"
+  },
+  "openjpeg": {
+   "version": "2.5.4",
+   "build": "h4d1e80c_2",
+   "channel": "conda-forge",
+   "package_sha256": "e71bd04b5d0e39f39a3c039d021d3b76cd65bee3032e7f859ab7082f0ace8be5"
+  },
+  "openssl": {
+   "version": "3.6.5",
+   "build": "h55eecbc_0",
+   "channel": "conda-forge",
+   "package_sha256": "44fbc526456571a9fb8fa18157f6f269d4d4bd40eef20183a93b9c9296f94497"
+  },
+  "packaging": {
+   "version": "26.4",
+   "build": "pyhc364b38_0",
+   "channel": "conda-forge",
+   "package_sha256": "168392f26ecbcf0156efa425ac730d19466ccffad55b15cb90b7f19683b18a31"
+  },
+  "pillow": {
+   "version": "13.0.0",
+   "build": "py312h20572eb_1",
+   "channel": "conda-forge",
+   "package_sha256": "b22c5b96cc82b3b1a652b6014e0df4333b055db033b415506667cf5ebf35116a"
+  },
+  "pip": {
+   "version": "26.2.2",
+   "build": "pyh8b19718_2",
+   "channel": "conda-forge",
+   "package_sha256": "27543e132e4f80285e638a08d6d90de631227186ba96901e1e069fa587d9e62f"
+  },
+  "pthread-stubs": {
+   "version": "0.4",
+   "build": "hb001647_1004",
+   "channel": "conda-forge",
+   "package_sha256": "3f79452dbda3febaf7053486e4844fa945accf4d74eac4169e2c4d5dc5e4dd0b"
+  },
+  "pycparser": {
+   "version": "3.12",
+   "build": "pyh5ded981_1",
+   "channel": "conda-forge",
+   "package_sha256": "eefb1b2140c1a6c33a85186f954e857e1a824365deeda4e11db9b99c1b5950aa"
+  },
+  "pyparsing": {
+   "version": "3.3.3",
+   "build": "pyh5ded981_0",
+   "channel": "conda-forge",
+   "package_sha256": "dc10d64d4b9a1310083b2f563416ab45560ee2a04fd6baab40f223f2b1ab37bc"
+  },
+  "python": {
+   "version": "3.12.16",
+   "build": "hd05a0c4_0_cpython",
+   "channel": "conda-forge",
+   "package_sha256": "23d06f02f64e6c768fce624cf369a92544a49e9cee29d3ee6762058474c912c2"
+  },
+  "python-dateutil": {
+   "version": "4.0.0",
+   "build": "pyh5ded981_0",
+   "channel": "conda-forge",
+   "package_sha256": "8038f7048c97299f7fe7c8ce957da65b8ada9839afd0f66e345d3096082da975"
+  },
+  "python-tzdata": {
+   "version": "2026.6",
+   "build": "pyh5ded981_0",
+   "channel": "conda-forge",
+   "package_sha256": "bb29725d0d84f5e98f221f2f0afbad4a44cd67b016ab48388592c940bbd75a5e"
+  },
+  "python_abi": {
+   "version": "3.12",
+   "build": "9_cp312",
+   "channel": "conda-forge",
+   "package_sha256": "ee9c2922e07afc85fc82d5fa82c9ac2c79da3be3283a5e17bf2f2ae38dbd02fb"
+  },
+  "qhull": {
+   "version": "2020.2",
+   "build": "h48a1422_6",
+   "channel": "conda-forge",
+   "package_sha256": "3db28968541a00daeb77617fae729d2846dee260366b8fb61a3df8c2a5cfe7aa"
+  },
+  "readline": {
+   "version": "8.3",
+   "build": "h8b90a29_1",
+   "channel": "conda-forge",
+   "package_sha256": "d6782b430e6dce4fe8c7ac118cd988d5a193eb4a7f60741edfaede58016b6110"
+  },
+  "scipy": {
+   "version": "1.18.1",
+   "build": "py312hc6ebad4_4",
+   "channel": "conda-forge",
+   "package_sha256": "dcaa53d9111f7053fa08c7dead786791084ffe866555bcd75fa8a1652340c5c8"
+  },
+  "setuptools": {
+   "version": "84.2.1",
+   "build": "pyhe730653_0",
+   "channel": "conda-forge",
+   "package_sha256": "17add609d1a31c874e39a03935072be59bcafb06d42383eceabea746d12e6025"
+  },
+  "simple-dftd3": {
+   "version": "1.2.1",
+   "build": "gfortran_h0230218_2",
+   "channel": "conda-forge",
+   "package_sha256": "4fa565a9c0302365ad4f51ed6b83c37a2bcf062534513dbf1bc3f9fe2ac5461d"
+  },
+  "tk": {
+   "version": "8.6.13",
+   "build": "hbeba79b_4",
+   "channel": "conda-forge",
+   "package_sha256": "857d89087ae7f2c328cf256728affcb7343031a148b4af847334d248a9cf564c"
+  },
+  "toml-f": {
+   "version": "0.5.2",
+   "build": "gfortran_h04795c8_0",
+   "channel": "conda-forge",
+   "package_sha256": "6bf87f425e8aa8e2e429483576ebe4b9355555af4595835f0dd2e8ea7350ea6d"
+  },
+  "typing_extensions": {
+   "version": "4.16.0",
+   "build": "pyhcf101f3_0",
+   "channel": "conda-forge",
+   "package_sha256": "2d888f90af0686044882c74193ec80a90ec1943145d94a7b1b048958acda1848"
+  },
+  "tzdata": {
+   "version": "2026e",
+   "build": "h5d301ff_0",
+   "channel": "conda-forge",
+   "package_sha256": "2b7ca858879f183ce2dcc65b300f48a0133d5430550f35b23d80d405a0788dbf"
+  },
+  "unicodedata2": {
+   "version": "18.0.0",
+   "build": "py312ha053593_1",
+   "channel": "conda-forge",
+   "package_sha256": "03e7a18c4988aad25235371c523ae395c0435e0264b541aef299c55fca4ea3b2"
+  },
+  "wheel": {
+   "version": "0.48.0",
+   "build": "pyhd8ed1ab_0",
+   "channel": "conda-forge",
+   "package_sha256": "ba64b29b6d418024cb565081a1799262cb2780d2534ff4c14f76aa858c4286cd"
+  },
+  "xorg-libxau": {
+   "version": "1.0.12",
+   "build": "hb001647_2",
+   "channel": "conda-forge",
+   "package_sha256": "cde7cecabb662b435e6537591e5845e870a0648887542d3e538c9f6c20dd6be5"
+  },
+  "xorg-libxdmcp": {
+   "version": "1.1.5",
+   "build": "hb001647_2",
+   "channel": "conda-forge",
+   "package_sha256": "30240b39d7b956e8f7a8231ffa0c1fce097124e40b3eb48a523d13d3937e3194"
+  },
+  "zlib-ng": {
+   "version": "2.3.3",
+   "build": "h31dac16_1",
+   "channel": "conda-forge",
+   "package_sha256": "489a29915a3e1b425cff4df10a448f55bbaaf29d777a0f8a9e381444e6a284f1"
+  },
+  "zstd": {
+   "version": "1.6.0",
+   "build": "hc9dc16f_0",
+   "channel": "conda-forge",
+   "package_sha256": "b16003e36dbfc224fc06e0e789e70a8d17e97872d5b0f2dae9092d3a5394a875"
+  }
+ },
+ "installed_file_sha256": {
+  "dftd3-python": {
+   "lib/python3.12/site-packages/dftd3-1.2.1.dist-info/INSTALLER": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+   "lib/python3.12/site-packages/dftd3-1.2.1.dist-info/METADATA": "6817eeda2e80a821751cb6498612b3d6bdd954e54f88f325c80698701ad3b42e",
+   "lib/python3.12/site-packages/dftd3-1.2.1.dist-info/RECORD": "092392235e191b64f3e365ecea395192937479f5e14b9447b0f8151d6a5d12a9",
+   "lib/python3.12/site-packages/dftd3-1.2.1.dist-info/REQUESTED": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lib/python3.12/site-packages/dftd3-1.2.1.dist-info/WHEEL": "06581da0677628d54490fc83f10c3b234e0177d49ad046f7111462eb2271222b",
+   "lib/python3.12/site-packages/dftd3-1.2.1.dist-info/direct_url.json": "9b7ab69a2106ed1d569a69da5b116f46709636c0756ff65a9c80f200278d6127",
+   "lib/python3.12/site-packages/dftd3/__init__.py": "77f21925867656b3315d061c2af215aaa0c8643ac1d067e05dd2caf7212301e7",
+   "lib/python3.12/site-packages/dftd3/__pycache__/__init__.cpython-312.pyc": "a770874cd17716556794f20ef0f4f155aa50ae6ba7f6ce8c9434d67d57024067",
+   "lib/python3.12/site-packages/dftd3/__pycache__/ase.cpython-312.pyc": "1551f1f0f1792e76bf61f4d64ea00457de2d789b7370b807710666d73eb285e8",
+   "lib/python3.12/site-packages/dftd3/__pycache__/interface.cpython-312.pyc": "66d2621e4f0dbf46e38608b2d80cd2fee12e6fa13bd73537940e44d5f8217caa",
+   "lib/python3.12/site-packages/dftd3/__pycache__/library.cpython-312.pyc": "9e07f4a80fce989d65e1808cf18f70005e7e6d1fb9cfcf15c3b49750709ee16b",
+   "lib/python3.12/site-packages/dftd3/__pycache__/parameters.cpython-312.pyc": "67772ffc35e69f3ee12b8d629c2ef2cbab69c70349dc3de8e72c092d90f147f6",
+   "lib/python3.12/site-packages/dftd3/__pycache__/pyscf.cpython-312.pyc": "ae2bf43a3651d5460eed192e5ea738c59f1853eaf3daf3ddf4bc123b7a724567",
+   "lib/python3.12/site-packages/dftd3/__pycache__/qcschema.cpython-312.pyc": "58c02fb6e4c4722bbf5c3fb0cd2030dd279eff1f923cc7e7a30373872eb55b62",
+   "lib/python3.12/site-packages/dftd3/__pycache__/test_ase.cpython-312.pyc": "6fc68ae5f416f4f9581981e0e152840d9cdde9e6a0f4c41d19ae24e23e480fd8",
+   "lib/python3.12/site-packages/dftd3/__pycache__/test_interface.cpython-312.pyc": "84804ab77f7e3fc3aa41fc5446cc84350adb05712b2d9dca2cae03a006918ae9",
+   "lib/python3.12/site-packages/dftd3/__pycache__/test_library.cpython-312.pyc": "8f2becef708703693dc37888c67e90afdf06032052afe9b48e3e8708ace038af",
+   "lib/python3.12/site-packages/dftd3/__pycache__/test_parameters.cpython-312.pyc": "4d2093df88b4981f32ddd01a7a6635b8be36bed95ce917686892a07f7561c966",
+   "lib/python3.12/site-packages/dftd3/__pycache__/test_pyscf.cpython-312.pyc": "3d9f96d05e1d4ed093b016c6480ae375a343a687af36b3fd27a45a0d0ccad67e",
+   "lib/python3.12/site-packages/dftd3/__pycache__/test_qcschema.cpython-312.pyc": "20830588e22b9f3811984960f9cac2d96443b4e91f5c0c59c7bf1ea7fd7af051",
+   "lib/python3.12/site-packages/dftd3/_libdftd3.cpython-312-darwin.so": "27235ef21f5796cf9d05528454ca4df989f3edc0cfa96d1b07f485b270452546",
+   "lib/python3.12/site-packages/dftd3/ase.py": "f7217ab96500627c100a62be9416c370bb65f7f7117fbe5fff4220b513e586de",
+   "lib/python3.12/site-packages/dftd3/interface.py": "bdfe2f6cdbc7f8f3e2416247b9d04b18abbc4d503734ae151d6acd481e56f98f",
+   "lib/python3.12/site-packages/dftd3/library.py": "82ae4ef0bb8a90147913c5debfb5ef061d5a57f2d7db8345ed6440639d04b939",
+   "lib/python3.12/site-packages/dftd3/parameters.py": "3e79cf4947fa25d4dd4cb6a0bcb9b075d2419f85fff5e53e161f64e49117b922",
+   "lib/python3.12/site-packages/dftd3/pyscf.py": "139b2754756cc36d56abcd6f8f797ae40d5c3ac334e113060dfa6835535576a4",
+   "lib/python3.12/site-packages/dftd3/qcschema.py": "29b3eb39ffee4a251aad1a85201934c35ddc151fe94b94eace1c6837074a55ac",
+   "lib/python3.12/site-packages/dftd3/test_ase.py": "f9bb4b4a7357d59babee08661ffe40304e71ab4b5ab5b1a443e7881d4ff809b0",
+   "lib/python3.12/site-packages/dftd3/test_interface.py": "503c87ba1be35bdb4c5d06ad37eac7de95f1d5d46e0e00dfc3f5b68548d32c04",
+   "lib/python3.12/site-packages/dftd3/test_library.py": "758cc54a937dc0444ee84147c0055a6e7e2428c55d890f3fc72cca261bb700cc",
+   "lib/python3.12/site-packages/dftd3/test_parameters.py": "42d5e6a3ecd49372e4a697226c6fde7cc83b62a37c2b7704e31a8904d9e2d321",
+   "lib/python3.12/site-packages/dftd3/test_pyscf.py": "bbbf9087a295637afd762838d20402f57d68123d9d934399546ba2cd535bfcbb",
+   "lib/python3.12/site-packages/dftd3/test_qcschema.py": "36a7226938f8d1ce8a0b74891094ddd741e7eb4a52e2c669c7eed0756711ee7f"
+  },
+  "jonquil": {
+   "include/jonquil/modules/jonquil.mod": "8df71ffc05fcd6e6fbce3132524a76f8fb41409dd5bd8ba3108e6ffc1449bab3",
+   "include/jonquil/modules/jonquil_lexer.mod": "07953c25ffd5467339f29de8bd8c052f25e60d794d3505f16a4872f7f095f89c",
+   "include/jonquil/modules/jonquil_parser.mod": "448a472c3fa97dee3964d93826ca98ba02c55ae50d19e6dc77e3997cb1afc022",
+   "include/jonquil/modules/jonquil_ser.mod": "250302f45809627de706b111b0f9ce59c17af9f1d790b5d421c574f09fcbf6b4",
+   "include/jonquil/modules/jonquil_version.mod": "a1f177bb9d77a2ccd9d6da10cf8550d77a39a02e4016ab31e7fbf4e2e779778e",
+   "lib/cmake/jonquil/Findtest-drive.cmake": "680cc19320fbf857e177aa3c36d0fe77f8d67a3be10baab7104b08e28d5a73c9",
+   "lib/cmake/jonquil/Findtoml-f.cmake": "5cee2370fa452a4bbc12b6bd8514534e681fd3aeb10df15f76053201f71b4a01",
+   "lib/cmake/jonquil/jonquil-config.cmake": "926a6942a28300ea24e2c5b6be551b7ac53b1ba8ba05a22a00b317a0fd18c30b",
+   "lib/cmake/jonquil/jonquil-targets.cmake": "1a182419cf0ff8cf430bdec470c8fb8144823d201cc1a0da4e8db593f632feb3",
+   "lib/libjonquil.0.dylib": "8543084ae649b1486f1217a0d303538e11b2be78f1ca02721b36fce6f17ff83c",
+   "lib/libjonquil.dylib": "8543084ae649b1486f1217a0d303538e11b2be78f1ca02721b36fce6f17ff83c",
+   "lib/pkgconfig/jonquil.pc": "e4348f73f3a44108236df51511519a67c8aa43816e4b3ef378ac79e629b69c44",
+   "share/licenses/jonquil/LICENSE-Apache": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+   "share/licenses/jonquil/LICENSE-MIT": "9693cda85401b57d709731599690e025e3e8b0fdf8fe71d39dee5ca40c784279"
+  },
+  "mctc-lib": {
+   "bin/mctc-convert": "f8193b98bf88743fc30df15828f83b10686343b9b1f174e02ee2678cccf8af5f",
+   "include/mctc-lib/modules/mctc_cutoff.mod": "813cf660933050b4108dcf8b20ab0b4300faada30380aa179a5c4d00be6d2ae1",
+   "include/mctc-lib/modules/mctc_data.mod": "6ca3a9e5c791262a35e83a680d6d1293914122800677997fc8b63e3c31d7704a",
+   "include/mctc-lib/modules/mctc_data_atomicrad.mod": "a463ca7b7ae48e2a428f6683d647e3abfd61dbe15134f6635661d7466e54fef3",
+   "include/mctc-lib/modules/mctc_data_covrad.mod": "c929e5b6b71062d9f4e2474069c38153aa726b4eb4936005f8a1e11de43c921b",
+   "include/mctc-lib/modules/mctc_data_paulingen.mod": "bdc4d791d09bda852b107b9cb7522a0ac09713f625dc2126e5ba716b15dd1f74",
+   "include/mctc-lib/modules/mctc_data_vdwrad.mod": "d13c101482516f2dde1ae6abedcaa85d8e09ed5d557e1c9e1bd9c50cb2e90ebb",
+   "include/mctc-lib/modules/mctc_env.mod": "85a0039cebd2c1843ae6064ef0690d572b9a4f7e5068c955b5e865499740f262",
+   "include/mctc-lib/modules/mctc_env_accuracy.mod": "8957f885d39c4c9e8b4a555d4f0a14ac9af26d07d9259565030a40d2929774b9",
+   "include/mctc-lib/modules/mctc_env_error.mod": "858be96e360caee7511407a5c35249b14fc9b72ba69af0270803a07072fe0d53",
+   "include/mctc-lib/modules/mctc_env_system.mod": "faacc3c224add9a37c921b8a62bb02335475d8da7dfe4449fc946a60218ed1a7",
+   "include/mctc-lib/modules/mctc_env_testing.mod": "d058b5ff98a7b045ac5377e9328975a02df7b24bbac3bcab63157bd570269520",
+   "include/mctc-lib/modules/mctc_env_timer.mod": "ba36b9995b6a7b6eb41f7e233fb97ed629327df9b39b8407715d25ac32202bd2",
+   "include/mctc-lib/modules/mctc_io.mod": "aeabd0ae48ecbd0d0ab09aa271fa70ed84e086ec1807b77f441d0f86a418f964",
+   "include/mctc-lib/modules/mctc_io_codata2018.mod": "6dea978f837146cde78d8f791be2de045e3f158d59d67dcca85f843f72907333",
+   "include/mctc-lib/modules/mctc_io_constants.mod": "532b569fc0d3b432c384a6522e15065f2d52ffbe5c7044c93e7d3ea8b6657a78",
+   "include/mctc-lib/modules/mctc_io_convert.mod": "4d9a315b0129e83bc33a17727532b485abbfd15b4146c54f20b7af21d1e55e0b",
+   "include/mctc-lib/modules/mctc_io_filetype.mod": "621b0ac4f615d15a19aa06c4652908acb3f4da3aeb3eb02599d78db5ac00ed28",
+   "include/mctc-lib/modules/mctc_io_math.mod": "cf21b67f8ce108e530c5ea7c4a0d748824e26752477bc225fabd5e473333d7cf",
+   "include/mctc-lib/modules/mctc_io_read.mod": "f392a111a67d6de248348a842b4fdb8bb056094370296f3a0690e1e70dd4384d",
+   "include/mctc-lib/modules/mctc_io_read_aims.mod": "24444dcb3f6dacbf49daa5a4f6c7babc771c3fbb42d2f826a962fb6944e3790b",
+   "include/mctc-lib/modules/mctc_io_read_cjson.mod": "b25ec007c7ddb1c333324910d6b13de01a218019dd7809ee0763f7ff958c5b47",
+   "include/mctc-lib/modules/mctc_io_read_ctfile.mod": "2ad6b595e0c22eeea667c5c4cbe0caafb209a8645ca048298b9909c977f1e5db",
+   "include/mctc-lib/modules/mctc_io_read_gaussian.mod": "ed49e4226d19c0cd8a23b2967cfbd3d1f314c1ae5cb424fb8d91afc882ec9f7e",
+   "include/mctc-lib/modules/mctc_io_read_genformat.mod": "f3dc9c430c8fa75f7c7e9ee772591c803252da64186bf7ff195f972e2950879f",
+   "include/mctc-lib/modules/mctc_io_read_json.mod": "007118e5ba61eea75fe068056875f2ad8a2f3fee7cd34cb2b4461dfd8e6ba31a",
+   "include/mctc-lib/modules/mctc_io_read_pdb.mod": "9309ec1636e4aef5cada67b22ab52946e6af53eee35ada72bee90c3ab5044426",
+   "include/mctc-lib/modules/mctc_io_read_pymatgen.mod": "c810cedaaa206be81a8021d91cf7e6c4ecb7b3bdcea2cd9e4842825af0d3d760",
+   "include/mctc-lib/modules/mctc_io_read_qchem.mod": "58bb1c18f1f6d8dea8b7be6935ded5138d1f9537859e8c59085d8c5de7feeeb8",
+   "include/mctc-lib/modules/mctc_io_read_qcschema.mod": "906ba34ee6adf052dda1e8902cda69506e434c7c598d07b901dc4d0c93423bd7",
+   "include/mctc-lib/modules/mctc_io_read_turbomole.mod": "bd9dbca8194b52cd62fb12715544bdba084916315c00ded034aea8f57a5f3c22",
+   "include/mctc-lib/modules/mctc_io_read_vasp.mod": "ef7fe93838d2af519b4b3979b4ee500e20d70db423d22a496e782e699203a653",
+   "include/mctc-lib/modules/mctc_io_read_xyz.mod": "145a4b8a852f8099bf053e579c37d3e71f748269c42cb049268c304cd786c16d",
+   "include/mctc-lib/modules/mctc_io_resize.mod": "61d455a155439a5e1e58d764eec2d2024c7e3609ae88a69b0f62a9947a6efd84",
+   "include/mctc-lib/modules/mctc_io_structure.mod": "f63761ba175de4590aca30ba62e42c92450173bdde0edf69963a69586dd420c1",
+   "include/mctc-lib/modules/mctc_io_structure_info.mod": "a37c3d1881f45ee821e8e5b49031c1b44322717bbd912db4370b0989c094edcb",
+   "include/mctc-lib/modules/mctc_io_symbols.mod": "f8369282dcb6bec0b7815fd821e7a8d57133011fb1c5d8b77e3714e3a3602596",
+   "include/mctc-lib/modules/mctc_io_utils.mod": "917bd0fcbc043a592524c7e0b625da6721cc1b5dd671c6104e971ce2124b33d0",
+   "include/mctc-lib/modules/mctc_io_write.mod": "52f067deaf119e7099e6f06767f1055f6b252ce10f2fde4d06783097702ebfd9",
+   "include/mctc-lib/modules/mctc_io_write_aims.mod": "b20cae949c669f928e39bc5a0acb3454ee79f07320a3d8f94d838c30edfc9259",
+   "include/mctc-lib/modules/mctc_io_write_cjson.mod": "ebd15c798aa046903fe5136e4470328c4caf8216530f572fba4de53165f122c8",
+   "include/mctc-lib/modules/mctc_io_write_ctfile.mod": "bd747ff2351d1768272f2fecdc8aa77f1cad46b4d9c6b4ba932e4f9723aac128",
+   "include/mctc-lib/modules/mctc_io_write_gaussian.mod": "73eb50138b79ae78388a687f3aa7cecc1c11230161b97a5f89d52c24296d0dec",
+   "include/mctc-lib/modules/mctc_io_write_genformat.mod": "5517cb955988a594a288ab22cb5146368b3e784ccbde317a3a194d7f6f03fa92",
+   "include/mctc-lib/modules/mctc_io_write_pdb.mod": "9782ccc91ba472c70ad119b712ff0c9d301b4949a5db0d0c5d1463e23e93b050",
+   "include/mctc-lib/modules/mctc_io_write_pymatgen.mod": "097bd01c7991bc5834d625e0ef556e32452d46d3094102326381dfc46777da5c",
+   "include/mctc-lib/modules/mctc_io_write_qchem.mod": "65259c3f88c3cf9a8610d809d0116aee9bbaffc2e0dd44dde680c42a9746e7ad",
+   "include/mctc-lib/modules/mctc_io_write_qcschema.mod": "69128f51606b74e3f97f8d281ccdd68822dc83b9502df548eed8935695e96d01",
+   "include/mctc-lib/modules/mctc_io_write_turbomole.mod": "244a16ac3753c2de18f1b93d3351fda8f341ed69066b70dd8882e02a10e5f4a4",
+   "include/mctc-lib/modules/mctc_io_write_vasp.mod": "e7acaad170f295c8871e1962c500d4e124fe1f6e2552a49a62877efe8fc7b6a3",
+   "include/mctc-lib/modules/mctc_io_write_xyz.mod": "9b0cc66c7f040e9a0b45df428d77362f72e57f24ae2615a2429dd80cc2b69754",
+   "include/mctc-lib/modules/mctc_ncoord.mod": "db8f8cb601c7e6939fcc0013dd5cffb8b9fb0d176e6f7b593ac650b8c3ff69dc",
+   "include/mctc-lib/modules/mctc_ncoord_dexp.mod": "a5faa855dd0e93fa28cb57df682625fd67ce5455d5e0bd00583ff9b8c1cc3df5",
+   "include/mctc-lib/modules/mctc_ncoord_erf.mod": "5c2392081e64da356e514a88addaa0cc3725bd805b755281a446fa5f983b8bd4",
+   "include/mctc-lib/modules/mctc_ncoord_erf_dftd4.mod": "dc4b4efc6add3a3bfd13711d4dce4120e16aeaae438eae63b4e5978a40212456",
+   "include/mctc-lib/modules/mctc_ncoord_erf_en.mod": "3c6da1756722fde1cd7fa4574a79c0fb81adbd4d15790fdf1ecaf1256e2878c4",
+   "include/mctc-lib/modules/mctc_ncoord_exp.mod": "c88a7b58d24c702346fbbce34d4ae5ec24994cbffb20f1d3cf12c109855661d5",
+   "include/mctc-lib/modules/mctc_ncoord_type.mod": "718e2e99d3c9c8d96678f58d11e9147863c27db6d479a8ee44e1cd4f48c647d1",
+   "include/mctc-lib/modules/mctc_version.mod": "97f3ad6ce5497452c7b78284fe70d8622ca4381deb51e51a04122ddfc50e7158",
+   "lib/cmake/mctc-lib/Findjonquil.cmake": "aa74256a03e15a37bc906db3cac39dd2124a29554c92b27aa812545fd0005777",
+   "lib/cmake/mctc-lib/Findtoml-f.cmake": "00c7a54a4feaa32e8ee57109a5b74183a34af0cd8c794cd887cf6dcfcd0f81c0",
+   "lib/cmake/mctc-lib/mctc-lib-config.cmake": "38bb5d68b0b2a976d09fc0fea1abbe744e0030990f717f865edaf288f84a7970",
+   "lib/cmake/mctc-lib/mctc-lib-targets.cmake": "9085e5451bf542efc537a2d401ae59192d6b9b5b9e15f5392dfd8a68aea616fe",
+   "lib/cmake/mctc-lib/mctc-utils.cmake": "c90593de9ab6e89e786c658708778812d11964d9dab89f9014f8db487efa428c",
+   "lib/libmctc-lib.0.dylib": "e26739e7bf9a04e02acd85c6cc2db74084cd72fea4bbc8442c0b49300b527bca",
+   "lib/libmctc-lib.dylib": "e26739e7bf9a04e02acd85c6cc2db74084cd72fea4bbc8442c0b49300b527bca",
+   "lib/pkgconfig/mctc-lib.pc": "8817badd0b32988217200edc80f1b121bc5ea8004e14c11439ba10f5e9a90c5c",
+   "share/licenses/mctc-lib/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "simple-dftd3": {
+   "bin/s-dftd3": "5716ffc654000058dc2aca2083dbc1a5426bef2a8be9b778306cec498ee27088",
+   "include/dftd3.h": "05bdf4bbf184612fffb21d801cf4e74b2d056f4820182bb9e9e7c180829af45b",
+   "include/s-dftd3.h": "78af5a850714620a9ed4f6f9104ca5ba5a19f8830ce8f4884eba2861e3003a9d",
+   "include/s-dftd3/gcc-14.3.0/dftd3.mod": "291e8c85808c3ebae254bb80d0cc929339682eb15d0d569ee6897de299090381",
+   "include/s-dftd3/gcc-14.3.0/dftd3_api.mod": "aada96b23b4138648934e1963524ed92ce56078a4dd4523a35246699076109e6",
+   "include/s-dftd3/gcc-14.3.0/dftd3_citation.mod": "07aafe18ec04d79afbc5f4ef8fc673d4a7ff17442071cc5556045099c6a52d0d",
+   "include/s-dftd3/gcc-14.3.0/dftd3_cutoff.mod": "c7aa8abdf72e4063d4de4adc424e589f4437ceb49ab7e2f33f264f96402083fb",
+   "include/s-dftd3/gcc-14.3.0/dftd3_damping.mod": "5613b0a737dc833b5b9e12b626427cdf96fe9b7d61a0804f296d53a82c9f8df8",
+   "include/s-dftd3/gcc-14.3.0/dftd3_damping_atm.mod": "124567905836019c32d07c3c841bc8525eff1a88df05aee939e05df9d65eb350",
+   "include/s-dftd3/gcc-14.3.0/dftd3_damping_mzero.mod": "8e65d275d896a035608c7b2d56dea61fe259fb3d0ff886519f7ebb9d2e7cb317",
+   "include/s-dftd3/gcc-14.3.0/dftd3_damping_optimizedpower.mod": "b53c6fd2c182a1f10f2944d8605f68a8abe2cac0aa7afe80be34f860cce6e7ff",
+   "include/s-dftd3/gcc-14.3.0/dftd3_damping_rational.mod": "c99c48e0c63ebaf967016b0772b2a503a2078e0eb23858f8ec24e7e6dbdbc34a",
+   "include/s-dftd3/gcc-14.3.0/dftd3_damping_zero.mod": "a1bca042fb10b305c14bac03edf0661d52b5e2bf989af2bf3a47cc7fec624d07",
+   "include/s-dftd3/gcc-14.3.0/dftd3_data.mod": "023f32dce82a87f89350919ea93854a8dded49e18bd0008e74060aadc899df1f",
+   "include/s-dftd3/gcc-14.3.0/dftd3_data_covrad.mod": "af83101ffecf8ba9185c37f361092d94cffdcd29ad947dc324f576e4b85dca66",
+   "include/s-dftd3/gcc-14.3.0/dftd3_data_r4r2.mod": "d9d005b2fc1c470c4935e059cb76e1cba11b0e62f18fb1a534c6b9e5929e94ab",
+   "include/s-dftd3/gcc-14.3.0/dftd3_data_vdwrad.mod": "24e1fa3fafe3c7b7b925fcd5b001cb07f00851aca98a82b80221edb4ea38a441",
+   "include/s-dftd3/gcc-14.3.0/dftd3_disp.mod": "278090fd35ba5df9b056344bdc2ad76a1bfa9a56cdc778824de4e6903c72e411",
+   "include/s-dftd3/gcc-14.3.0/dftd3_model.mod": "97efa24f4db7a19d3f65822dc789214fa595f8d0a16ada0a17d9d608eb14a3c4",
+   "include/s-dftd3/gcc-14.3.0/dftd3_ncoord.mod": "1817cc4fd0336e51741f9e12f2665c317ea42e31cb62270ff61b16b614842bd0",
+   "include/s-dftd3/gcc-14.3.0/dftd3_output.mod": "9e8a6539e6403bf761407d3005c41aef108773e00029aece9f7823a51085e8bf",
+   "include/s-dftd3/gcc-14.3.0/dftd3_param.mod": "6cdd1725755ce966e55f4537dd81f915149e0dc86364b45af55555f02eccc5b3",
+   "include/s-dftd3/gcc-14.3.0/dftd3_reference.mod": "90beb28d48607b76977b610d6a81292af618799e39a54376c66b6eb5ec798e32",
+   "include/s-dftd3/gcc-14.3.0/dftd3_utils.mod": "8f3b4337a05be971b6e38cc296bffbd6fd0a0d7fad9cd24803402b9f1c29e1c5",
+   "include/s-dftd3/gcc-14.3.0/dftd3_version.mod": "b275833d4637fde181d9866f584bd73a332c23b80ffc89a7ae60347a985c08d0",
+   "lib/libs-dftd3.1.dylib": "0a315b8bf0776c827aaaacb6de211e64014d49202ae0dbf70f17f8f359cdee22",
+   "lib/libs-dftd3.dylib": "0a315b8bf0776c827aaaacb6de211e64014d49202ae0dbf70f17f8f359cdee22",
+   "lib/pkgconfig/s-dftd3.pc": "51bd7b284b211f7bda0d88c3940c71fdebede00a65cbd02f4f6377fede1ffe87",
+   "share/licenses/s-dftd3/COPYING": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+   "share/licenses/s-dftd3/COPYING.LESSER": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+   "share/s-dftd3/parameters.toml": "472d13ce83801f3ab9741a477637c9e05085307c9a3e2169812f38e837129fd5"
+  },
+  "toml-f": {
+   "include/toml-f/modules/tomlf.mod": "8ffa97fd8a42ca0452541b1f5defe0fc5d88090b857c57a9320d0295cba6e2c0",
+   "include/toml-f/modules/tomlf_all.mod": "f0eb17a11784bbe808a5d24c0589f3d2dcb817a883b2219e8f7832ae56aa40ec",
+   "include/toml-f/modules/tomlf_build.mod": "98a7d6bf042d4e2f3b3a5e3f4de9cdcb26bdea7bb6ebe885e26e7f3735be10a3",
+   "include/toml-f/modules/tomlf_build_array.mod": "2d84c76f24016fb04317278ac79d94a5ea0fd637525dad18edfaa96b5d893219",
+   "include/toml-f/modules/tomlf_build_keyval.mod": "d216bc0c1330e91122f88f29192c28c9a6f5e7d740f4e20bd82229a5eb55ba9e",
+   "include/toml-f/modules/tomlf_build_merge.mod": "d10750dde058bc5a0fb5c846d30984111a93dc0d661f843e5de0185c2c67bbd4",
+   "include/toml-f/modules/tomlf_build_path.mod": "91ec4bf095235dee6ba533c8db3b0b20a3fee4e62062cabfe1a7a1378506acad",
+   "include/toml-f/modules/tomlf_build_table.mod": "244f45a329cf6964c11411c0864335477fdcab45b31c2e9c53bf56cf2f2d7db7",
+   "include/toml-f/modules/tomlf_constants.mod": "91588b4e9b6b274dae0b53875e595eb6a8b20dd7ca947537450efd0c90f6500d",
+   "include/toml-f/modules/tomlf_datetime.mod": "b36d9abc443c2b90684a01bd4107de8a97f085bdc4c6d492e52eb1bf4802568c",
+   "include/toml-f/modules/tomlf_de.mod": "76746d50ccb126708b80013954556188fc722688dfa33757d15a7470dca2b92b",
+   "include/toml-f/modules/tomlf_de_abc.mod": "17de35e559bf351cca868d03c01703a79ed517d409a5b785c464915ce97dc0d5",
+   "include/toml-f/modules/tomlf_de_context.mod": "bf08e6168fef065252040465ee4ae6400cd77cfeeb2b1dbfffac216351d95ddf",
+   "include/toml-f/modules/tomlf_de_lexer.mod": "3109a26752dcbbd09642696416f48d494275223a3c80b415c8dc78cdca06ca65",
+   "include/toml-f/modules/tomlf_de_parser.mod": "00b2243dc6c72044c3f8ee2be239cd4e2d8c1665efe0ba0db938ca52457cb8a0",
+   "include/toml-f/modules/tomlf_de_token.mod": "1a0475cb4feb6a12204102598600e18d049676b130fb9201c26a42a6be99a113",
+   "include/toml-f/modules/tomlf_diagnostic.mod": "5a1fc3398da4a3902550f00861d1a24cb63479d0eca0852ae94d536c87294f55",
+   "include/toml-f/modules/tomlf_error.mod": "2b5e039d829d73c7e548152bc95636d6df2601f4cc2472bad91e796310ba78e7",
+   "include/toml-f/modules/tomlf_ser.mod": "3b60478f60993b4bf7b15b0ea6febf22807577c6b50a44faafc71da1a4b4eb2c",
+   "include/toml-f/modules/tomlf_structure.mod": "b2ce7ec3dcbaec169aa06458af08b8133cc32e9b1307bb7a419225abaadefd81",
+   "include/toml-f/modules/tomlf_structure_array_list.mod": "16169a634672434c7a3d92ce4a3f3e78602255895b1e4ccd80b425c7717555a3",
+   "include/toml-f/modules/tomlf_structure_list.mod": "3c54773a1c06b9e739ae19589785a359e2b0d54c5454a857bb4283391e1a3448",
+   "include/toml-f/modules/tomlf_structure_map.mod": "3a93f004ce0dd998993d275d6c24e1a83d51f72a228bb5637701f2a3a28f868d",
+   "include/toml-f/modules/tomlf_structure_node.mod": "5a3a29d830a35b09c53f18745a5c6a93d81f29c5860f88593d7e96d03c945b28",
+   "include/toml-f/modules/tomlf_structure_ordered_map.mod": "6d0a063de4943a876e5bd7e1caaa3393967c6ad9ba5b806e66e8fbbb31eb5d0b",
+   "include/toml-f/modules/tomlf_terminal.mod": "51443b63376006ca5b2d59bcd87faab11353f2ebbd2c6d749cce80b0b7f0f349",
+   "include/toml-f/modules/tomlf_type.mod": "521ec3ec980328e50a7e4b4afa1eaa5b018d834a29f996d789cf329b2c1782e9",
+   "include/toml-f/modules/tomlf_type_array.mod": "7d26ee444b781a520d41ba8c82b771277bb703cbb4764e58cfbd42705d285e6d",
+   "include/toml-f/modules/tomlf_type_keyval.mod": "e8e381c7f1cb44bab3cba06d1a5e3ca261f6eb688c33fcd066079b1b6e33279c",
+   "include/toml-f/modules/tomlf_type_table.mod": "a1b60bfbdcf3da4e778dbf7aa23fe50ffd067b31b04d18245725514c4512880f",
+   "include/toml-f/modules/tomlf_type_value.mod": "46a37df997ab6a7d6e7c8bbcdc467c3a587aa5aaad22a007ddec2c0f8394b0ee",
+   "include/toml-f/modules/tomlf_utils.mod": "a1641cc2e5290e7bd5114fb66a5d064285f5464e0dc534a4dcd9fefa14ca9acd",
+   "include/toml-f/modules/tomlf_utils_io.mod": "27654efcab24f0274df95ef01b5ee4724703da8953eab93daeef68ed819c89d0",
+   "include/toml-f/modules/tomlf_utils_sort.mod": "2249cea934e05c748f93b6c093f08fcf2712f10770a77cb5251e9d006af82ef3",
+   "include/toml-f/modules/tomlf_version.mod": "6a115ba7c732ff29cd652be25b80efe8a5362c2a799c6086800e078231c8745f",
+   "lib/cmake/toml-f/Findtest-drive.cmake": "b629a23bfd2beb9d299ad03b0ea7e6ab1cfbb7127e63c1ab17528bd3d7bd8d32",
+   "lib/cmake/toml-f/toml-f-config.cmake": "256b46b64d6c63a47df924ed8f2e7e9e4ba89de07fd6ffa4c1d7735c9af417ed",
+   "lib/cmake/toml-f/toml-f-targets.cmake": "d11796e2ea623c958e04a507e18a10e45d68c72cdbfc2c68c129f71829ae8868",
+   "lib/libtoml-f.0.dylib": "6d15e9c85217269a8a299395e75eaad642aa0098a47223b2e74141716d8c4066",
+   "lib/libtoml-f.dylib": "6d15e9c85217269a8a299395e75eaad642aa0098a47223b2e74141716d8c4066",
+   "lib/pkgconfig/toml-f.pc": "b9e5b944b6147724c69bebf0aaaf699403d922977ba4b2784fb2dfd8827ecb18",
+   "share/licenses/toml-f/LICENSE-Apache": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+   "share/licenses/toml-f/LICENSE-MIT": "aae148780b8012a964c33894d1414ff183b0b67a76fcc63f8893d3f816909e39"
+  }
+ },
+ "n_files_hashed": {
+  "dftd3-python": 33,
+  "jonquil": 14,
+  "mctc-lib": 68,
+  "simple-dftd3": 31,
+  "toml-f": 43
+ },
+ "constants": {
+  "set": "CODATA 2018",
+  "bohr_angstrom": 0.529177210903,
+  "hartree_eV": 27.211386245988,
+  "note": "hartree_eV is twice the Rydberg energy of scripts/32 (13.605693122994 eV)",
+  "ase_units_default_codata": "2014",
+  "ase_hartree_eV": 27.211386024367243,
+  "ase_bohr_angstrom": 0.5291772105638411
+ },
+ "cutoffs_bohr": {
+  "two_body": 60.0,
+  "three_body": 40.0,
+  "coordination_number": 40.0,
+  "source": "defaults of the installed version, never set in a production call; confirmed by self-test T9"
+ },
+ "parameters": {
+  "primary": {
+   "damping": "rational",
+   "s6": 1.0,
+   "s8": 0.7875,
+   "s9": 0.0,
+   "a1": 0.4289,
+   "a2": 4.4407,
+   "alp": 14.0
+  },
+  "variant1_atm": {
+   "damping": "rational",
+   "s6": 1.0,
+   "s8": 0.7875,
+   "s9": 1.0,
+   "a1": 0.4289,
+   "a2": 4.4407,
+   "alp": 14.0
+  },
+  "variant2_zero": {
+   "damping": "zero",
+   "s6": 1.0,
+   "s8": 0.722,
+   "s9": 0.0,
+   "rs6": 1.217,
+   "rs8": 1.0,
+   "alp": 14.0
+  }
+ },
+ "threads": "4",
+ "parameter_table": {
+  "path": "$PREFIX/share/s-dftd3/parameters.toml",
+  "sha256": "472d13ce83801f3ab9741a477637c9e05085307c9a3e2169812f38e837129fd5"
+ }
+}

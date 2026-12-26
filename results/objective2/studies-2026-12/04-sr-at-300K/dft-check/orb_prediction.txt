@@ -1,0 +1,9 @@
+m02 660 ORB near-far 157.3 (from run 157.3) meV
+m02 1155 ORB near-far 223.8 (from run 223.6) meV
+m12 660 ORB near-far 108.8 (from run 108.8) meV
+m12 1155 ORB near-far 70.8 (from run 70.8) meV
+m16 660 ORB near-far 261.5 (from run 261.5) meV
+m16 1155 ORB near-far 122.9 (from run 122.9) meV
+m26 660 ORB near-far 7.7 (from run 7.6) meV
+m26 1155 ORB near-far 11.0 (from run 11.0) meV
+mean 120.4681396484375

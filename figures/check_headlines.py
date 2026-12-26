@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Recompute the headline numbers of ../README.md and figures/README.md from data files, and stop if one has changed.
+usage: python figures/check_headlines.py      (needs numpy and scipy)
+
+What it covers: numbers read from tables in this repository. The DFT tables are themselves
+recomputed from raw DFT outputs by check_pairs.py, check_dft.py and check_numbers.py (see ../README.md). The main statements of the two
+pages are also searched for in their text, so an edit that changes one of them stops the script."""
+import contextlib, csv, io, json, os, sys
+import numpy as np
+from scipy import stats
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+O2 = os.path.join(HERE, '../results/objective2'); DT = f'{O2}/defect-transport-2026-12'; ST = f'{O2}/studies-2026-12'
+count = 0
+
+
+def table(path):
+    return list(csv.DictReader(open(path, encoding='utf-8')))
+
+
+def interval(v):
+    v = np.array(v, float); h = stats.t.ppf(.975, len(v) - 1) * v.std(ddof=1) / len(v) ** .5
+    return v.mean(), v.mean() - h, v.mean() + h
+
+
+def check(name, values, quoted, tol=.51):
+    """Quoted values are rounded, so the default tolerance is half a unit of the last digit."""
+    global count
+    values, quoted = np.atleast_1d(values), np.atleast_1d(quoted)
+    assert len(values) == len(quoted) and (abs(values - quoted) <= tol).all(), f'{name}: computed {values}, quoted {quoted}'
+    count += len(quoted); print(f'ok  {name}: ' + ', '.join(f'{v:.1f}' for v in values))
+
+
+hosts = ('m02', 'm12', 'm16', 'm26'); hops = ('m00p0', 'm01p0', 'm02p0', 'm02p1')
+rows = table(f'{DT}/figures-2026-12-25/fig1_data.csv')
+for el, q in (('Na', (-132, -165, -98)), ('Sr', (138, 96, 180)), ('Bi', (209, 159, 259))):
+    v = [float(r['first_minus_far_meV']) for r in rows if r['substituent'] == el and r['host'] in hosts]
+    assert len(v) == 4 and len(set(np.sign(v))) == 1; check(f'{el} binding, mean and 95 % (DFT)', interval(v), q)
+
+rows = [r for r in table(f'{DT}/figures-2026-12-25/fig3_pair_energies.csv') if r['element'] == 'Na']
+extra = {r['host']: float(r['excess_meV']) for r in rows}
+check('extra binding of a Na pair, by host (DFT)', [extra[h] for h in hosts], (-225, -213, -206, -79))
+check('extra binding, three new hosts, mean and 95 % (DFT)', interval([extra[h] for h in hosts[1:]]), (-166, -353, 21))
+
+rows = {r['hop']: r for r in table(f'{ST}/02-true-saddles/true_saddle_dft.csv')}
+check('old barriers, superseded (DFT)', [float(rows[h]['KRA_old_top_meV']) for h in hops], (414, 234, 269, 325))
+check('barriers at true saddles (DFT)', [float(rows[h]['KRA_true_saddle_meV']) for h in hops], (225, 177, 250, 293))
+near, far = ([float(rows[h][k]) for h in hops] for k in ('Sr_shift_second_shell_meV', 'Sr_shift_far_meV'))
+check('Sr shift, second shell, mean and 95 % (DFT)', interval(near), (0, -12.4, 12.4), .06); check('Sr shift, far, mean and 95 % (DFT)', interval(far), (7.4, -1.2, 16.1), .06)
+assert max(map(abs, near + far)) < 14; check('largest Sr shift (DFT)', max(map(abs, near + far)), 13.2, .06)
+orb = {(r['hop'], r['position']): float(r['dKRA_matched_meV']) for r in table(f'{ST}/02-true-saddles/true_saddle_orb.csv') if r['dopant'] == 'Sr'}
+assert max(abs(orb[h, p] - v) for p, s in (('S2', near), ('F', far)) for h, v in zip(hops, s)) < 8; print('ok  potential against DFT, Sr shifts: within 8 meV'); count += 1
+
+rows = table(f'{ST}/03-barrier-vs-strain/strain_dft.csv')
+k = {(r['hop'], int(r['strain_pct'])): float(r['KRA_dft']) for r in rows}; o = {(r['hop'], int(r['strain_pct'])): float(r['KRA_orb']) for r in rows}
+squeeze = [k[h, -1] - k[h, 0] for h in hops]; stretch = [k[h, 1] - k[h, 0] for h in hops]
+check('1 % compression, by hop (DFT)', squeeze, (38, 40, 38, 41)); check('1 % stretch, by hop (DFT)', stretch, (-43, -41, -47, -51))
+check('1 % compression, mean and 95 % over hops (DFT)', interval(squeeze), (40, 37, 42)); check('1 % stretch, mean and 95 % over hops (DFT)', interval(stretch), (-45, -52, -38))
+check('the same changes in the potential', [np.mean([o[h, s] - o[h, 0] for h in hops]) for s in (-1, 1)], (40, -47))
+
+site = [r for r in json.load(open(f'{ST}/06-site-check/results/na_hosts1.json')) if r['bulk'] == 'vcr' and r['eps'] == 10 and r['case'] == 'central' and r['d'] > -.201]
+check('share of Na on the Pb site in %, lowest and highest (PBE)', [100 * f(r['f_Pb'] for r in site) for f in (min, max)], (52, 99))
+check('vacancies per dissolved Na, lowest and highest', [f(r['V_per_Na'] for r in site) for f in (min, max)], (.04, .99), .006)
+a = json.load(open(f'{ST}/06-site-check/results/na_read1.json'))['assoc_meV']
+check('interstitial Na and the vacancy (DFT)', [a[h]['near_minus_far'] for h in hosts], (304, 360, 261, 97))
+r = json.load(open(f'{ST}/07-m30-relaxation/fixed_readout.json')); check('fifth host m30, Na and Bi (DFT)', [r[e]['near_minus_far_meV'] for e in ('Na', 'Bi')], (-123, 222))
+
+rows = table(f'{ST}/04-sr-at-300K/sr300_by_host.csv')
+check('Sr at 300 K, mean and 95 % (potential)', interval([float(r['orb_300K_meV']) for r in rows]), (109, 57, 162))
+check('Sr at 0 K, mean (potential)', np.mean([float(r['orb_0K_meV']) for r in rows]), 142)
+
+rows = table(f'{ST}/05-dopant-coverage/blocking_limit.csv')
+slow = {(r['case'][:6], '30' in r['case'], float(r['dopant_fraction'])): 100 * (1 - float(r['D_over_D0_300K'])) for r in rows}
+for key, name, q in ((('B site', False), '6 sites closed', (2, 8, 17)), (('A site', False), '12 sites closed', (4, 21, 40)), (('B site', True), '30 sites closed', (10, 45, 78))):
+    check(f'slowing at 1, 5, 10 %, {name} (lattice model)', [slow[(*key, c)] for c in (.01, .05, .1)], q)
+
+rows = [r for r in table(f'{DT}/figures-2026-12-25/fig3_thresholds_by_host.csv') if r['case'].startswith('Random Na: pair')]
+t = {r['host_or_end']: (float(r['threshold_pct_native_1e-5']), float(r['threshold_pct_native_5e-5'])) for r in rows}
+for h in hosts: check(f'Na threshold in %, {h} (site model)', t[h], (.8, 3.1) if h == 'm26' else (3.3, 4.6), .051)
+rows = table(f'{ST}/04-sr-at-300K/sr300_by_host.csv')
+check('Sr at 300 K with the two-way value for m16', interval([float(r['orb_300K_two_way_one_pair_meV'] if r['host'] == 'm16' else r['orb_300K_meV']) for r in rows]), (113, 64, 163))
+sat = {(r['host'], r['d']): 100 * r['soluble'] for r in site}
+check('solubility of Na in % with solid PbI2, lowest and highest', [f(sat[h, 0.] for h in hosts) for f in (min, max)], (.01, .19), .006)
+assert all(sat[h, -.1] > 1 for h in hosts[:3]) and all(sat[h, -.05] < 1 for h in hosts) and sat['m26', -.2] < 1
+
+# Share of the Na-on-Pb charge met by vacancies (400 K defect model) against the threshold (300 K site model), each at its own Na content
+os.environ.setdefault('CS_WORKDIR', HERE); os.chdir(f'{DT}/figures-2026-12-25'); sys.path.insert(0, '.'); sys.dont_write_bytecode = True
+with contextlib.redirect_stdout(io.StringIO()): import na_threshold_model as M
+E = {r['host']: (float(r['E_1_meV']), float(r['E_2_meV'])) for r in table('fig3_pair_energies.csv') if r['element'] == 'Na'}; shares = []
+for r in site:
+    if r['d'] not in (-.2, -.1, 0.): continue
+    share = 100 * r['V_per_Na'] / r['f_Pb']; shares.append(share)
+    assert all(share > M.threshold(v, *E[r['host']], c=r['Na_dissolved'] * r['f_Pb']) for v in (1e-5, 5e-5)), r
+d3 = [r for r in table(f'{ST}/06-site-check/results/na_site_readings.csv') if r['method'] == 'PBE+D3' and float(r['mu_PbI2_eV']) in (-.2, -.1, 0.)]
+check('share of Na on the Pb site in %, lowest and highest (PBE+D3)', [f(float(r['share_on_Pb_pct']) for r in d3) for f in (min, max)], (50, 50)); few = []
+for r in d3:
+    p, v, c = float(r['share_on_Pb_pct']) / 100, float(r['vacancies_per_Na']), float(r['Na_dissolved_pct']) / 100; few.append(100 * v / p)
+    assert v < .01 and few[-1] < 1 and all(few[-1] < M.threshold(n0, *E[r['host']], c=c * p) for n0 in (1e-5, 5e-5)), r
+assert len(few) == 12; print(f'ok  the same with dispersion: at most {max(few):.2f} %, below the threshold in 12 of 12'); count += 1
+assert len(shares) == 12; check('charge of Na on Pb met by vacancies in %, lowest and highest; above the threshold in 12 of 12', [min(shares), max(shares)], (7, 99), .6)
+
+# The front page and the caption page must quote the numbers that the data give
+n = {}
+for el in ('Na', 'Sr', 'Bi'):
+    m, lo, hi = interval([float(r['first_minus_far_meV']) for r in table('fig1_data.csv') if r['substituent'] == el and r['host'] in hosts]); n[el] = [round(abs(v)) for v in (m, lo, hi)]
+c, s = interval(squeeze), interval(stretch); old = [table(f'{ST}/02-true-saddles/true_saddle_dft.csv')[i] for i in range(4)]
+tru, top = ([round(float(r[k])) for r in old] for k in ('KRA_true_saddle_meV', 'KRA_old_top_meV')); a300 = [round(v) for v in interval([float(r['orb_300K_meV']) for r in rows])]
+raw = [json.load(open(f'{ST}/01-two-na-pairs/pair_readings.json'))[h]['Na']['excess'] for h in hosts]
+quotes = {'../README.md': [f"attracts it by {n['Na'][0]} meV [95 % interval {n['Na'][2]} to {n['Na'][1]}]", f"repels it by {n['Bi'][0]} meV [{n['Bi'][1]} to {n['Bi'][2]}]", f"by {n['Sr'][0]} meV [{n['Sr'][1]} to {n['Sr'][2]}]",
+                           f"adds {-max(raw):.0f} to {-min(raw):.0f} meV of binding", f'are {min(tru)} to {max(tru)} meV', f'values of {min(top)} to {max(top)} meV',
+                           f'+{c[0]:.0f} meV [{c[1]:.0f}, {c[2]:.0f}]', f'−{-s[0]:.0f} meV [−{-s[1]:.0f}, −{-s[2]:.0f}]', f"by only {slow['B site', False, .01]:.0f} % at 1 % dopant", f'supply {min(shares):.0f} to {max(shares):.0f} % of the charge'],
+          'README.md': [f"Na −{n['Na'][0]} [−{n['Na'][1]}, −{n['Na'][2]}]", f"Sr +{n['Sr'][0]} [{n['Sr'][1]}, {n['Sr'][2]}]", f"+{n['Bi'][0]} [{n['Bi'][1]}, {n['Bi'][2]}]", 'they are {}, {}, {} and {} meV'.format(*tru), '({}, {}, {}, {} meV)'.format(*top),
+                        f'+{c[0]:.0f} meV [{c[1]:.0f}, {c[2]:.0f}]', f'−{-s[0]:.0f} meV [−{-s[1]:.0f}, −{-s[2]:.0f}]', f'+{a300[0]} meV [{a300[1]}, {a300[2]}]']}
+for name, phrases in quotes.items():
+    text = ' '.join(open(os.path.join(HERE, name), encoding='utf-8').read().split())
+    for q in phrases: assert q in text, f'{name} does not say "{q}"'
+    print(f'ok  {len(phrases)} statements in {os.path.normpath(os.path.join("figures", name))} quote these values')
+print(f'{count} headline numbers reproduced')

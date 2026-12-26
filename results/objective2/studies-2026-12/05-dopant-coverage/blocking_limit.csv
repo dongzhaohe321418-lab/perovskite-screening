@@ -1,0 +1,21 @@
+case,dopant_fraction,D_over_D0_300K,se
+no dopant check (E=0),0.01,1.0,nan
+Sr-like: +124 meV first shell,0.01,0.983796232117389,1.8745129339970264e-05
+"B site, first shell fully closed (+0.6 eV)",0.01,0.9835499842690814,7.187424999457868e-05
+"A site, first shell fully closed (+0.6 eV)",0.01,0.9570942133445991,0.00031329179839686684
+"B site, first+second shell closed (30 iodides)",0.01,0.8993830223149262,0.0010375054938940589
+no dopant check (E=0),0.03,1.0,nan
+Sr-like: +124 meV first shell,0.03,0.9504380076014978,0.00012017987912432938
+"B site, first shell fully closed (+0.6 eV)",0.03,0.9498381211225605,0.0003524397434644596
+"A site, first shell fully closed (+0.6 eV)",0.03,0.8699546492377194,0.0011098496659093704
+"B site, first+second shell closed (30 iodides)",0.03,0.7110824384542133,0.0028208573075968906
+no dopant check (E=0),0.05,1.0,nan
+Sr-like: +124 meV first shell,0.05,0.9181365515057741,0.0005560785021022181
+"B site, first shell fully closed (+0.6 eV)",0.05,0.916345337819096,0.00010568327241529622
+"A site, first shell fully closed (+0.6 eV)",0.05,0.7913499049538861,0.0020981688112034183
+"B site, first+second shell closed (30 iodides)",0.05,0.5512294802286699,0.0063009813267601075
+no dopant check (E=0),0.1,1.0,nan
+Sr-like: +124 meV first shell,0.1,0.8350870889486122,0.0011674250342512133
+"B site, first shell fully closed (+0.6 eV)",0.1,0.833282782186736,0.0005101035253689747
+"A site, first shell fully closed (+0.6 eV)",0.1,0.5983486581875864,0.0022695181893295185
+"B site, first+second shell closed (30 iodides)",0.1,0.21947540477473404,0.008780247635466924

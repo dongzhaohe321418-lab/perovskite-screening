@@ -1,0 +1,42 @@
+[
+ {
+  "host": "m02",
+  "site": "X125",
+  "archived_position": "bridging",
+  "new_file": "s2y_m02_Cl125_collB",
+  "D_new_minus_archived_meV": -68.61351042081336,
+  "E_collapsed_minus_bridging_meV": -68.61351042081336
+ },
+ {
+  "host": "m22",
+  "site": "X90",
+  "archived_position": "bridging",
+  "new_file": "s2y_m22_Cl90_collB",
+  "D_new_minus_archived_meV": -14.528839404846504,
+  "E_collapsed_minus_bridging_meV": -14.528839404846504
+ },
+ {
+  "host": "m22",
+  "site": "X125",
+  "archived_position": "bridging",
+  "new_file": "s2y_m22_Cl125_collB",
+  "D_new_minus_archived_meV": -7.832253295194714,
+  "E_collapsed_minus_bridging_meV": -7.832253295194714
+ },
+ {
+  "host": "m26",
+  "site": "X53",
+  "archived_position": "collapsed",
+  "new_file": "s2y_m26_Cl53_bridgeB",
+  "D_new_minus_archived_meV": 103.9778361536236,
+  "E_collapsed_minus_bridging_meV": -103.9778361536236
+ },
+ {
+  "host": "m23",
+  "site": "X126",
+  "archived_position": "collapsed",
+  "new_file": "s2y_m23_Cl126_bridgeB",
+  "D_new_minus_archived_meV": 44.02462151559786,
+  "E_collapsed_minus_bridging_meV": -44.02462151559786
+ }
+]

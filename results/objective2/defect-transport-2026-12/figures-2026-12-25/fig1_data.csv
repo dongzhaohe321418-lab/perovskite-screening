@@ -1,0 +1,16 @@
+host,substituent,first_minus_far_meV
+m02,Na,-138.14
+m12,Na,-150.3
+m16,Na,-137.18
+m26,Na,-101.46
+m02,Sr,155.03
+m12,Sr,114.25
+m16,Sr,116.53
+m26,Sr,166.47
+m02,Bi,233.34
+m12,Bi,214.75
+m16,Bi,224.93
+m26,Bi,162.88
+mean (95 pct CI -165.3 to -98.2),Na,-131.77
+mean (95 pct CI 95.7 to 180.4),Sr,138.07
+mean (95 pct CI 158.6 to 259.3),Bi,208.97

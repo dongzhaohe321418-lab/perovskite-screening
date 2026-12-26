@@ -1,0 +1,6 @@
+{"host": "m02",
+ "site": "13",
+ "site_tags": {"Na": "Na_r13", "Ca": "Ca_n13", "La": "La_n13"},
+ "V127_archived": "s2_m02_VX53",
+ "int": {"V_near": [127, 53], "V_far": [175, 222], "Ii_near": [49, 90], "Ii_far": [175, 222]},
+ "sub": {"site": 124, "Ii_near": [49, 90], "Ii_far": [175, 222]}}

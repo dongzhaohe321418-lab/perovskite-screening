@@ -1,0 +1,64 @@
+{
+  "source": "dft:/data/work/s3x/b5",
+  "method": "PBE q=+1 single points at ORB endpoints and climbing image. Nearby FA mobile in ORB. All 18 outputs have SCF convergence, JOB DONE, and final total energy.",
+  "paths": {
+    "m00p0": {
+      "energies_Ry": {
+        "host": {
+          "ini0": "-5861.86421432",
+          "ci3": "-5861.83473951",
+          "fin6": "-5861.86614683"
+        },
+        "S2": {
+          "ini0": "-5796.86622940",
+          "ci3": "-5796.83722393",
+          "fin6": "-5796.86813905"
+        },
+        "F": {
+          "ini0": "-5796.86513478",
+          "ci3": "-5796.83569774",
+          "fin6": "-5796.86756192"
+        }
+      },
+      "symmetric_barrier_meV": {
+        "host": 414.171788727296,
+        "S2": 407.6305796445513,
+        "F": 417.02279369275504
+      },
+      "differences_meV": {
+        "S2_minus_host": -6.541,
+        "F_minus_host": 2.851,
+        "S2_minus_F": -9.392
+      }
+    },
+    "m01p0": {
+      "energies_Ry": {
+        "host": {
+          "ini0": "-5861.86712313",
+          "ci3": "-5861.85134036",
+          "fin6": "-5861.86999175"
+        },
+        "S2": {
+          "ini0": "-5796.86769668",
+          "ci3": "-5796.85114612",
+          "fin6": "-5796.86953202"
+        },
+        "F": {
+          "ini0": "-5796.86854772",
+          "ci3": "-5796.85131532",
+          "fin6": "-5796.86935282"
+        }
+      },
+      "symmetric_barrier_meV": {
+        "host": 234.25030695414085,
+        "S2": 237.66737678198228,
+        "F": 239.93571793944886
+      },
+      "differences_meV": {
+        "S2_minus_host": 3.417,
+        "F_minus_host": 5.685,
+        "S2_minus_F": -2.268
+      }
+    }
+  }
+}

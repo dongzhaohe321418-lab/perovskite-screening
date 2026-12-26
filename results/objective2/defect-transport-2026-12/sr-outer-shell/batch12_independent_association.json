@@ -1,0 +1,23 @@
+{
+  "batch": 12,
+  "units": "meV",
+  "observable": "Static DFT association on ORB geometries",
+  "Sr_m02_site_binding": {
+    "124": 117.4529,
+    "136": 166.2169,
+    "76": -3.9217,
+    "172": 9.1962
+  },
+  "Sr_m02_mean_near_minus_mean_far": 139.1977,
+  "Sr_near_sites": [
+    124,
+    136
+  ],
+  "Sr_far_sites": [
+    76,
+    172
+  ],
+  "site_binding_formula": "E(D+V)-E(D)-E(V_site)+E(host)",
+  "Cl_m22_DVb_minus_DVe_same_site_102": 0.7938,
+  "source": "independently parsed b12 PW outputs; see batch12_convergence_progress.json"
+}

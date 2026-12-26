@@ -2,6 +2,13 @@
 
 更新日期：2026-07-23。本文记录已经创建的真实环境，不再是创建前的预案。
 
+> *(Superseded 2026-10-05: 本文记录的是 2026-07-23 的初始部署,不是当前状态。按 2026-08-05 的故障记录,
+> 登录节点已失联(`ssh <EHPC_LOGIN_IP>:22` 超时)。实际跑完生产 CI-NEB 的环境(`$HOME/miniconda3` 下的 conda env
+> `qe`,pslibrary 1.0.0 赝势位于 `/home/ericdft/pseudo`)与重建步骤见 `ehpc/EHPC_REBUILD_GUIDE.md`;
+> 环境依据:`ehpc/EHPC_REBUILD_GUIDE.md` 的「目标环境规格」表、§A2(Miniconda)与 §A5(pslibrary 1.0.0),以及
+> `results/objective1/dft/charge_relaxed/q0_production/q0_cmd.sh`。下文 §5 的 micromamba 路径与 §8 的
+> SSSP 赝势均不是生产所用设置。)*
+
 ## 1. 已部署架构
 
 ```text
@@ -13,7 +20,7 @@ Mac mini
 | 项目 | 实际值 |
 |---|---|
 | 集群名称 | `perovskite-dft` |
-| 集群 ID | `ehpc-sh-j9sajnjxye` |
+| 集群 ID | `<EHPC_CLUSTER_ID>` |
 | 地域 / 可用区 | 华东 2（上海）/ `cn-shanghai-o` |
 | 部署方式 | 精简 |
 | 调度器 | Slurm 22，分区 `comp` |
@@ -21,12 +28,14 @@ Mac mini
 | 登录节点 | `ecs.c7nex.large`，2 vCPU / 4 GB |
 | 计算节点 | `2 x ecs.c7nex.8xlarge`，每台 32 vCPU / 64 GB |
 | 计算资源合计 | 64 vCPU / 128 GB，静态节点 2/2 |
-| 公网 IP | `139.224.62.26` |
+| 公网 IP | `<EHPC_LOGIN_IP>` |
 | 普通用户 | `ericdft` |
-| VPC | `vpc-uf6o7m3zuf0udt3rdflrp` (`Claudescience`) |
-| 交换机 | `vsw-uf6pecwmx53v2s35a0idi` |
+| VPC | `<VPC_ID>` (`Claudescience`) |
+| 交换机 | `<VSWITCH_ID>` |
 | 安全组 | `ehpc-sg` |
-| NAS | `031y61oa5ol6dno1zsz-dbn98.cn-shanghai.nas.aliyuncs.com` |
+| NAS | `<NAS_MOUNT_HOST>` |
+
+公开仓库中，IP、资源 ID 和 NAS 主机名以 `<…>` 占位符代替；实际值见阿里云控制台和本机 `~/.ssh/config`。
 
 原定的单台 `ecs.c7nex.16xlarge` 因上海 O 区无库存而创建失败。最终使用两台
 32 核节点，总核数和总内存保持 64 vCPU / 128 GB。账号原有按量 vCPU 配额为
@@ -47,10 +56,10 @@ Mac mini
 
 ```sshconfig
 Host ehpc
-    HostName 139.224.62.26
+    HostName <EHPC_LOGIN_IP>
     Port 22
     User ericdft
-    IdentityFile /Users/ericdong/.ssh/id_ed25519
+    IdentityFile ~/.ssh/id_ed25519
     IdentitiesOnly yes
     ServerAliveInterval 60
     ServerAliveCountMax 3
@@ -70,8 +79,8 @@ ssh ehpc 'whoami; hostname; sinfo'
 实际共享挂载：
 
 ```text
-/home     <- NAS:/ehpc-sh-j9sajnjxye/home
-/opt      <- NAS:/ehpc-sh-j9sajnjxye/opt
+/home     <- NAS:/<EHPC_CLUSTER_ID>/home
+/opt      <- NAS:/<EHPC_CLUSTER_ID>/opt
 /ehpcdata <- NAS:/
 ```
 
@@ -194,6 +203,14 @@ I.pbe-n-kjpaw_psl.0.2.UPF
 输入文件中的 `pseudo_dir` 必须指向上述绝对路径，并按候选掺杂元素补齐
 `ATOMIC_SPECIES`。归档包保留在 `/home/ericdft/pseudos/`，官方 MD5 为
 `a58f1b3373f330179fd0832c48bb9a52`。
+
+*(Superseded 2026-10-05: 生产输入(q0/q1 CI-NEB)没有使用上面的 SSSP 集,而是 pslibrary 1.0.0 US
+赝势 `Cs.pbe-spn-rrkjus_psl.1.0.0.UPF`(Cs 是 **spn**)、`Pb.pbe-dn-rrkjus_psl.1.0.0.UPF`、
+`I.pbe-n-rrkjus_psl.1.0.0.UPF`,`pseudo_dir` 在作业启动时由 `$HOME/pseudo` 改写为
+`/home/ericdft/pseudo`。依据:`results/objective1/dft/charge_relaxed/q1_production/q1_cineb.neb.in`、
+`ehpc/inputs_stage2/neb_q0_production/q0_cineb.neb.in`、
+`results/objective1/dft/charge_relaxed/PRODUCTION_NEB_STATUS.md`(pseudo_dir 替换)。按上面 SSSP 集计算
+会得到不同的理论指纹,不可与生产势垒比较。以 `ehpc/EHPC_REBUILD_GUIDE.md` §A5 与已提交的生产输入为准。)*
 
 首批任务：
 

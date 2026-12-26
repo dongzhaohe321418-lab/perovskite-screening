@@ -1,0 +1,78 @@
+{
+  "bands": {
+    "host": {
+      "forward_meV": 401.16508624376553,
+      "reverse_meV": 427.4582242510765,
+      "symmetric_meV": 414.311655247421,
+      "energies_relative_to_first_meV": [
+        0.0,
+        73.55523422840702,
+        288.3938906250926,
+        401.16508624376553,
+        271.8028363188086,
+        37.9221960520533,
+        -26.293138007310983
+      ],
+      "SCF_iterations": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "path_error_eV_A": [
+        0.075701,
+        0.072843,
+        0.076008,
+        0.076075,
+        0.081336,
+        0.075512,
+        0.074349
+      ],
+      "maximum_image_one_based": 4
+    },
+    "S2": {
+      "forward_meV": 394.7980300261935,
+      "reverse_meV": 420.7801418987478,
+      "symmetric_meV": 407.7890859624706,
+      "energies_relative_to_first_meV": [
+        0.0,
+        70.06061193236948,
+        282.1585375224346,
+        394.7980300261935,
+        270.53750685073675,
+        38.97323583039042,
+        -25.98211187255426
+      ],
+      "SCF_iterations": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "path_error_eV_A": [
+        0.082244,
+        0.0761,
+        0.076201,
+        0.076547,
+        0.083637,
+        0.083662,
+        0.07596
+      ],
+      "maximum_image_one_based": 4
+    }
+  },
+  "S2_minus_host": {
+    "forward_meV": -6.367056217572042,
+    "reverse_meV": -6.678082352328715,
+    "symmetric_meV": -6.522569284950407
+  },
+  "max_difference_vs_lead_relative_energies_meV": 0.00013582718611360178,
+  "stage2": "Queued after batch 13; batch 13 follows batch 12. Maximum path-step index 13, threshold 0.05 eV/A. No stage-2 launch observed at this check.",
+  "interpretation": "Both initial bands reached the one-step cap above the force threshold. The paired shift describes the starting geometries previously sampled in batch 5. Its sign and size still require a converged saddle comparison."
+}

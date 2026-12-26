@@ -1,0 +1,208 @@
+{
+ "batch": "b5",
+ "source_sha256": "868c489c9f3c8a541cec1a716a4da7c18a28435a214cc500a247ff71cab50a0e",
+ "units": "meV",
+ "definition": "KRA = E(ci3) - (E(ini0)+E(fin6))/2 on ORB v3 mpa FA-free bands (3 of 7 images), DFT single points tot_charge=+1",
+ "cells": {
+  "orbnebA_m00p0_N_fin6": {
+   "E_Ry": -5796.85517378,
+   "total_force_Ry_bohr": 0.074512,
+   "wall": "6m 0.70s"
+  },
+  "orbnebA_m01p0_S2_ini0": {
+   "E_Ry": -5796.86769668,
+   "total_force_Ry_bohr": 0.068824,
+   "wall": "6m 0.17s"
+  },
+  "orbnebA_m01p0_S2_fin6": {
+   "E_Ry": -5796.86953202,
+   "total_force_Ry_bohr": 0.068526,
+   "wall": "6m 2.22s"
+  },
+  "orbnebA_m00p0_S2_ini0": {
+   "E_Ry": -5796.8662294,
+   "total_force_Ry_bohr": 0.074431,
+   "wall": "6m 2.04s"
+  },
+  "orbnebA_m01p0_host_ini0": {
+   "E_Ry": -5861.86712313,
+   "total_force_Ry_bohr": 0.068247,
+   "wall": "5m54.52s"
+  },
+  "orbnebA_m00p0_N_ci3": {
+   "E_Ry": -5796.82243067,
+   "total_force_Ry_bohr": 0.074711,
+   "wall": "6m 0.82s"
+  },
+  "orbnebA_m00p0_S2_fin6": {
+   "E_Ry": -5796.86813905,
+   "total_force_Ry_bohr": 0.073763,
+   "wall": "5m58.76s"
+  },
+  "orbnebA_m01p0_S2_ci3": {
+   "E_Ry": -5796.85114612,
+   "total_force_Ry_bohr": 0.070589,
+   "wall": "6m 0.74s"
+  },
+  "orbnebA_m00p0_host_ini0": {
+   "E_Ry": -5861.86421432,
+   "total_force_Ry_bohr": 0.073855,
+   "wall": "5m50.85s"
+  },
+  "orbnebA_m00p0_F_ini0": {
+   "E_Ry": -5796.86513478,
+   "total_force_Ry_bohr": 0.074786,
+   "wall": "6m 1.77s"
+  },
+  "orbnebA_m01p0_F_ini0": {
+   "E_Ry": -5796.86854772,
+   "total_force_Ry_bohr": 0.069058,
+   "wall": "5m59.05s"
+  },
+  "orbnebA_m00p0_host_ci3": {
+   "E_Ry": -5861.83473951,
+   "total_force_Ry_bohr": 0.074502,
+   "wall": "5m54.14s"
+  },
+  "orbnebA_m01p0_F_ci3": {
+   "E_Ry": -5796.85131532,
+   "total_force_Ry_bohr": 0.070606,
+   "wall": "6m 2.16s"
+  },
+  "orbnebA_m01p0_host_ci3": {
+   "E_Ry": -5861.85134036,
+   "total_force_Ry_bohr": 0.069617,
+   "wall": "5m53.61s"
+  },
+  "orbnebA_m00p0_F_fin6": {
+   "E_Ry": -5796.86756192,
+   "total_force_Ry_bohr": 0.073339,
+   "wall": "5m59.06s"
+  },
+  "orbnebA_m01p0_N_fin6": {
+   "E_Ry": -5796.86176194,
+   "total_force_Ry_bohr": 0.068874,
+   "wall": "6m 1.86s"
+  },
+  "orbnebA_m01p0_F_fin6": {
+   "E_Ry": -5796.86935282,
+   "total_force_Ry_bohr": 0.068543,
+   "wall": "6m 0.76s"
+  },
+  "orbnebA_m00p0_host_fin6": {
+   "E_Ry": -5861.86614683,
+   "total_force_Ry_bohr": 0.073148,
+   "wall": "5m49.83s"
+  },
+  "orbnebA_m01p0_N_ci3": {
+   "E_Ry": -5796.84366154,
+   "total_force_Ry_bohr": 0.070242,
+   "wall": "6m13.74s"
+  },
+  "orbnebA_m00p0_S2_ci3": {
+   "E_Ry": -5796.83722393,
+   "total_force_Ry_bohr": 0.075205,
+   "wall": "6m 1.42s"
+  },
+  "orbnebA_m00p0_N_ini0": {
+   "E_Ry": -5796.8569173,
+   "total_force_Ry_bohr": 0.073981,
+   "wall": "6m 4.95s"
+  },
+  "orbnebA_m01p0_N_ini0": {
+   "E_Ry": -5796.85788715,
+   "total_force_Ry_bohr": 0.068776,
+   "wall": "5m58.07s"
+  },
+  "orbnebA_m00p0_F_ci3": {
+   "E_Ry": -5796.83569774,
+   "total_force_Ry_bohr": 0.074831,
+   "wall": "6m 0.04s"
+  },
+  "orbnebA_m01p0_host_fin6": {
+   "E_Ry": -5861.86999175,
+   "total_force_Ry_bohr": 0.067676,
+   "wall": "5m53.65s"
+  }
+ },
+ "paths": {
+  "m00p0": {
+   "host": {
+    "kra": 414.17178873717785,
+    "fwd": 401.02521973848343,
+    "rev": 427.31835773587227,
+    "dE": -26.29313799738884,
+    "orb_KRA": 438.3491606754433
+   },
+   "S2": {
+    "kra": 407.63057965040207,
+    "fwd": 394.6395237147808,
+    "rev": 420.62163558602333,
+    "dE": -25.982111871242523,
+    "dKRA_vs_host": -6.54120908677578,
+    "d_dE_vs_host": 0.31102612614631653,
+    "orb_dKRA_vs_host": -5.973838196723591,
+    "orb_KRA": 432.3753224787197
+   },
+   "F": {
+    "kra": 417.0227936953306,
+    "fwd": 400.51133267581463,
+    "rev": 433.53425469994545,
+    "dE": -33.02292202413082,
+    "dKRA_vs_host": 2.851004958152771,
+    "d_dE_vs_host": -6.7297840267419815,
+    "orb_dKRA_vs_host": 2.793665107446941,
+    "orb_KRA": 441.1428257828902
+   },
+   "N": {
+    "kra": 457.3536055833101,
+    "fwd": 469.21450462937355,
+    "rev": 445.49270655214787,
+    "dE": 23.721798077225685,
+    "dKRA_vs_host": 43.18181684613228,
+    "d_dE_vs_host": 50.014936074614525,
+    "orb_dKRA_vs_host": 21.516507677233676,
+    "orb_KRA": 459.86566835267695
+   }
+  },
+  "m01p0": {
+   "host": {
+    "kra": 234.2503069639206,
+    "fwd": 214.73552525043488,
+    "rev": 253.76508866250515,
+    "dE": -39.029563412070274,
+    "orb_KRA": 276.5763999752835
+   },
+   "S2": {
+    "kra": 237.6673767864704,
+    "fwd": 225.18184038996696,
+    "rev": 250.15291319787502,
+    "dE": -24.971072807908058,
+    "dKRA_vs_host": 3.41706982254982,
+    "d_dE_vs_host": 14.058490604162216,
+    "orb_dKRA_vs_host": -3.252262724799948,
+    "orb_KRA": 273.32413725048355
+   },
+   "F": {
+    "kra": 239.9357179403305,
+    "fwd": 234.45874617993832,
+    "rev": 245.41268971562386,
+    "dE": -10.95394353568554,
+    "dKRA_vs_host": 5.685410976409912,
+    "d_dE_vs_host": 28.075619876384735,
+    "orb_dKRA_vs_host": 5.221016710720505,
+    "orb_KRA": 281.797416686004
+   },
+   "N": {
+    "kra": 219.90888598561287,
+    "fwd": 193.54928416013718,
+    "rev": 246.26848781108856,
+    "dE": -52.719203650951385,
+    "dKRA_vs_host": -14.341420978307724,
+    "d_dE_vs_host": -13.689640238881111,
+    "orb_dKRA_vs_host": -23.46101359853492,
+    "orb_KRA": 253.11538637674855
+   }
+  }
+ }
+}

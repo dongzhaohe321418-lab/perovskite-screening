@@ -1,0 +1,17 @@
+{
+  "source": "dft:/data/work/s3x/b7",
+  "method": "PBE q=+1 single points on ORB geometries. Endpoint and climbing-image outputs independently checked for electronic convergence, JOB DONE, and energy. Far-Sr control pending.",
+  "energies_Ry": {
+    "orbnebB_m02p0_S2_ci3": "-5796.87115496",
+    "orbnebB_m02p0_S2_fin6": "-5796.89078007",
+    "orbnebB_m02p0_S2_ini0": "-5796.89065969",
+    "orbnebB_m02p0_host_ci3": "-5861.86952585",
+    "orbnebB_m02p0_host_fin6": "-5861.88892555",
+    "orbnebB_m02p0_host_ini0": "-5861.88970221"
+  },
+  "S2_minus_host_meV": {
+    "forward": -9.138,
+    "reverse": 3.067,
+    "symmetric": -3.036
+  }
+}

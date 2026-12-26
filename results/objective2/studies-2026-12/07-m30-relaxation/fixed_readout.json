@@ -1,0 +1,12 @@
+{
+ "Na": {
+  "Eb_136_meV": -137.35,
+  "Eb_76_meV": -14.42,
+  "near_minus_far_meV": -122.93
+ },
+ "Bi": {
+  "Eb_136_meV": 281.14,
+  "Eb_76_meV": 58.68,
+  "near_minus_far_meV": 222.46
+ }
+}

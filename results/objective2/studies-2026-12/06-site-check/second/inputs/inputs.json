@@ -1,0 +1,154 @@
+[
+ {
+  "cell": "s9_m02_Nai",
+  "charge": 1,
+  "nat": 234,
+  "electrons": 1078,
+  "gain_pred_meV": -296.9,
+  "min_heavy_A": 2.98,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.36,
+  "Na_I_A": [
+   2.98,
+   3.21,
+   3.3,
+   3.41,
+   3.83,
+   5.5
+  ]
+ },
+ {
+  "cell": "s9_m26_Nai",
+  "charge": 1,
+  "nat": 234,
+  "electrons": 1078,
+  "gain_pred_meV": -380.8,
+  "min_heavy_A": 3.1,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.48,
+  "Na_I_A": [
+   3.11,
+   3.15,
+   3.17,
+   3.17,
+   5.14,
+   5.37
+  ]
+ },
+ {
+  "cell": "s9_m02_Nai_host",
+  "charge": 0,
+  "nat": 233,
+  "electrons": 1070,
+  "gain_pred_meV": -64.3,
+  "min_heavy_A": 3.15,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.11
+ },
+ {
+  "cell": "s9_m26_Nai_host",
+  "charge": 0,
+  "nat": 233,
+  "electrons": 1070,
+  "gain_pred_meV": -41.5,
+  "min_heavy_A": 3.13,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.08
+ },
+ {
+  "cell": "s9_m02_V",
+  "charge": 1,
+  "nat": 232,
+  "electrons": 1062,
+  "gain_pred_meV": -105.5,
+  "min_heavy_A": 3.05,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.1
+ },
+ {
+  "cell": "s9_m26_V",
+  "charge": 1,
+  "nat": 232,
+  "electrons": 1062,
+  "gain_pred_meV": -220.1,
+  "min_heavy_A": 2.99,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.24
+ },
+ {
+  "cell": "s9_m02_V_host",
+  "charge": 0,
+  "nat": 233,
+  "electrons": 1070,
+  "gain_pred_meV": -96.1,
+  "min_heavy_A": 3.14,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.11
+ },
+ {
+  "cell": "s9_m26_V_host",
+  "charge": 0,
+  "nat": 233,
+  "electrons": 1070,
+  "gain_pred_meV": -103.7,
+  "min_heavy_A": 3.15,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.12
+ },
+ {
+  "cell": "s9_m02_NaPb",
+  "charge": -1,
+  "nat": 233,
+  "electrons": 1066,
+  "gain_pred_meV": -153.4,
+  "min_heavy_A": 3.02,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.12,
+  "Na_I_A": [
+   3.31,
+   3.31,
+   3.36,
+   3.39,
+   3.5,
+   3.51
+  ]
+ },
+ {
+  "cell": "s9_m26_NaPb",
+  "charge": -1,
+  "nat": 233,
+  "electrons": 1066,
+  "gain_pred_meV": -152.4,
+  "min_heavy_A": 3.12,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.17,
+  "Na_I_A": [
+   3.25,
+   3.3,
+   3.32,
+   3.36,
+   3.4,
+   3.54
+  ]
+ },
+ {
+  "cell": "s9_m02_NaPb_host",
+  "charge": 0,
+  "nat": 233,
+  "electrons": 1070,
+  "gain_pred_meV": -114.2,
+  "min_heavy_A": 3.15,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.11
+ },
+ {
+  "cell": "s9_m26_NaPb_host",
+  "charge": 0,
+  "nat": 233,
+  "electrons": 1070,
+  "gain_pred_meV": -131.3,
+  "min_heavy_A": 3.15,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.17
+ }
+]

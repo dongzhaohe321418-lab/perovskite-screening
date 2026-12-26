@@ -1,0 +1,306 @@
+{
+ "quantity": "first-minus-far E_b of B-site substituent with V_I(+) at I127, host m02, DFT single points on MACE-MP-0 geometries, meV",
+ "table": [
+  {
+   "el": "Na",
+   "q": -1,
+   "chi": 0.93,
+   "r6": 1.02,
+   "closed_shell": true,
+   "first_minus_far_meV": -138.1
+  },
+  {
+   "el": "K",
+   "q": -1,
+   "chi": 0.82,
+   "r6": 1.38,
+   "closed_shell": true,
+   "first_minus_far_meV": -106.7
+  },
+  {
+   "el": "Tl",
+   "q": -1,
+   "chi": 1.62,
+   "r6": 1.5,
+   "closed_shell": false,
+   "first_minus_far_meV": -147.5
+  },
+  {
+   "el": "Ag",
+   "q": -1,
+   "chi": 1.93,
+   "r6": 1.15,
+   "closed_shell": false,
+   "first_minus_far_meV": -292.9
+  },
+  {
+   "el": "Ca",
+   "q": 0,
+   "chi": 1.0,
+   "r6": 1.0,
+   "closed_shell": true,
+   "first_minus_far_meV": 52.0
+  },
+  {
+   "el": "Sr",
+   "q": 0,
+   "chi": 0.95,
+   "r6": 1.18,
+   "closed_shell": true,
+   "first_minus_far_meV": 155.0
+  },
+  {
+   "el": "Ba",
+   "q": 0,
+   "chi": 0.89,
+   "r6": 1.35,
+   "closed_shell": true,
+   "first_minus_far_meV": 194.8
+  },
+  {
+   "el": "Sn",
+   "q": 0,
+   "chi": 1.96,
+   "r6": NaN,
+   "closed_shell": false,
+   "first_minus_far_meV": -57.0
+  },
+  {
+   "el": "Bi",
+   "q": 1,
+   "chi": 2.02,
+   "r6": 1.03,
+   "closed_shell": false,
+   "first_minus_far_meV": 233.3
+  },
+  {
+   "el": "Y",
+   "q": 1,
+   "chi": 1.22,
+   "r6": 0.9,
+   "closed_shell": true,
+   "first_minus_far_meV": 269.9
+  },
+  {
+   "el": "Sb",
+   "q": 1,
+   "chi": 2.05,
+   "r6": 0.76,
+   "closed_shell": false,
+   "first_minus_far_meV": 145.5
+  },
+  {
+   "el": "La",
+   "q": 1,
+   "chi": 1.1,
+   "r6": 1.032,
+   "closed_shell": true,
+   "first_minus_far_meV": 444.3
+  },
+  {
+   "el": "In",
+   "q": 1,
+   "chi": 1.78,
+   "r6": 0.8,
+   "closed_shell": false,
+   "first_minus_far_meV": -64.4
+  }
+ ],
+ "first_shell_iodide_force": {
+  "Na124": {
+   "n_I": 6,
+   "mean_d_A": 3.371,
+   "rms_force_eV_A": 0.133,
+   "mean_radial_force_eV_A": 0.113
+  },
+  "Na76": {
+   "n_I": 6,
+   "mean_d_A": 3.366,
+   "rms_force_eV_A": 0.08,
+   "mean_radial_force_eV_A": 0.056
+  },
+  "K124": {
+   "n_I": 6,
+   "mean_d_A": 3.472,
+   "rms_force_eV_A": 0.1,
+   "mean_radial_force_eV_A": 0.07
+  },
+  "K76": {
+   "n_I": 6,
+   "mean_d_A": 3.457,
+   "rms_force_eV_A": 0.059,
+   "mean_radial_force_eV_A": 0.01
+  },
+  "Tl124": {
+   "n_I": 6,
+   "mean_d_A": 3.453,
+   "rms_force_eV_A": 0.113,
+   "mean_radial_force_eV_A": 0.092
+  },
+  "Tl76": {
+   "n_I": 6,
+   "mean_d_A": 3.445,
+   "rms_force_eV_A": 0.06,
+   "mean_radial_force_eV_A": 0.022
+  },
+  "Ag124": {
+   "n_I": 3,
+   "mean_d_A": 2.773,
+   "rms_force_eV_A": 0.207,
+   "mean_radial_force_eV_A": 0.178
+  },
+  "Ag76": {
+   "n_I": 6,
+   "mean_d_A": 3.219,
+   "rms_force_eV_A": 0.147,
+   "mean_radial_force_eV_A": 0.131
+  },
+  "Ca124": {
+   "n_I": 6,
+   "mean_d_A": 3.202,
+   "rms_force_eV_A": 0.15,
+   "mean_radial_force_eV_A": 0.138
+  },
+  "Ca76": {
+   "n_I": 6,
+   "mean_d_A": 3.193,
+   "rms_force_eV_A": 0.093,
+   "mean_radial_force_eV_A": 0.077
+  },
+  "Ba124": {
+   "n_I": 6,
+   "mean_d_A": 3.399,
+   "rms_force_eV_A": 0.137,
+   "mean_radial_force_eV_A": 0.118
+  },
+  "Ba76": {
+   "n_I": 6,
+   "mean_d_A": 3.383,
+   "rms_force_eV_A": 0.069,
+   "mean_radial_force_eV_A": 0.042
+  },
+  "Sn124": {
+   "n_I": 6,
+   "mean_d_A": 3.237,
+   "rms_force_eV_A": 0.092,
+   "mean_radial_force_eV_A": 0.076
+  },
+  "Sn76": {
+   "n_I": 6,
+   "mean_d_A": 3.227,
+   "rms_force_eV_A": 0.066,
+   "mean_radial_force_eV_A": 0.043
+  },
+  "Bi124": {
+   "n_I": 6,
+   "mean_d_A": 3.151,
+   "rms_force_eV_A": 0.062,
+   "mean_radial_force_eV_A": -0.032
+  },
+  "Bi76": {
+   "n_I": 6,
+   "mean_d_A": 3.144,
+   "rms_force_eV_A": 0.091,
+   "mean_radial_force_eV_A": -0.078
+  },
+  "Y124": {
+   "n_I": 6,
+   "mean_d_A": 3.058,
+   "rms_force_eV_A": 0.151,
+   "mean_radial_force_eV_A": 0.141
+  },
+  "Y76": {
+   "n_I": 6,
+   "mean_d_A": 3.049,
+   "rms_force_eV_A": 0.114,
+   "mean_radial_force_eV_A": 0.099
+  },
+  "La124": {
+   "n_I": 6,
+   "mean_d_A": 3.167,
+   "rms_force_eV_A": 0.185,
+   "mean_radial_force_eV_A": 0.173
+  },
+  "La76": {
+   "n_I": 6,
+   "mean_d_A": 3.161,
+   "rms_force_eV_A": 0.156,
+   "mean_radial_force_eV_A": 0.147
+  },
+  "Sb124": {
+   "n_I": 6,
+   "mean_d_A": 3.107,
+   "rms_force_eV_A": 0.094,
+   "mean_radial_force_eV_A": -0.076
+  },
+  "Sb76": {
+   "n_I": 6,
+   "mean_d_A": 3.099,
+   "rms_force_eV_A": 0.121,
+   "mean_radial_force_eV_A": -0.112
+  },
+  "In124": {
+   "n_I": 6,
+   "mean_d_A": 3.234,
+   "rms_force_eV_A": 0.339,
+   "mean_radial_force_eV_A": -0.334
+  },
+  "In76": {
+   "n_I": 6,
+   "mean_d_A": 3.206,
+   "rms_force_eV_A": 0.331,
+   "mean_radial_force_eV_A": -0.327
+  }
+ },
+ "excluded": {
+  "In": "DFT forces on the six iodides of In are 0.33 eV/A inward on the MACE geometry (0.06-0.21 for all other elements); the two first-shell sites differ by 169 meV; value -64.4 not used",
+  "Zn": "not run: leaves the octahedron, D and D+V in different states",
+  "Ag_Pb136": "not run: D and D+V in different states"
+ },
+ "fits": {
+  "q": {
+   "coef": [
+    222.27612351596085,
+    62.713327899879694
+   ],
+   "rmse": 95.46115321486946,
+   "loo": 114.7777496441773,
+   "n": 12
+  },
+  "q_chi": {
+   "coef": [
+    245.80514804137843,
+    -172.69008825994527,
+    300.01829085042135
+   ],
+   "rmse": 51.598583364609475,
+   "loo": 68.31553311012088,
+   "n": 12
+  },
+  "q_r_flag_noSn": {
+   "coef": [
+    277.7362201599675,
+    334.09696773497967,
+    -135.46499703486305,
+    -250.78343141141676
+   ],
+   "rmse": 35.86997868639044,
+   "loo": 56.52082148652258,
+   "n": 11,
+   "terms": "q, Shannon r6 (A), lone-pair/d10 flag, const"
+  },
+  "q_r_chi_noSn": {
+   "coef": [
+    287.47458758609486,
+    269.8534624555852,
+    -149.7452425872069,
+    -30.395977902346306
+   ],
+   "rmse": 34.03514033320806,
+   "loo": 52.50046887519608,
+   "n": 11
+  }
+ },
+ "descriptor_source": "typed from standard tables (Pauling electronegativity; Shannon radii, CN 6); not fetched or cross-checked in this session",
+ "status": "post hoc descriptive fits; the only blind test (two models fitted on 9 elements, tested on La, Ba, In, Ag) failed with RMSE 212 and 169 meV"
+}

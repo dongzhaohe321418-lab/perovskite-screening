@@ -1,0 +1,126 @@
+{
+  "batch": 10,
+  "host": "m02",
+  "verified_count": 30,
+  "completed_utc": "2026-11-28T14:52:35Z",
+  "energies_Ry": {
+    "s3_m02_LaPb124": -5885.80801144,
+    "s3_m02_LaPb124_V127": -5852.53221962,
+    "s3_m02_LaPb136": -5885.80775263,
+    "s3_m02_LaPb136_V127": -5852.5340146,
+    "s3_m02_LaPb76": -5885.80136215,
+    "s3_m02_LaPb76_V127": -5852.55927247,
+    "s3_m02_LaPb172": -5885.80601812,
+    "s3_m02_LaPb172_V127": -5852.56321405,
+    "s3_m02_BaPb124": -5822.69321066,
+    "s3_m02_BaPb124_V127": -5789.44175088,
+    "s3_m02_BaPb136": -5822.68801452,
+    "s3_m02_BaPb136_V127": -5789.43766944,
+    "s3_m02_BaPb76": -5822.68689958,
+    "s3_m02_BaPb76_V127": -5789.44983823,
+    "s3_m02_BaPb172": -5822.69074135,
+    "s3_m02_BaPb172_V127": -5789.45396757,
+    "s3_m02_InPb124": -5900.03346515,
+    "s3_m02_InPb124_V127": -5866.79067638,
+    "s3_m02_InPb136": -5900.03862182,
+    "s3_m02_InPb136_V127": -5866.78370824,
+    "s3_m02_InPb76": -5900.03412678,
+    "s3_m02_InPb76_V127": -5866.77937387,
+    "s3_m02_InPb172": -5900.02988296,
+    "s3_m02_InPb172_V127": -5866.77679722,
+    "s3_m02_AgPb124": -5843.70126516,
+    "s3_m02_AgPb124_V127": -5810.48416862,
+    "s3_m02_AgPb76": -5843.68844423,
+    "s3_m02_AgPb76_V127": -5810.44727,
+    "s3_m02_AgPb172": -5843.70953592,
+    "s3_m02_AgPb172_V127": -5810.47304326
+  },
+  "site_matched_vacancy_Ry": {
+    "124": -5861.88742687,
+    "136": -5861.88768554,
+    "76": -5861.88717167,
+    "172": -5861.88726955
+  },
+  "host_Ry": -5895.12804936,
+  "results": {
+    "La": {
+      "site_matched_association_meV": {
+        "124": 478.50311132038763,
+        "136": 454.07925949693606,
+        "76": 16.489964011260195,
+        "172": 27.54146036559589
+      },
+      "near_minus_far_meV": 444.2754732202338,
+      "near_sites": [
+        "124",
+        "136"
+      ],
+      "far_sites": [
+        "76",
+        "172"
+      ]
+    },
+    "Ba": {
+      "site_matched_association_meV": {
+        "124": 147.44884203014686,
+        "136": 135.80196055503765,
+        "76": -51.92395089863959,
+        "172": -54.50481480644135
+      },
+      "near_minus_far_meV": 194.8397841451327,
+      "near_sites": [
+        "124",
+        "136"
+      ],
+      "far_sites": [
+        "76",
+        "172"
+      ]
+    },
+    "In": {
+      "site_matched_association_meV": {
+        "124": 29.47374089826236,
+        "136": 197.95956958134212,
+        "76": 188.7819853347294,
+        "172": 167.43070717809988
+      },
+      "near_minus_far_meV": -64.3896910166124,
+      "near_sites": [
+        "124",
+        "136"
+      ],
+      "far_sites": [
+        "76",
+        "172"
+      ]
+    },
+    "Ag": {
+      "site_matched_association_meV": {
+        "124": -320.0868561211419,
+        "76": 4.034632237448388,
+        "172": -58.32964725964916
+      },
+      "near_minus_far_meV": -292.9393486100415,
+      "near_sites": [
+        "124"
+      ],
+      "far_sites": [
+        "76",
+        "172"
+      ]
+    }
+  },
+  "checks": [
+    "input SHA256 matched manifest",
+    "final SCF convergence",
+    "JOB DONE",
+    "final energy",
+    "one force vector per atom"
+  ],
+  "scope": "Static association controls. Ag samples one near site and two far sites; its off-centre geometries require separate structural interpretation.",
+  "crosscheck": {
+    "source": "Claude Science batch10_readings.json",
+    "comparisons": 19,
+    "maximum_difference_meV": 2.1094592739245854e-10
+  }
+}

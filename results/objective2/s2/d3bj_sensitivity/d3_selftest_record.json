@@ -1,0 +1,193 @@
+{
+ "label": "fixed-geometry D3 sensitivity: not D3-relaxed, not the Objective-1 fingerprint",
+ "passed": true,
+ "n_checks": 12,
+ "time_utc": "2026-11-26T16:49:40Z",
+ "d3_lib_sha256": "bbbdb3a68f0839452a83ecd5b0e4d1ad9a0e5a34cf10228698f9d81049270842",
+ "d3_selftest_sha256": "d5815380b0cf610a918d4badf621194aa0cc9233ce39e7a3c020a7618e242f0a",
+ "omp_num_threads": "4",
+ "synthetic_energies_hartree": {
+  "A (CsPbI3, 5 atoms)": {
+   "primary": -0.046568464298866706,
+   "variant1_atm": -0.04492055950422756,
+   "variant2_zero": -0.046460254956594726
+  },
+  "B (triclinic, 28 atoms, 8 elements)": {
+   "primary": -0.16266701695625482,
+   "variant1_atm": -0.1566474426205821,
+   "variant2_zero": -0.11976911622939794
+  }
+ },
+ "checks": [
+  {
+   "id": "T1",
+   "pass": true,
+   "text": "parameters against $PREFIX/share/s-dftd3/parameters.toml (sha256 472d13ce83801f3ab9741a477637c9e05085307c9a3e2169812f38e837129fd5)",
+   "values": {
+    "table": {
+     "rational.s6": 1.0,
+     "rational.a1": 0.4289,
+     "rational.s8": 0.7875,
+     "rational.a2": 4.4407,
+     "rational.alp": 14.0,
+     "zero.s6": 1.0,
+     "zero.rs6": 1.217,
+     "zero.s8": 0.722,
+     "zero.rs8": 1.0,
+     "zero.alp": 14.0
+    },
+    "differences": [],
+    "table_s9_bj": 1.0,
+    "table_s9_zero": 1.0,
+    "table_damping_bj": "rational",
+    "table_damping_zero": "zero"
+   }
+  },
+  {
+   "id": "T2",
+   "pass": true,
+   "text": "explicit parameters against the library's compiled PBE entries (three-body term set explicitly), largest relative difference",
+   "values": {
+    "max_rel": 0.0
+   }
+  },
+  {
+   "id": "T3",
+   "pass": true,
+   "text": "Python API (hartree x 27.211386245988) against the package's ASE calculator (eV), every synthetic cell and variant; criterion 1e-06",
+   "values": {
+    "max_rel": 1.0085687033707153e-08,
+    "ase_version": "3.29.0",
+    "ase_units": "2014",
+    "detail": {
+     "A (CsPbI3, 5 atoms) / primary": {
+      "ase_eV": -1.267192456138458,
+      "api_eV": -1.2671924689189646,
+      "rel": 1.0085687033707153e-08
+     },
+     "A (CsPbI3, 5 atoms) / variant1_atm": {
+      "ase_eV": -1.2223506828245465,
+      "api_eV": -1.2223506950554233,
+      "rel": 1.0006029206930663e-08
+     },
+     "A (CsPbI3, 5 atoms) / variant2_zero": {
+      "ase_eV": -1.2642479306145575,
+      "api_eV": -1.2642479427109774,
+      "rel": 9.568075578459255e-09
+     },
+     "B (triclinic, 28 atoms, 8 elements) / primary": {
+      "ase_eV": -4.42639498488364,
+      "api_eV": -4.426395027879329,
+      "rel": 9.713477763382216e-09
+     },
+     "B (triclinic, 28 atoms, 8 elements) / variant1_atm": {
+      "ase_eV": -4.262594024456879,
+      "api_eV": -4.262594065594902,
+      "rel": 9.650936057483009e-09
+     },
+     "B (triclinic, 28 atoms, 8 elements) / variant2_zero": {
+      "ase_eV": -3.259083650646324,
+      "api_eV": -3.259083682058777,
+      "rel": 9.63843096636648e-09
+     }
+    }
+   }
+  },
+  {
+   "id": "T4",
+   "pass": true,
+   "text": "planted unit errors (lengths in angstrom taken as bohr; hartree taken as eV) exceed the criterion",
+   "values": {
+    "rel_length_error": 0.8579385059037963,
+    "rel_energy_error": 0.963250677824345
+   }
+  },
+  {
+   "id": "T5",
+   "pass": true,
+   "text": "energy of a doubled cell against twice the energy of the cell",
+   "values": {
+    "max_rel": 8.110982005464319e-16
+   }
+  },
+  {
+   "id": "T6",
+   "pass": true,
+   "text": "rigid translation, one atom moved by a lattice vector, permutation of the atoms",
+   "values": {
+    "max_rel": 5.96016553981669e-16
+   }
+  },
+  {
+   "id": "T7",
+   "pass": true,
+   "text": "variant 1 minus primary equals the pure three-body energy, and is not zero",
+   "values": {
+    "A (CsPbI3, 5 atoms)": {
+     "variant1_minus_primary_hartree": 0.0016479047946391448,
+     "pure_three_body_hartree": 0.0016479047946391476
+    },
+    "B (triclinic, 28 atoms, 8 elements)": {
+     "variant1_minus_primary_hartree": 0.006019574335672712,
+     "pure_three_body_hartree": 0.006019574335672714
+    }
+   }
+  },
+  {
+   "id": "T8",
+   "pass": true,
+   "text": "periodic energy is lower than the energy of the same atoms without a lattice",
+   "values": {
+    "A (CsPbI3, 5 atoms)": {
+     "periodic_hartree": -0.046568464298866706,
+     "no_lattice_hartree": -0.010196292819959096
+    },
+    "B (triclinic, 28 atoms, 8 elements)": {
+     "periodic_hartree": -0.16266701695625482,
+     "no_lattice_hartree": -0.07614776687043188
+    }
+   }
+  },
+  {
+   "id": "T9",
+   "pass": true,
+   "text": "defaults of the installed version: two-body 60 bohr, three-body 40 bohr, coordination number 40 bohr (explicit values give the default energy; other values do not)",
+   "values": {
+    "rel_explicit_defaults": 0.0,
+    "rel_two_body_50": 0.0008366083067861817,
+    "rel_three_body_30": 0.0006349134910441975,
+    "rel_cn_20": 0.00014354571860344804
+   }
+  },
+  {
+   "id": "T10",
+   "pass": true,
+   "text": "C6 of Ar-Ar from the two-body energy at 25 and 50 bohr against the reference 64.3 a.u. (within 5 per cent)",
+   "values": {
+    "c6_au": 64.65597681857474,
+    "e_25_hartree": -2.765537583923385e-07,
+    "e_50_hartree": -4.183775006011661e-09
+   }
+  },
+  {
+   "id": "T11",
+   "pass": true,
+   "text": "extended-XYZ round trip: elements, positions, cell, pbc and the energy",
+   "values": {
+    "max_dpos_A": 4.880292614473092e-09,
+    "max_dcell_A": 0.0,
+    "rel_energy": 3.6832594991139635e-10
+   }
+  },
+  {
+   "id": "T12",
+   "pass": true,
+   "text": "hartree factor is twice the Rydberg energy of scripts/32; s9 is 0, 1, 0 for the three variants; four identical cells give a zero shift",
+   "values": {
+    "hartree_eV": 27.211386245988,
+    "twice_ry": 27.211386245988
+   }
+  }
+ ],
+ "project_files_read": "none"
+}

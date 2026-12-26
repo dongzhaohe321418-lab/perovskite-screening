@@ -1,0 +1,9 @@
+label,QE_converged,valid,failed_checks,wall_hours,ranks,source
+s2r_m30_Sr136o0_novac,True,True,[],6.112849854893154,64,s2r_m30_Sr136o0_novac.a2.json
+s2r_m30_Sr136o0_vac,True,True,[],5.4972497858603795,64,s2r_m30_Sr136o0_vac.a2.json
+s2r_m30_Sr76o0_novac,True,True,[],10.893060351742639,64,s2r_m30_Sr76o0_novac.a2.json
+s2r_m30_Sr76o0_vac,True,True,[],10.540606875154706,64,s2r_m30_Sr76o0_vac.a2.json
+s2r_m30_VB136,True,True,[],5.516280130611525,64,s2r_m30_VB136.a2.json
+s2r_m30_VB76,True,False,[5],14.357754345602459,64,s2r_m30_VB76.a2.json
+s2r_m30_hostB136,True,True,[],5.846151466634538,64,s2r_m30_hostB136.a2.json
+s2r_m30_hostB76,True,True,[],12.053902761472596,64,s2r_m30_hostB76.a2.json

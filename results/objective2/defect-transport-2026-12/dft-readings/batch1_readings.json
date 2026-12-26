@@ -1,0 +1,162 @@
+{
+ "read_at": "2026-11-27T14:48:21Z",
+ "outputs_sha256": "3b6e9492a1ac66da3e6f9acfc8f5b4d2998c4716a5e0005188bf31a62078b59a",
+ "energies_Ry": {
+  "s2x_m06_B124_Vp": -5861.85248395,
+  "s2x_m06_Sr124_DVp": -5796.8421479,
+  "s2x_m06_X175_Vp": -5861.84979988,
+  "s2x_m06_A92_Vp": -5861.85061282,
+  "s2x_m06_A200_Vp": -5861.85196933,
+  "s2x_m06_Sr136_DVp": -5796.84025803,
+  "s2x_m06_X138_Vp": -5861.84967708,
+  "s2x_m06_X102_Vp": -5861.85094956,
+  "s2x_m06_A164_Vp": -5861.85204541,
+  "s2x_m06_B136_Vp": -5861.85185277,
+  "s2x_m06_X137_Vp": -5861.84874978,
+  "s2y_m26_Cl53_bridgeB": -5863.15515538,
+  "s2y_m22_Cl125_collB": -5863.18311844,
+  "s2y_m16_Cl126_collB_start": -5863.16062883,
+  "s2y_m23_Cl137_collB_start": -5863.16647686,
+  "s2y_m02_Cl49_collB_start": -5863.17941212,
+  "s2y_m23_Cl126_bridgeB": -5863.16489954,
+  "s2y_m12_Cl125_collB_start": -5863.16322713,
+  "s2y_m02_Cl125_collB": -5863.18351552,
+  "s2y_m32_Cl137_collB_start": -5863.17279582,
+  "s2y_m26_Cl125_collB_start": -5863.16486129,
+  "s2y_m22_Cl90_collB": -5863.18419551,
+  "s2y_m22_Cl137_collB_start": -5863.18334057
+ },
+ "cl_decisive": [
+  {
+   "host": "m02",
+   "site": "X125",
+   "archived_position": "bridging",
+   "new_minus_archived_meV": -68.61351042081336,
+   "collapsed_minus_bridging_meV": -68.61351042081336
+  },
+  {
+   "host": "m22",
+   "site": "X90",
+   "archived_position": "bridging",
+   "new_minus_archived_meV": -14.528839404846504,
+   "collapsed_minus_bridging_meV": -14.528839404846504
+  },
+  {
+   "host": "m22",
+   "site": "X125",
+   "archived_position": "bridging",
+   "new_minus_archived_meV": -7.832253295194714,
+   "collapsed_minus_bridging_meV": -7.832253295194714
+  },
+  {
+   "host": "m26",
+   "site": "X53",
+   "archived_position": "collapsed",
+   "new_minus_archived_meV": 103.9778361536236,
+   "collapsed_minus_bridging_meV": -103.9778361536236
+  },
+  {
+   "host": "m23",
+   "site": "X126",
+   "archived_position": "collapsed",
+   "new_minus_archived_meV": 44.02462151559786,
+   "collapsed_minus_bridging_meV": -44.02462151559786
+  }
+ ],
+ "cl_probing": [
+  {
+   "host": "m02",
+   "site": "X49",
+   "start_minus_archived_meV": 6.933325153616938
+  },
+  {
+   "host": "m12",
+   "site": "X125",
+   "start_minus_archived_meV": 58.19291005436872
+  },
+  {
+   "host": "m16",
+   "site": "X126",
+   "start_minus_archived_meV": 11.644160340507998
+  },
+  {
+   "host": "m22",
+   "site": "X137",
+   "start_minus_archived_meV": 43.428283994003685
+  },
+  {
+   "host": "m23",
+   "site": "X137",
+   "start_minus_archived_meV": 3.5623786241990643
+  },
+  {
+   "host": "m26",
+   "site": "X125",
+   "start_minus_archived_meV": -31.182207782468364
+  },
+  {
+   "host": "m32",
+   "site": "X137",
+   "start_minus_archived_meV": -3.5929914440893316
+  }
+ ],
+ "cl_reading": "the Cl null may be an artefact of the geometry tier",
+ "m06_secondary": [
+  {
+   "region": "X102",
+   "dopant_cell": "Cl102",
+   "turn_V_meV": -124.60311453086973,
+   "Eb_archived_meV": -67.8114548044985,
+   "Eb_with_Vp_meV": 56.791659726371236
+  },
+  {
+   "region": "X137",
+   "dopant_cell": "Cl137",
+   "turn_V_meV": -98.21079100543986,
+   "Eb_archived_meV": -69.52277887880595,
+   "Eb_with_Vp_meV": 28.688012126633904
+  },
+  {
+   "region": "X138",
+   "dopant_cell": "Cl138",
+   "turn_V_meV": -106.77666328657587,
+   "Eb_archived_meV": -99.5855102401898,
+   "Eb_with_Vp_meV": 7.191153046386074
+  },
+  {
+   "region": "X175",
+   "dopant_cell": "Cl175",
+   "turn_V_meV": -104.70914215907165,
+   "Eb_archived_meV": -107.73382378523044,
+   "Eb_with_Vp_meV": -3.0246816261587983
+  },
+  {
+   "region": "A92",
+   "dopant_cell": "Cs92",
+   "turn_V_meV": -120.02656752562206,
+   "Eb_archived_meV": -226.7908496386489,
+   "Eb_with_Vp_meV": -106.76428211302684
+  },
+  {
+   "region": "A92",
+   "dopant_cell": "GA92",
+   "turn_V_meV": -120.02656752562206,
+   "Eb_archived_meV": -295.28313332882976,
+   "Eb_with_Vp_meV": -175.2565658032077
+  },
+  {
+   "region": "A164",
+   "dopant_cell": "Cs164",
+   "turn_V_meV": -142.7735176979294,
+   "Eb_archived_meV": -151.9656600307137,
+   "Eb_with_Vp_meV": -9.192142332784293
+  },
+  {
+   "region": "A200",
+   "dopant_cell": "GA200",
+   "turn_V_meV": -117.72530061210782,
+   "Eb_archived_meV": -142.19500363145073,
+   "Eb_with_Vp_meV": -24.469703019342912
+  }
+ ]
+}

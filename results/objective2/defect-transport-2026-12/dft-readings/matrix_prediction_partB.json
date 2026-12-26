@@ -1,0 +1,120 @@
+{
+ "written_utc": "2026-11-28T11:34:48.545978Z",
+ "status": "prediction written before any batch-10 output was read (batch 10 started 2026-11-28T11:32Z; no file of it pulled)",
+ "quantity": "first-minus-far E_b with V_I(+), host m02, meV",
+ "training": {
+  "Na": -138.1435683550814,
+  "K": -106.65305556626542,
+  "Tl": -147.48836656515556,
+  "Ca": 51.95572018400498,
+  "Sr": 155.02734914677586,
+  "Sn": -57.023228612128975,
+  "Bi": 233.33620845986792,
+  "Y": 269.88463767797543,
+  "Sb": 145.4883296733911
+ },
+ "descriptors": {
+  "Na": {
+   "q": -1,
+   "pauling_chi": 0.93,
+   "shannon_r6_A": 1.02
+  },
+  "K": {
+   "q": -1,
+   "pauling_chi": 0.82,
+   "shannon_r6_A": 1.38
+  },
+  "Tl": {
+   "q": -1,
+   "pauling_chi": 1.62,
+   "shannon_r6_A": 1.5
+  },
+  "Ag": {
+   "q": -1,
+   "pauling_chi": 1.93,
+   "shannon_r6_A": 1.15
+  },
+  "Ca": {
+   "q": 0,
+   "pauling_chi": 1.0,
+   "shannon_r6_A": 1.0
+  },
+  "Sr": {
+   "q": 0,
+   "pauling_chi": 0.95,
+   "shannon_r6_A": 1.18
+  },
+  "Ba": {
+   "q": 0,
+   "pauling_chi": 0.89,
+   "shannon_r6_A": 1.35
+  },
+  "Sn": {
+   "q": 0,
+   "pauling_chi": 1.96,
+   "shannon_r6_A": null
+  },
+  "Bi": {
+   "q": 1,
+   "pauling_chi": 2.02,
+   "shannon_r6_A": 1.03
+  },
+  "Y": {
+   "q": 1,
+   "pauling_chi": 1.22,
+   "shannon_r6_A": 0.9
+  },
+  "Sb": {
+   "q": 1,
+   "pauling_chi": 2.05,
+   "shannon_r6_A": 0.76
+  },
+  "La": {
+   "q": 1,
+   "pauling_chi": 1.1,
+   "shannon_r6_A": 1.032
+  },
+  "In": {
+   "q": 1,
+   "pauling_chi": 1.78,
+   "shannon_r6_A": 0.8
+  }
+ },
+ "descriptor_source": "typed from standard tables (Pauling electronegativity; Shannon radii, CN 6); not fetched or cross-checked in this session",
+ "models": {
+  "M1": {
+   "form": "a*q + c",
+   "a": 173.49902771628948,
+   "c": 45.15378067148709,
+   "rmse": 59.334241068923845,
+   "loo_rmse": 71.52888368885584
+  },
+  "M2": {
+   "form": "a*q + b*chi + c",
+   "a": 209.44660462765017,
+   "b": -112.33617784800201,
+   "c": 202.0499757325298,
+   "rmse": 37.52414931680152,
+   "loo_rmse": 55.97333229421284
+  }
+ },
+ "predictions": {
+  "La": {
+   "M1": 218.65280838777656,
+   "M2": 287.9267847273777
+  },
+  "Ba": {
+   "M1": 45.15378067148709,
+   "M2": 102.070777447808
+  },
+  "In": {
+   "M1": 218.65280838777656,
+   "M2": 211.53818379073638
+  },
+  "Ag": {
+   "M1": -128.3452470448024,
+   "M2": -224.20545214176423
+  }
+ },
+ "note": "Ag is tested on Pb124 minus the far sites Pb76 and Pb172 only, and its cells are off-centre at potential level; the model has no term for that."
+}

@@ -1,0 +1,35 @@
+{
+  "method": "Raw binding energy (positive = repulsion) for two substitutions adjoining V127 on an m02 cell. Sum of separate single-site raw binding energies from batch 4 tabulation is a comparison; cross-batch vacancy geometries or charge-state finite-size terms may affect the difference. This measures static binding, not a hop barrier.",
+  "sources": [
+    "dft:/data/work/s3x/b6",
+    "private/s2/c3b_stage_2026-11-23/jobs/s2c3b/s2_m02_host/s2_m02_host.out",
+    "redesign/node_2026-11-27/batch4_readings.json"
+  ],
+  "raw_energies_Ry": {
+    "s3_m02_Bi2Pb124_136": "-5934.86492277",
+    "s3_m02_Bi2Pb124_136_V127": "-5901.59282194",
+    "s3_m02_Na2Pb124_136": "-5818.06314721",
+    "s3_m02_Na2Pb124_136_V127": "-5784.86153432",
+    "s3_m02_Sr2Pb124_136": "-5765.13179975",
+    "s3_m02_Sr2Pb124_136_V127": "-5731.86874707",
+    "s3_m02_V127u": "-5861.88797379"
+  },
+  "host_Ry": "-5895.12804936",
+  "values_meV": {
+    "Na": {
+      "double_binding": -523.311,
+      "separate_binding_sum": -297.848,
+      "double_minus_separate_sum": -225.463
+    },
+    "Sr": {
+      "double_binding": 312.62,
+      "separate_binding_sum": 305.84,
+      "double_minus_separate_sum": 6.779
+    },
+    "Bi": {
+      "double_binding": 435.726,
+      "separate_binding_sum": 583.612,
+      "double_minus_separate_sum": -147.886
+    }
+  }
+}

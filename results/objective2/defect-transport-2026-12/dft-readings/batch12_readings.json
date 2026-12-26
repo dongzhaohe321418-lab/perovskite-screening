@@ -1,0 +1,95 @@
+{
+ "batch": "b12",
+ "source_sha256": "a29b92033d0b7ef55b8ea43302e3c59ba958a641c7af59183fb8612a1072cb46",
+ "units": "meV",
+ "what": "DFT single points (same settings as c3b) on ORB v3 mpa geometries of the ORB tier (ORB_TIER_CL.md 2f730135-b8e1-48bf-a4a6-b86c148a5ad9)",
+ "pairs_within_host": {
+  "m22 X102-X125": {
+   "dft_orbgeom": -38.82057997584343,
+   "orb_orbgeom": -43.1779,
+   "dft_macegeom": -122.826,
+   "orb_macegeom": -107.8922
+  },
+  "m26 X53-X126": {
+   "dft_orbgeom": -103.78640405833721,
+   "orb_orbgeom": -111.5767,
+   "dft_macegeom": -69.361,
+   "orb_macegeom": -68.3125
+  },
+  "m02 X125-X126": {
+   "dft_orbgeom": -30.38477811217308,
+   "orb_orbgeom": -20.3966,
+   "dft_macegeom": 36.81700000000001,
+   "orb_macegeom": 51.0594
+  }
+ },
+ "prespecified_reading_in_ORB_TIER_CL": "if the three DFT differences on ORB geometries follow the ORB column, the off-centre Cl of the dopant-only cell is real in DFT and the site-to-site Cl values of the archived tier are largely an artefact of unmatched Cl positions; if they follow the DFT-tier column, ORB minima are not DFT minima",
+ "outcome": "3 of 3 follow the ORB column (DFT@ORB minus ORB@ORB: +4.4, +7.8, -10.0 meV; DFT@ORB minus DFT@MACE: +84.0, -34.4, -67.2 meV)",
+ "m02_Cl_e_h": {
+  "X125": 8.195049107074738,
+  "X126": 38.57982721924782,
+  "predicted_ORB": {
+   "X125": 3.9,
+   "X126": 24.3
+  },
+  "DFT_MACE_tier": {
+   "X125": 50.4,
+   "X126": 13.6
+  }
+ },
+ "m02_Sr_first_minus_far": {
+  "dft_orbgeom": 139.1976694315672,
+  "dft_macegeom": 155.03,
+  "orb_orbgeom": 129.4
+ },
+ "dft_forces_on_orb_geometries_eV_A": {
+  "fmax_range": [
+   0.08583992691681633,
+   0.41139150184073303
+  ],
+  "rms_range": [
+   0.03970532100246025,
+   0.0692002054216027
+  ]
+ },
+ "energies_Ry": {
+  "s2o_m02_VB172": -5861.92824975,
+  "s2o_m26_Cl53_D": -5896.4670983,
+  "s2o_m02_VX126": -5861.92880446,
+  "s2o_m02_VX186": -5861.92822569,
+  "s2o_m02_Sr136_D": -5830.17067806,
+  "s2o_m02_Sr76_D": -5830.17190735,
+  "s2o_m02_VX125": -5861.92873949,
+  "s2o_m02_Cl126_D": -5896.47882399,
+  "s2o_m02_Sr172_D": -5830.16884423,
+  "s2o_m22_VX125": -5861.92556036,
+  "s2o_m02_Cl175_D": -5896.47531788,
+  "s2o_m02_Sr172_DV": -5796.92572183,
+  "s2o_m02_VX175": -5861.92781662,
+  "s2o_m02_Sr136_DV": -5796.91606924,
+  "s2o_m22_Cl102_D": -5896.46935744,
+  "s2o_m02_host": -5895.17069624,
+  "s2o_m26_Cl126_DVb": -5863.2103812,
+  "s2o_m22_Cl102_DVb": -5863.22674658,
+  "s2o_m02_Cl186_DVb": -5863.23792082,
+  "s2o_m02_Sr76_DV": -5796.92934791,
+  "s2o_m02_Cl125_D": -5896.47297043,
+  "s2o_m02_VB76": -5861.92784856,
+  "s2o_m02_Cl186_D": -5896.48185512,
+  "s2o_m26_VX53": -5861.91246783,
+  "s2o_m02_Cl125_DVb": -5863.22860508,
+  "s2o_m02_Sr124_D": -5830.17081644,
+  "s2o_m02_VB124": -5861.92861008,
+  "s2o_m02_Sr124_DV": -5796.92009765,
+  "s2o_m26_Cl53_DVb": -5863.2191039,
+  "s2o_m26_Cl126_D": -5896.46688604,
+  "s2o_m22_Cl125_D": -5896.47177817,
+  "s2o_m02_Cl175_DVb": -5863.23028946,
+  "s2o_m02_Cl126_DVc": -5863.23229037,
+  "s2o_m22_Cl125_DVb": -5863.22608015,
+  "s2o_m26_VX126": -5861.91158555,
+  "s2o_m22_VX102": -5861.9258526,
+  "s2o_m02_VB136": -5861.92830414,
+  "s2o_m22_Cl102_DVe": -5863.22680492
+ }
+}

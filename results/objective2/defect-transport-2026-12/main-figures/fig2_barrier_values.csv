@@ -1,0 +1,18 @@
+path,method,comparison,KRA_shift_meV
+m00p0,PBE single point on ORB geometry,S2_minus_host,-6.541
+m00p0,PBE single point on ORB geometry,F_minus_host,2.851
+m00p0,PBE single point on ORB geometry,S2_minus_F,-9.392
+m00p0,PBE single point on ORB geometry,N_minus_host,43.182
+m01p0,PBE single point on ORB geometry,S2_minus_host,3.417
+m01p0,PBE single point on ORB geometry,F_minus_host,5.685
+m01p0,PBE single point on ORB geometry,S2_minus_F,-2.268
+m01p0,PBE single point on ORB geometry,N_minus_host,-14.341
+m02p0,PBE single point on ORB geometry,S2_minus_host,-3.036
+m02p0,PBE single point on ORB geometry,F_minus_host,2.231
+m02p0,PBE single point on ORB geometry,S2_minus_F,-5.267
+m02p0,PBE single point on ORB geometry,N_minus_host,-10.956
+m02p1,PBE single point on ORB geometry,S2_minus_host,0.186
+m02p1,PBE single point on ORB geometry,F_minus_host,4.773
+m02p1,PBE single point on ORB geometry,S2_minus_F,-4.586
+m02p1,PBE single point on ORB geometry,N_minus_host,35.853
+m00p0,PBE CI-NEB,S2_minus_host,-6.506064049999982

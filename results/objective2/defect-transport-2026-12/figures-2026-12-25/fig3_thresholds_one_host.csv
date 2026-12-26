@@ -1,0 +1,19 @@
+case,native_per_fu,threshold_percent_first,threshold_percent_second,within_model_range_first,within_model_range_second
+"Random Na, DFT energies",1e-05,3.33,3.33,True,True
+"Random Na, DFT energies",5e-05,4.65,4.65,True,True
+Pair energy -364 meV,1e-05,2.77,2.77,True,True
+Pair energy -364 meV,5e-05,4.52,4.52,True,True
+Pair energy -264 meV (two single Na),1e-05,0.58,0.58,True,True
+Pair energy -264 meV (two single Na),5e-05,2.59,2.59,True,True
+One-Na energy -98 to -165 meV,1e-05,3.08,4.21,True,True
+One-Na energy -98 to -165 meV,5e-05,3.45,8.98,True,True
+"Long-range Coulomb, eps = 50",1e-05,4.15,4.15,True,True
+"Long-range Coulomb, eps = 50",5e-05,8.45,8.45,True,True
+"Long-range Coulomb, eps = 25",1e-05,4.57,4.57,True,True
+"Long-range Coulomb, eps = 25",5e-05,8.37,8.37,True,True
+Na equilibrated at 500 K,1e-05,1.29,2.38,True,True
+Na equilibrated at 500 K,5e-05,3.48,6.47,True,True
+Na equilibrated at 400 K,1e-05,3.11,11.12,True,True
+Na equilibrated at 400 K,5e-05,9.9,31.65,True,False
+Na equilibrated at 300 K,1e-05,23.24,94.38,False,False
+Na equilibrated at 300 K,5e-05,76.26,not reached,False,False
