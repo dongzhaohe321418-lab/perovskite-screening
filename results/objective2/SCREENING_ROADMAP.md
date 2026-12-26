@@ -567,13 +567,13 @@ One folder per question in `studies-2026-12/`; its README has the status table.
    so the Na threshold is a range over hosts.
 2. **True saddle points (DFT, Sr done).** The old barrier tops were not saddles; the four barriers fall from 414, 234, 269 and 325 to 225, 177, 250 and 293 meV. Sr outside its first
    shell shifts them by less than 14 meV (before: 7).
-3. **Strain (DFT, done).** 1 % compression +40 meV, 1 % stretch −45 meV, four hops, strain equal in three directions.
-4. **Sr at 300 K (potential only).** +109 meV [57, 162]: still repels.
+3. **Strain (DFT, done).** 1 % compression +40 meV, 1 % stretch −45 meV, four hops, strain equal in three directions. In-plane only: about 15 to 18 meV per 1 % (estimate).
+4. **Sr at 300 K (potential, energies checked by DFT).** +109 meV [57, 162]: still repels.
 5. **Blocking (lattice model).** A Pb-site dopant that closes its first shell slows vacancies by 2 % at 1 %.
 6. **Withdrawn:** the Ag value in m02 (−292.9 meV); Ag leaves the Pb site.
-7. **Site of Na (DFT): not settled.** On Pb: 52 to 99 % without dispersion, 50 % with it; the rest interstitial, which repels the vacancy. Na claims hold for Na on the Pb site only.
+7. **Site of Na (DFT, done).** With dispersion about half on Pb and half interstitial, few vacancies; without it 51 to 99 % on Pb. Na claims hold for Na on the Pb site only. The four Na relaxations are cancelled.
 8. **A fifth host (DFT, fixed geometry).** m30: Na −123, Bi +222 meV.
-9. **Queued in DFT:** 300 K frames, the Sr site, first Bi barriers, La/Y part 1, 12 cells to settle the site of Na, four Bi relaxations. On hold: four Na relaxations and nine dopants in m26.
+9. **Running or queued in DFT:** first Bi barriers, La/Y (14), the Sr site (last 5), iodide defects against strain (28), four Bi relaxations. On hold: nine dopants in m26.
 
 **Why this order.** At low doping, blocking alone cannot stabilise the material (item 5). The next candidates act on the whole lattice (strain) or on
 the number of vacancies (La, Y).

@@ -5,7 +5,7 @@ import analyse_nasite as A
 E = A.read(sys.argv[1]); T0 = A.table(E); X0 = A.Xset(E, T0)
 for m in ('m02','m12','m16','m26'):
     T = A.table(E, m); X = dict(X0); X['Na_Pb']=np.mean(T['Na_Pb']); X['V_I']=np.mean(T['V_I']); X['Na_i']=min(T['Na_i'])
-    X['NaPb-V_I'] += X['Na_Pb']+X['V_I']-X0['Na_Pb']-X0['V_I']; X['NaPb-Na_i'] += X['Na_Pb']+X['Na_i']-X0['Na_Pb']-X0['Na_i']
+    X['NaPb-V_I'] += X['Na_Pb']+T['V_I'][0]-X0['Na_Pb']-T0['V_I'][0]; X['NaPb-Na_i'] += X['Na_Pb']+X['Na_i']-X0['Na_Pb']-X0['Na_i']
     print(m, {k: round(float(X[k]-X0[k]),3) for k in ('Na_Pb','V_I','Na_i')}, 'n sites', {k: len(T[k]) for k in ('Na_Pb','V_I','Na_i')}, 'spread', {k: round(float(np.ptp(T[k])),3) for k in ('Na_Pb','V_I','Na_i')})
     for nm, sh in (('central',{}),('Na_i -0.15',{'Na_i':-.15,'Na_FA':-.15,'Na_Cs':-.15,'NaPb-Na_i':-.15})):
         r=[A.solve(X, A.potentials(E,d), .01, shift=sh) for d in np.arange(-.4,.001,.05)]
@@ -18,7 +18,7 @@ import json
 out=[]
 for m in ('m02','m12','m16','m26'):
     T=A.table(E,m); X=dict(X0); X['Na_Pb']=np.mean(T['Na_Pb']); X['V_I']=np.mean(T['V_I']); X['Na_i']=min(T['Na_i'])
-    X['NaPb-V_I'] += X['Na_Pb']+X['V_I']-X0['Na_Pb']-X0['V_I']; X['NaPb-Na_i'] += X['Na_Pb']+X['Na_i']-X0['Na_Pb']-X0['Na_i']
+    X['NaPb-V_I'] += X['Na_Pb']+T['V_I'][0]-X0['Na_Pb']-T0['V_I'][0]; X['NaPb-Na_i'] += X['Na_Pb']+X['Na_i']-X0['Na_Pb']-X0['Na_i']
     for w in ('vcr','exp'):
         for eps in (5,10,25):
             for nm,sh in (('central',{}),('Na_i,Na_A -0.15',{'Na_i':-.15,'Na_FA':-.15,'Na_Cs':-.15,'NaPb-Na_i':-.15}),('Na_Pb -0.15',{'Na_Pb':-.15,'NaPb-V_I':-.15,'NaPb-Na_i':-.15})):

@@ -2,7 +2,7 @@
 """Draw the eight overview figures from data files in this repository. usage: python figures/make_figures.py
 Needs numpy, scipy and matplotlib. Every number is read from the files named in the code; the only typed values are the GA/Sr
 intervals of figure 7, copied from section 3 of results/objective2/dopant_shell/WP2B_RESULT.md."""
-import csv, importlib.util, json, os
+import csv, importlib.util, json, os, re
 import numpy as np
 from scipy import stats
 import matplotlib
@@ -146,7 +146,7 @@ def fig4():
 
 
 def fig5():
-    fig, a = plt.subplots(figsize=(4.8, 3.6), layout='constrained')
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.5), layout='constrained', width_ratios=(1.35, 1))
     R = table(f'{ST}/04-sr-at-300K/sr300_by_host.csv')
     for x, k in enumerate(('orb_0K_meV', 'orb_300K_meV')):
         v = [float(r[k]) for r in R]; m, e = interval(v)
@@ -156,7 +156,12 @@ def fig5():
         for x in (0, 1): a.plot(x, y[x], HMARK[r['host']], color=GREY, mfc='white', mew=1.2, ms=5.5, label=r['host'] if x == 0 else None)
     a.axhline(51.7, color=BLUE, lw=1, ls='--'); a.text(-.32, 48, 'pass line set beforehand (2$k_BT$)', color=BLUE, fontsize=8, va='top')
     a.axhline(0, color='k', lw=.8); a.set_xticks([0, 1], ['0 K', '300 K']); a.set_xlim(-.35, 1.5); a.set_ylim(-8, 225); a.legend(ncols=4, loc='upper center', columnspacing=1, handletextpad=.2)
-    a.set_xlabel('Temperature (bars: mean and 95 % interval, 4 hosts)'); a.set_ylabel('Repulsion between Sr and vacancy (meV)'); a.set_title('Sr still repels the vacancy at 300 K\n(potential only, DFT check queued)')
+    a.set_xlabel('Bars: mean and 95 % interval, 4 hosts'); a.set_ylabel('Repulsion between Sr and vacancy (meV)'); a.set_title('Sr still repels the vacancy at 300 K\n(runs with the potential)')
+    P = [(h, float(x), float(y)) for h, x, y in re.findall(r'thermal_(m\d\d)_f\d+ near-far DFT (\S+) ORB (\S+)', open(f'{ST}/04-sr-at-300K/dft-check/dft_result.txt').read())]; assert len(P) == 8
+    b.plot([-50, 320], [-50, 320], color='#BBBBBB', lw=1, zorder=0); b.text(312, -15, 'grey line: equal', fontsize=8, color=GREY, ha='right', va='top')
+    for h, x, y in P: b.plot(x, y, HMARK[h], color=BLUE, mfc='white', mew=1.4, ms=6)
+    b.set_xlim(-50, 320); b.set_ylim(-50, 320); b.set_aspect('equal'); b.set_xticks(range(0, 301, 100)); b.set_yticks(range(0, 301, 100))
+    b.set_xlabel('DFT (meV)'); b.set_ylabel('Potential (meV)'); b.set_title('DFT confirms the energies\nof 8 snapshots at 300 K'); letter(a, 'a', -.16); letter(b, 'b', -.24)
     return save(fig, 'fig5_sr_300K.png')
 
 
@@ -191,15 +196,16 @@ def fig8():
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.6), layout='constrained', width_ratios=[1.25, 1])
     S = table(f'{ST}/06-site-check/results/na_site_readings.csv'); C = dict(zip(HOSTS, (BLUE, GREEN, DARK, ORANGE)))
     for h in HOSTS:
-        for m in ('PBE', 'PBE+D3'):
-            r = [o for o in S if o['host'] == h and o['method'] == m]
-            if m == 'PBE': a.plot([float(o['mu_PbI2_eV']) for o in r], [float(o['share_on_Pb_pct']) for o in r], marker=HMARK[h], color=C[h], lw=1.8, ms=5, mfc='white', mew=1.3, label=h)
-    v = [float(o['share_on_Pb_pct']) for o in S if o['method'] == 'PBE+D3']; assert max(v) - min(v) < .2   # one line stands for the four hosts
-    a.plot([-.2, 0], [np.mean(v)] * 2, '--', color=GREY, lw=2.2); a.text(-.2, 47.5, 'with dispersion: 50 % in all four hosts,\nas charge balance alone gives', fontsize=8, color=GREY, va='top')
-    a.text(-.002, 98, 'without dispersion', fontsize=8, ha='right')
+        for m in ('PBE', 'PBE+D4'):
+            r = [o for o in S if (o['host'], o['method'], o['geometry']) == (h, m, 'best')]; x, y = ([float(o[k]) for o in r] for k in ('mu_PbI2_eV', 'share_on_Pb_pct'))
+            if m == 'PBE': a.plot(x, y, marker=HMARK[h], color=C[h], lw=1.2, ms=5, mfc='white', mew=1.3, label=h)
+            elif h == 'm02': a.plot(x, y, marker=HMARK[h], color=C[h], lw=2.2, ms=5)
+    v = [float(o['share_on_Pb_pct']) for o in S if o['geometry'] == 'best' and o['method'] != 'PBE' and (o['method'], o['host']) != ('PBE+D4', 'm02')]; assert max(v) - min(v) < .3   # one line stands for these eleven
+    a.plot([-.2, 0], [np.mean(v)] * 2, color=GREY, lw=3, zorder=3); a.text(-.2, 47.5, 'thick: with dispersion, three methods;\n50 % except m02 in one of them (D4, filled)', fontsize=8, color=GREY, va='top')
+    a.text(-.002, 98, 'open: without dispersion', fontsize=8, ha='right')
     a.set_xlim(-.215, .015); a.set_ylim(28, 104); a.set_xticks([-.2, -.15, -.1, -.05, 0], ['−0.20', '−0.15', '−0.10', '−0.05', '0']); a.legend(loc='lower left', ncols=4, columnspacing=1, handlelength=1.6)
     a.set_xlabel('PbI$_2$ chemical potential (eV); 0 = with solid PbI$_2$'); a.set_ylabel('Share of dissolved Na on the Pb site (%)')
-    a.set_title('Not settled: how much Na sits on the Pb site\ndepends on the DFT method')
+    a.set_title('With dispersion, half of the Na sits on\nthe Pb site and half between the sites')
     N = {r['host']: float(r['first_minus_far_meV']) for r in table(f'{DT}/figures-2026-12-25/fig1_data.csv') if r['substituent'] == 'Na'}
     I = json.load(open(f'{ST}/06-site-check/results/na_read1.json'))['assoc_meV']
     for x, h in enumerate(HOSTS):

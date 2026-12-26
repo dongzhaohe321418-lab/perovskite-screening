@@ -8,7 +8,7 @@ L.THREADS = 1; L.load_s46(); L.mace_calc()
 import torch; torch.set_num_threads(1)
 from mace.calculators import mace_mp
 base = mace_mp(model='medium', device='cpu', default_dtype='float32'); R9 = os.path.join(L.CELLS, 'T9'); K = .3
-IDX = {os.path.basename(p): p for r in ('/home/user/w/data/raw', '/home/user/w/data/b', '/home/user/w/data/s7') for d, _, fs in os.walk(r, followlinks=True) for p in [os.path.join(d, f) for f in fs if not f.startswith('._')]}
+IDX = {os.path.basename(p): p for r in ('/home/user/w/data/raw', '/home/user/w/data/b', '/home/user/w/data/s7', '/home/user/w/data/s8') for d, _, fs in os.walk(r, followlinks=True) for p in [os.path.join(d, f) for f in fs if not f.startswith('._')]}
 find = lambda n, e: next(IDX[n + x] for x in ('.%s.gz' % e, '.%s' % e) if n + x in IDX)
 
 
@@ -20,11 +20,12 @@ def geom(n, host):
         a = L.read_geom(n, 'relaxed', T4); t = open(find(n, 'out')).read(); al = float(re.search(r'alat\)\s+=\s+(\S+)', t).group(1)) * .529177210903
         x = np.array([[float(v) for v in r] for r in re.findall(r'tau\(\s*\d+\) = \(\s*(\S+)\s+(\S+)\s+(\S+)', t)[:len(a)]]) * al
         assert np.abs(L.mic(x - a.positions, a.cell.array)).max() < 1e-4, n; return a
-    p = find(n, 'in') if any(n + x in IDX for x in ('.in', '.in.gz')) else 'PROJECT_FILES/na-site-check/inputs/%s.in' % n
+    p = find(n, 'in') if any(n + x in IDX for x in ('.in', '.in.gz')) else 'PROJECT_FILES/na-site-check/%sinputs/%s.in' % ('sr/' if n.startswith('s8') else '', n)
     t = gzip.open(p, 'rt').read() if p.endswith('.gz') else open(p).read(); rows = [x.split() for x in t[t.index('ATOMIC_POSITIONS'):].split('\n')[1:]]; rows = rows[:next((i for i, r in enumerate(rows) if len(r) < 4), len(rows))]
     return L.Atoms([r[0] for r in rows], positions=[[float(v) for v in r[1:4]] for r in rows], cell=host.cell.array, pbc=True)
 
 
+if '--sr' in sys.argv: sys.argv.remove('--sr'); R9 = os.path.join(L.CELLS, 'T10')      # Sr: prediction only, no DFT
 m = sys.argv[1]; host = L.arch_cell('s2_%s_host' % m); hg = geom('s2_%s_host' % m, host); assert np.abs(L.mic(hg.positions - host.positions, host.cell.array)).max() < 1e-5
 for a in sys.argv[2:]:
     lab, c = a.split(':'); at = geom(c, host); D = L.mic((at.positions[:, None] - host.positions[None]).reshape(-1, 3), host.cell.array).reshape(len(at), len(host), 3); d = np.linalg.norm(D, axis=2); same = L.syms(at)[:, None] == L.syms(host)[None]

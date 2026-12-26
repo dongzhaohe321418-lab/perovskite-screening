@@ -1,0 +1,5 @@
+case,thickness_strain_ratio,fraction_of_all_direction_gain,gain_meV_per_1pct_in_plane,in_plane_pct_for_60meV
+m00,0.653,0.449,17.8,3.4
+m01,0.581,0.473,18.7,3.2
+mean of hosts,0.617,0.461,18.3,3.3
+Poisson 0.3 film,0.857,0.381,15.1,4.0

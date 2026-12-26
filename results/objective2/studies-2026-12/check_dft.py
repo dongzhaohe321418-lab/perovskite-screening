@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompute the DFT results of studies 02, 03, 06 and 07 from raw Quantum ESPRESSO outputs, and stop if one has changed.
+"""Recompute the DFT results of studies 02, 03, 04, 06 and 07 from raw Quantum ESPRESSO outputs, and stop if one has changed.
 usage: python check_dft.py      (numpy and scipy). With --write it rewrites true_saddle_dft.csv (02) and na_site_readings.csv (06).
 
 Raw outputs: the outputs folders of the studies and the batches in ../defect-transport-2026-12/qe/. Host, vacancy and single-Sr cells:
@@ -9,7 +9,7 @@ import numpy as np
 from scipy import stats
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DT = f'{HERE}/../defect-transport-2026-12'; RY = 13605.693122994
-sys.dont_write_bytecode = True; sys.path.insert(0, f'{HERE}/06-site-check/scripts'); import analyse_nasite as site
+sys.dont_write_bytecode = True; sys.path.insert(0, f'{HERE}/06-site-check/scripts'); import analyse_nasite as site, s54_final_na as final
 HOPS = ('m00p0', 'm01p0', 'm02p0', 'm02p1'); HOSTS = ('m02', 'm12', 'm16', 'm26'); E = {}
 
 
@@ -19,9 +19,9 @@ def add(name, text, relaxed=False):
         E[name] = float(e[-1]) * RY
 
 
-for p in sorted(glob.glob(f'{HERE}/0[2367]-*/**/*.out.gz', recursive=True)):
+for p in sorted(glob.glob(f'{HERE}/0[23467]-*/**/*.out.gz', recursive=True)):
     n = re.sub(r'(\.p1)?\.out\.gz$', '', os.path.basename(p)); add(n, gzip.open(p, 'rt', errors='replace').read(), 'bulk' in n)
-expected = 39 + 24 + 28 + 8
+expected = 39 + 24 + 16 + 28 + 12 + 8
 assert len(E) == expected, f'{len(E)} converged outputs, expected {expected}'
 for b in ('b1', 'b2', 'b4', 'b6', 'b8', 'b11'):
     with tarfile.open(f'{DT}/qe/{b}.tar.gz') as t:
@@ -81,6 +81,18 @@ check('1 % compression, by hop', squeeze, (38.4, 40.4, 38.2, 41.3), .11); check(
 check('1 % compression, mean and 95 %', interval(squeeze), (39.6, 37.1, 42.1), .11); check('1 % stretch, mean and 95 %', interval(stretch), (-45.3, -52.2, -38.4), .11)
 assert np.mean(squeeze) >= 25 and min(squeeze) > 0; print('rule fixed beforehand (mean at least 25, all four positive): confirmed')
 
+D = json.load(open(f'{HERE}/03-barrier-vs-strain/d3_barrier_meV.json')); D = {k: K[k] + D[f'{k[0]}_{k[1]:+d}'] for k in K}      # D3(BJ) at fixed geometry
+check('with dispersion: 1 % compression and stretch, mean', [np.mean([D[h, s] - D[h, 0] for h in HOPS]) for s in (-1, 1)], (37.0, -41.9), .11)
+P = json.load(open(f'{HERE}/03-barrier-vs-strain/in-plane/inplane.json')); ratio = np.mean([P['elastic'][m + '_relaxed']['ratio'] for m in ('m00', 'm01')])
+for h in P['hops'].values(): assert abs(sum(h['per_axis']) - h['iso']) < .1 * h['iso']        # the three axes add up to the equal-strain slope
+check('film squeezed 1 % in its plane (DFT slope x elastic response from the potential; Poisson ratio 0.3)', [np.mean(squeeze) * (2 - x) / 3 for x in (ratio, .6 / .7)], (18.3, 15.1), .11)
+
+print('\n04 Sr on 300 K frames, DFT against the potential (meV)')
+Z = np.load(f'{HERE}/04-sr-at-300K/dft-check/orb_ef.npz'); frames = sorted(k[2:-6] for k in Z.files if k.startswith('E_') and k.endswith('_Sr124')); assert len(frames) == 8
+dft = np.array([E[f + '_Sr124'] - E[f + '_Sr76'] for f in frames]); orb = np.array([1000 * float(Z[f'E_{f}_Sr124'] - Z[f'E_{f}_Sr76']) for f in frames])
+check('near minus far, mean over 8 frames: DFT, potential', (dft.mean(), orb.mean()), (115.5, 120.5)); check('mean error, RMSE, largest error', ((orb - dft).mean(), ((orb - dft) ** 2).mean() ** .5, abs(orb - dft).max()), (5.0, 18.2, 31), .06)
+assert abs((orb - dft).mean()) <= 25 and ((orb - dft) ** 2).mean() ** .5 <= 40; print('rule fixed beforehand (mean error at most 25, RMSE at most 40): passed')
+
 print('\n06 site of Na')
 near = {}
 for h in HOSTS:
@@ -89,28 +101,49 @@ for h in HOSTS:
     v = E['s2_m02_VX53'] - E['s3_m02_V175'] if h == 'm02' else 0; near[h] = E[a] - E[c] - E[b] + E[d] - v
 check('interstitial Na, near minus far (meV)', [near[h] for h in HOSTS], (304, 360, 261, 97), .51)
 eV = {k: v / 1000 for k, v in E.items()}
-D3 = json.load(open(f'{HERE}/06-site-check/results/d3_energies_eV.json')); eD = {k: eV[k] + D3[k] for k in D3 if k in eV}   # dispersion added at fixed geometry
+DISP = json.load(open(f'{HERE}/06-site-check/results/disp.json')); cells = [n for n in DISP['d4'] if n in eV]       # dispersion energies at the DFT geometries
+NAMES = {'PBE': None, 'PBE+D3(0)': 'd3zero', 'PBE+D4': 'd4', 'PBE+D3(BJ)': 'd3bj'}
+# Second set: for interstitial Na the force-corrected geometry went past the minimum, so the energy rose. A cubic through both energies and both slopes gives the lowest point on the line.
 
 
-def shares(e, h):
-    """As in 06-site-check/scripts/hosts_na.py: 1 % Na or saturation, 400 K, eps = 10. Only Na on Pb, interstitial Na and the vacancy are host-specific."""
-    T0 = site.table(e); X0 = site.Xset(e, T0); T = site.table(e, h); X = dict(X0); X['Na_Pb'], X['V_I'], X['Na_i'] = np.mean(T['Na_Pb']), np.mean(T['V_I']), min(T['Na_i'])
-    X['NaPb-V_I'] += X['Na_Pb'] + X['V_I'] - X0['Na_Pb'] - X0['V_I']; X['NaPb-Na_i'] += X['Na_Pb'] + X['Na_i'] - X0['Na_Pb'] - X0['Na_i']; out = []
+def forces(p):
+    t = gzip.open(p, 'rt').read(); x = [[float(v) for v in m] for m in re.findall(r'^\s+atom\s+\d+\s+type\s+\d+\s+force =\s+(\S+)\s+(\S+)\s+(\S+)', t, re.M)]
+    n = int(re.search(r'number of atoms/cell\s+=\s+(\d+)', t).group(1)); alat = float(re.search(r'alat\)\s+=\s+(\S+)', t).group(1)) * .529177210903
+    cell = alat * np.array([[float(v) for v in m] for m in re.findall(r'a\(\d\) = \(\s*(\S+)\s+(\S+)\s+(\S+)\s*\)', t)[:3]])
+    pos = alat * np.array([[float(v) for v in m] for m in re.findall(r'tau\(\s*\d+\) = \(\s*(\S+)\s+(\S+)\s+(\S+)', t)[:n]]); return pos, np.array(x[:n]) * RY / .529177210903, cell
+
+
+rise, low = [], []
+for a, b in (('s3_m02_Nai', 's9_m02_Nai'), ('s7_m26_Naifar', 's9_m26_Nai')):
+    (x0, F0, cell), (x1, F1, _) = forces(f'{HERE}/06-site-check/outputs/{a}.out.gz'), forces(f'{HERE}/06-site-check/second/outputs/{b}.out.gz')
+    u = x1 - x0; u -= np.round(u @ np.linalg.inv(cell)) @ cell; g0, g1, dE = -(F0 * u).sum(), -(F1 * u).sum(), E[b] - E[a]; s = np.linspace(0, 1, 1001)
+    rise.append(dE); low.append((g0 * s + (3 * dE - 2 * g0 - g1) * s ** 2 + (g0 + g1 - 2 * dE) * s ** 3).min())
+check('interstitial Na at the corrected geometry, m02 and m26 (meV; a fall was predicted)', rise, (65, 27), .51); check('lowest point on the line between the two geometries', low, (-111, -158), .51)
+# Falls against the host in eV, from 06-site-check/scripts/s55_line.py. The host and the first Na-on-Pb and vacancy geometries are in the private archive, so these are read, not recomputed.
+FALL = {'m02': dict(Na_i=-.067, Na_Pb=-.030, V_I=-.006), 'm26': dict(Na_i=-.120, Na_Pb=-.015, V_I=-.059)}; FALL['m12'] = FALL['m16'] = {k: (FALL['m02'][k] + FALL['m26'][k]) / 2 for k in FALL['m02']}
+
+
+def shares(e, h, fall):
+    """400 K, 1 % Na or saturation, eps = 10. Only Na on Pb, interstitial Na and the vacancy are host-specific."""
+    X = final.model(e, h, fall[h] if fall else dict.fromkeys(FALL['m02'], 0.)); out = []
     for d in (-.2, -.15, -.1, -.05, 0.):
-        s = site.solve(X, site.potentials(e, d), .01); n = min(.01, s['soluble'])
-        out.append((d, 100 * s['share']['Pb'], (s['conc']['V_I'] + s['conc']['NaPb-V_I']) / n, 100 * n))
+        s = site.solve(X, site.potentials(e, d), .01); out.append((d, 100 * s['share']['Pb'], (s['conc']['V_I'] + s['conc']['NaPb-V_I']) / min(.01, s['soluble']), 100 * min(.01, s['soluble'])))
     return out
 
 
-want = {'m02': ((99, 93, 83), (.99, .86, .65)), 'm12': ((98, 87, 73), (.96, .74, .46)), 'm16': ((79, 60, 55), (.57, .20, .10)), 'm26': ((61, 55, 52), (.22, .11, .04))}
-rows = []
-for h in HOSTS:
-    a, b = shares(eV, h), shares(eD, h); rows += [(m, h, *v) for m, x in (('PBE', a), ('PBE+D3', b)) for v in x]
-    check(f'{h}, PBE: share of Na on Pb in % at d = -0.2, -0.1, 0 eV', [v[1] for v in a[::2]], want[h][0], .6)
-    check(f'{h}, PBE: vacancies per dissolved Na', [v[2] for v in a[::2]], want[h][1], .006)
-    check(f'{h}, PBE+D3: share of Na on Pb in %', [v[1] for v in b[::2]], (50, 50, 50), .6)
-    assert max(v[2] for v in b) < .01; print(f'ok  {h}, PBE+D3: vacancies per dissolved Na at most {max(v[2] for v in b):.4f}')
-path = f'{HERE}/06-site-check/results/na_site_readings.csv'; head = ['method', 'host', 'mu_PbI2_eV', 'share_on_Pb_pct', 'vacancies_per_Na', 'Na_dissolved_pct']; text = [[m, h, f'{d:.2f}', f'{p:.2f}', f'{v:.5f}', f'{n:.4f}'] for m, h, d, p, v, n in rows]
+want = {'m02': ((99, 95, 80), (.99, .90, .60)), 'm12': ((98, 85, 64), (.95, .70, .28)), 'm16': ((77, 59, 52), (.54, .18, .05)), 'm26': ((61, 53, 51), (.21, .06, .03))}
+rows = []; owner = {(r['disp'], r['geom'], r['host']): r for r in json.load(open(f'{HERE}/06-site-check/results/disp_sites.json'))}
+for m, key in NAMES.items():
+    e = {n: eV[n] + (DISP[key][n] if key else 0) for n in cells}; v = site.assoc(e); near = [v[h]['near_minus_far'] for h in HOSTS]; assert min(near) > 0
+    print(f'ok  {m}: interstitial Na, near minus far ' + ', '.join(f'{x:+.0f}' for x in near) + ' meV, repels in all four hosts')
+    for g, fall in (('first', None), ('best', FALL)):
+        for h in HOSTS:
+            a = shares(e, h, fall); rows += [(m, g, h, *x) for x in a]; o = owner[key or 'PBE', 'first geometry' if g == 'first' else 'line minimum', h]
+            assert np.allclose([x[1] / 100 for x in a[::2]], o['f_Pb'], atol=1e-4) and np.allclose([x[2] for x in a[::2]], o['V_per_Na'], atol=1e-4), (m, g, h)
+            if g == 'first': continue
+            check(f'{h}, {m}: share of Na on Pb in % at d = -0.2, -0.1, 0 eV', [x[1] for x in a[::2]], want[h][0] if m == 'PBE' else (56, 51, 50) if (m, h) == ('PBE+D4', 'm02') else (50, 50, 50), .51)
+            check(f'{h}, {m}: vacancies per dissolved Na', [x[2] for x in a[::2]], want[h][1] if m == 'PBE' else (.12, .03, .01) if (m, h) == ('PBE+D4', 'm02') else (0, 0, 0), .0052)
+path = f'{HERE}/06-site-check/results/na_site_readings.csv'; head = ['method', 'geometry', 'host', 'mu_PbI2_eV', 'share_on_Pb_pct', 'vacancies_per_Na', 'Na_in_model_pct']; text = [[m, g, h, f'{d:.2f}', f'{p:.2f}', f'{v:.5f}', f'{n:.4f}'] for m, g, h, d, p, v, n in rows]
 if '--write' in sys.argv:
     with open(path, 'w', newline='') as f: csv.writer(f, lineterminator='\n').writerows([head] + text)
 assert list(csv.reader(open(path))) == [head] + text, 'na_site_readings.csv differs'; print('ok  na_site_readings.csv agrees with the outputs')

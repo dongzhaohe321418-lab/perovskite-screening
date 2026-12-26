@@ -15,13 +15,13 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 | Q4 | The host pool meets its force targets; differences between hosts are large, so comparisons are paired by host | method |
 | Q5 | On the Pb site, Na attracts the vacancy; Sr and Bi repel it | DFT |
 | Q6 | Sr beyond its first shell shifts the symmetric barrier by less than 14 meV and one-way barriers by up to 24 meV, both below the thermal energy | DFT |
-| Q7 | Na helps only if vacancies compensate little of its charge; whether they do is not settled (Q13) | DFT and site model |
+| Q7 | Na helps only if vacancies compensate little of its charge; with dispersion they compensate little in 34 of 36 cases (Q13) | DFT and site model |
 | Q8 | Fine-tuned MACE cannot replace DFT here | method |
 | Q9 | ORB v3 comes closest to DFT among 14 untrained potentials | method |
 | Q10 | 1 % compression raises the barrier by 40 meV | DFT |
-| Q11 | Sr still repels the vacancy at 300 K | potential only |
+| Q11 | Sr still repels the vacancy at 300 K | potential; energies checked by DFT |
 | Q12 | A dopant that only blocks its neighbours hardly slows vacancies at 1 % | lattice model |
-| Q13 | **Not settled.** On the Pb site: 52 to 99 % of the Na without dispersion, 50 % with it; the rest is interstitial and repels the vacancy | DFT, two readings |
+| Q13 | With dispersion, about half of the Na sits on the Pb site and half between the sites; it balances itself and creates few vacancies. Without dispersion: 51 to 99 % on Pb | DFT, four methods |
 
 ---
 
@@ -192,8 +192,8 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 - **Raw data:** `results/objective2/defect-transport-2026-12/qe/` (thirteen batches). Host, vacancy and Sr outputs of m12, m16 and
   m26 behind the four-host values are not public; only their energies are (`dft-readings/batch8_readings.json`). The 544 single points of the eight-host
   campaign are in a private archive; their manifest hash is in `results/objective2/s2/C3B_NOTE.md`.
-- **Next:** which site Sr occupies (`results/objective2/studies-2026-12/06-site-check/`, queued); DFT relaxation of Bi in m30, and of Na once its site is settled
-  (`07-m30-relaxation/`); nine more dopants in a second host (`08-second-host-dopants/`, on hold).
+- **Next:** which site Sr occupies (`results/objective2/studies-2026-12/06-site-check/`, queued); DFT relaxation of Bi in m30
+  (`07-m30-relaxation/`; the Na relaxations are cancelled, see Q13); nine more dopants in a second host (`08-second-host-dopants/`, on hold).
 
 ## Q6. Does Sr change the migration barrier outside its first shell?
 
@@ -220,9 +220,9 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
   | 1.2 × 10⁻³ (aged device) | about 41 % | about 41 % |
 
   With every energy taken from one host the ranges are 0.6 to 3.7 % and 2.0 to 6.4 % for the first two rows.
-- **Which side real Na is on is not settled (2026-12-26):** in Q13, vacancies supply 7 to 99 % of the charge of Na on Pb without dispersion, above the threshold in all twelve combinations of host and PbI₂ content (native contents 10⁻⁵ and
-  5 × 10⁻⁵), and less than 1 % with dispersion, below it in all twelve. The first case would mean that Na adds mobile vacancies. The comparison joins a 400 K and a 300 K model and leaves out interstitial Na: a consistency check, not a
-  prediction. Script: `figures/check_headlines.py`.
+- **Where real Na lies (2026-12-26):** from Q13, with dispersion vacancies supply below 0.8 % of the charge of Na on Pb in 33 of 36 combinations of method, host and PbI₂ content. In m02 with D4 it is 21, 5.7 and 1.4 %; the first two are above the threshold (native contents
+  10⁻⁵ and 5 × 10⁻⁵). Without dispersion it is 6 to 99 %, above the threshold in all twelve. So Na probably adds few mobile vacancies, but this rests on dispersion. The comparison joins a 400 K and a 300 K model and leaves out interstitial Na: a consistency
+  check, not a prediction. Script: `figures/check_headlines.py`.
 - **Two Na (DFT, 2026-12-25):** a vacancy between two Na is bound 225, 213, 206 and 79 meV more strongly than by two single Na (m02, m12, m16, m26). The
   sign repeats in all hosts; the 95 % interval over the three new ones (−353 to +21 meV) includes zero because m26 is much weaker. Why is not known.
 - "One vacancy per Na" is not a general rule: interstitial Na has the opposite charge and compensates Na on Pb.
@@ -259,20 +259,21 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 ## Q10. Does strain change the vacancy barrier?
 
 - **Current conclusion (DFT, 2026-12-26):** yes. 1 % compression raises the barrier by 40 meV, 95 % CI [37, 42] (hops: +38, +40, +38, +41); 1 % stretch lowers it by 45 meV [38, 52]. The rule fixed beforehand is met.
-- **Scope:** four hops, two of them in one host; strain equal in three directions; DFT energies at saddles located with a potential; 0 K. The interval covers the spread between hops only. A film strained only in its plane
-  will change less. The number of vacancies may change with strain too; that is not computed yet.
+- **Scope:** four hops, two of them in one host; strain equal in three directions; DFT energies at saddles located with a potential; 0 K. The interval covers the spread between hops only. A film squeezed only in its plane
+  gains about 15 to 18 meV per 1 % (DFT slope, elastic response from the potential or a Poisson ratio of 0.3). With D3 at fixed geometry: +37 and −42 meV. The number of vacancies may change with strain too; that is not computed yet.
 - **Authoritative:** `results/objective2/studies-2026-12/03-barrier-vs-strain/README.md`
 - **Raw data:** `results/objective2/studies-2026-12/03-barrier-vs-strain/dft-outputs/` · unstrained: `results/objective2/studies-2026-12/02-true-saddles/dft-outputs/`
-- **Next:** in-plane strain, and the cost of iodide defects against strain (in preparation).
+- **Next:** the cost of iodide defects against strain (28 DFT calculations, queued).
 
 ## Q11. Does Sr still repel the vacancy at 300 K?
 
-- **Current conclusion (potential only):** yes, +109 meV, 95 % CI [57, 162], four hosts; with the two-way value for m16, which the rule asks for, +113 [64, 163]; the line fixed beforehand was 52 meV. At 0 K the same potential gives
+- **Current conclusion (runs with the potential, energies checked by DFT):** yes, +109 meV, 95 % CI [57, 162], four hosts; with the two-way value for m16, which the rule asks for, +113 [64, 163]; the line fixed beforehand was 52 meV. At 0 K the same potential gives
   +142 meV. It is not shown that heat weakens the repulsion.
-- **Scope:** ORB v3, 3.5 ps per run, one vacancy position per host; no DFT yet. Checks missed: three of four hosts the temperature rule, two of four (m16, m26) the 40 meV rule between the halves of a run, one of two the 30 meV rule between methods.
+- **Scope:** ORB v3, 3.5 ps per run, one vacancy position per host. Checks missed: three of four hosts the temperature rule, two of four (m16, m26) the 40 meV rule between the halves of a run, one of two the 30 meV rule between methods.
 - **Authoritative:** `results/objective2/studies-2026-12/04-sr-at-300K/RESULT.md`
-- **Raw data:** `results/objective2/studies-2026-12/04-sr-at-300K/run/`
-- **Next:** 16 DFT points on frames of these runs, queued.
+- **Raw data:** `results/objective2/studies-2026-12/04-sr-at-300K/run/` · DFT: `results/objective2/studies-2026-12/04-sr-at-300K/dft-check/outputs/`
+- **DFT check (2026-12-26):** passed. Sr near minus Sr far in eight snapshots: 115.5 meV in DFT, 120.5 in the potential; RMS error 18.2 meV (limits fixed beforehand: mean 25, RMS 40). It tests the energies, not the length of the runs.
+- **Next:** longer runs in eight hosts, under way.
 
 ## Q12. How much can a dopant slow vacancies by blocking its neighbours?
 
@@ -285,21 +286,24 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 
 ## Q13. Which site does Na occupy?
 
-- **Current conclusion (2026-12-26): not settled.** Two DFT readings of the same cells disagree:
+- **Current conclusion (2026-12-26, all 40 calculations):** with dispersion, about half on the Pb site (−1) and half interstitial (+1), in all four hosts. The two balance each other and few vacancies form.
 
-  | reading | Na on the Pb site | vacancies per dissolved Na |
+  | method | Na on the Pb site | vacancies per dissolved Na |
   |---|---|---|
-  | PBE | 52 to 99 %, by host and PbI₂ content | 0.04 to 0.99 |
-  | PBE + D3(BJ), fixed geometry | 50 % in all four hosts | below 0.01 |
+  | PBE | 51 to 99 %, by host and PbI₂ content | 0.03 to 0.99 |
+  | PBE + D3(0) or D3(BJ) | 50 % | below 0.01 |
+  | PBE + D4 | 50 %; m02: 56 to 50 % | below 0.01; m02: 0.12 to 0.01 |
 
-  A share of 50 % is what charge balance gives when Na on Pb (−1) and interstitial Na (+1) compensate each other, not a preference for the Pb site. Better geometries are predicted, not yet computed, to lower the PBE shares as well (m02 79 to 53 %, m26 53 to 50 %).
-  The likelier picture is half and half with few vacancies; D3 may overstate its effect in an ionic solid.
-- **Firm in both readings:** interstitial Na repels the vacancy: +304, +360, +261, +97 meV in PBE and +352, +379, +279, +121 meV with D3 (m02, m12, m16, m26; an FA ion turned in m16 and m26). Every statement about attraction holds for Na on the Pb site only.
-- **Scope:** 400 K, 1 % Na or saturation, equilibrium, PbI₂ chemical potential −0.2 to 0 eV. In PBE 1 % Na dissolves only at −0.1 eV or below in three hosts and never in m26; with solid PbI₂ the limit is 0.01 to 0.19 %. Only Na on Pb, interstitial Na and the
-  vacancy have energies for each host; the A site (at most 1 %) and pair binding are from m02. The table by host was added after the first reading. No surfaces, grain boundaries or kinetics.
+  A share of 50 % is what charge balance gives, not a preference for the Pb site.
+- **With every method:** interstitial Na repels the vacancy: +304, +360, +261, +97 meV in PBE (m02, m12, m16, m26; an FA ion turned in m16 and m26), +115 to +379 meV with dispersion. Every statement about attraction holds for Na on the Pb site only.
+- **Replaces** the reading of this morning ("not settled"). Withdrawn: the predicted effect of better geometries, because the DFT energy of interstitial Na rose (by 65 and 27 meV) instead of falling; and every value for how much Na dissolves, because it changes by orders of magnitude
+  with the method.
+- **Departure from the rules:** they would use the failed geometries. An interpolation between the two DFT points is used instead. With dispersion the split hardly changes (literal reading: 53 to 50 % in m02, 50 % elsewhere), but in m02 D3 then gives up to 0.06 vacancies per Na. m02 is the least certain host for the number of vacancies.
+- **Scope:** 400 K, 1 % Na or saturation, equilibrium, PbI₂ chemical potential −0.2 to 0 eV; dispersion added at PBE geometries. Only Na on Pb, interstitial Na and the vacancy have energies for each host; the A site (at most 1 %) and pair binding are from m02. The tables by host and
+  the D3(0) and D4 methods were added after the first reading. No surfaces, grain boundaries or kinetics.
 - **Authoritative:** `results/objective2/studies-2026-12/06-site-check/README.md` · `results/objective2/studies-2026-12/06-site-check/RESULTS.md`
-- **Raw data:** `results/objective2/studies-2026-12/06-site-check/outputs/` · `results/objective2/studies-2026-12/06-site-check/results/`
-- **Next:** 12 DFT calculations with force-corrected geometries, queued, then the final verdict; the same question for Sr (13 calculations, queued).
+- **Raw data:** `results/objective2/studies-2026-12/06-site-check/outputs/` · `results/objective2/studies-2026-12/06-site-check/second/outputs/` · `results/objective2/studies-2026-12/06-site-check/results/`
+- **Next:** the same question for Sr: a first DFT set has run, five more calculations are under way.
 
 ## Historical (retained, superseded, do not cite as current)
 

@@ -5,7 +5,7 @@ usage: python figures/check_headlines.py      (needs numpy and scipy)
 What it covers: numbers read from tables in this repository. The DFT tables are themselves
 recomputed from raw DFT outputs by check_pairs.py, check_dft.py and check_numbers.py (see ../README.md). The main statements of the two
 pages are also searched for in their text, so an edit that changes one of them stops the script."""
-import contextlib, csv, io, json, os, sys
+import contextlib, csv, io, json, os, re, sys
 import numpy as np
 from scipy import stats
 
@@ -58,9 +58,12 @@ check('1 % compression, by hop (DFT)', squeeze, (38, 40, 38, 41)); check('1 % st
 check('1 % compression, mean and 95 % over hops (DFT)', interval(squeeze), (40, 37, 42)); check('1 % stretch, mean and 95 % over hops (DFT)', interval(stretch), (-45, -52, -38))
 check('the same changes in the potential', [np.mean([o[h, s] - o[h, 0] for h in hops]) for s in (-1, 1)], (40, -47))
 
-site = [r for r in json.load(open(f'{ST}/06-site-check/results/na_hosts1.json')) if r['bulk'] == 'vcr' and r['eps'] == 10 and r['case'] == 'central' and r['d'] > -.201]
-check('share of Na on the Pb site in %, lowest and highest (PBE)', [100 * f(r['f_Pb'] for r in site) for f in (min, max)], (52, 99))
-check('vacancies per dissolved Na, lowest and highest', [f(r['V_per_Na'] for r in site) for f in (min, max)], (.04, .99), .006)
+site = [{**r, **{k: float(r[k]) for k in ('mu_PbI2_eV', 'share_on_Pb_pct', 'vacancies_per_Na', 'Na_in_model_pct')}} for r in table(f'{ST}/06-site-check/results/na_site_readings.csv') if r['geometry'] == 'best']
+pbe = [r for r in site if r['method'] == 'PBE']; disp = [r for r in site if r['method'] != 'PBE']; other = [r for r in disp if (r['method'], r['host']) != ('PBE+D4', 'm02')]; assert len(pbe) == 20 and len(disp) == 60
+ends = lambda R, k: [f(r[k] for r in R) for f in (min, max)]
+check('share of Na on the Pb site in %, lowest and highest (PBE)', ends(pbe, 'share_on_Pb_pct'), (51, 99)); check('the same with dispersion (D3(0), D3(BJ), D4)', ends(disp, 'share_on_Pb_pct'), (50, 56))
+check('the same with dispersion, without m02 in D4', ends(other, 'share_on_Pb_pct'), (50, 50))
+check('vacancies per dissolved Na, lowest and highest (PBE)', ends(pbe, 'vacancies_per_Na'), (.03, .99), .006); check('highest with dispersion', max(r['vacancies_per_Na'] for r in disp), .12, .006)
 a = json.load(open(f'{ST}/06-site-check/results/na_read1.json'))['assoc_meV']
 check('interstitial Na and the vacancy (DFT)', [a[h]['near_minus_far'] for h in hosts], (304, 360, 261, 97))
 r = json.load(open(f'{ST}/07-m30-relaxation/fixed_readout.json')); check('fifth host m30, Na and Bi (DFT)', [r[e]['near_minus_far_meV'] for e in ('Na', 'Bi')], (-123, 222))
@@ -79,25 +82,21 @@ t = {r['host_or_end']: (float(r['threshold_pct_native_1e-5']), float(r['threshol
 for h in hosts: check(f'Na threshold in %, {h} (site model)', t[h], (.8, 3.1) if h == 'm26' else (3.3, 4.6), .051)
 rows = table(f'{ST}/04-sr-at-300K/sr300_by_host.csv')
 check('Sr at 300 K with the two-way value for m16', interval([float(r['orb_300K_two_way_one_pair_meV'] if r['host'] == 'm16' else r['orb_300K_meV']) for r in rows]), (113, 64, 163))
-sat = {(r['host'], r['d']): 100 * r['soluble'] for r in site}
-check('solubility of Na in % with solid PbI2, lowest and highest', [f(sat[h, 0.] for h in hosts) for f in (min, max)], (.01, .19), .006)
-assert all(sat[h, -.1] > 1 for h in hosts[:3]) and all(sat[h, -.05] < 1 for h in hosts) and sat['m26', -.2] < 1
-
 # Share of the Na-on-Pb charge met by vacancies (400 K defect model) against the threshold (300 K site model), each at its own Na content
 os.environ.setdefault('CS_WORKDIR', HERE); os.chdir(f'{DT}/figures-2026-12-25'); sys.path.insert(0, '.'); sys.dont_write_bytecode = True
 with contextlib.redirect_stdout(io.StringIO()): import na_threshold_model as M
-E = {r['host']: (float(r['E_1_meV']), float(r['E_2_meV'])) for r in table('fig3_pair_energies.csv') if r['element'] == 'Na'}; shares = []
+E = {r['host']: (float(r['E_1_meV']), float(r['E_2_meV'])) for r in table('fig3_pair_energies.csv') if r['element'] == 'Na'}
+above = {}
 for r in site:
-    if r['d'] not in (-.2, -.1, 0.): continue
-    share = 100 * r['V_per_Na'] / r['f_Pb']; shares.append(share)
-    assert all(share > M.threshold(v, *E[r['host']], c=r['Na_dissolved'] * r['f_Pb']) for v in (1e-5, 5e-5)), r
-d3 = [r for r in table(f'{ST}/06-site-check/results/na_site_readings.csv') if r['method'] == 'PBE+D3' and float(r['mu_PbI2_eV']) in (-.2, -.1, 0.)]
-check('share of Na on the Pb site in %, lowest and highest (PBE+D3)', [f(float(r['share_on_Pb_pct']) for r in d3) for f in (min, max)], (50, 50)); few = []
-for r in d3:
-    p, v, c = float(r['share_on_Pb_pct']) / 100, float(r['vacancies_per_Na']), float(r['Na_dissolved_pct']) / 100; few.append(100 * v / p)
-    assert v < .01 and few[-1] < 1 and all(few[-1] < M.threshold(n0, *E[r['host']], c=c * p) for n0 in (1e-5, 5e-5)), r
-assert len(few) == 12; print(f'ok  the same with dispersion: at most {max(few):.2f} %, below the threshold in 12 of 12'); count += 1
-assert len(shares) == 12; check('charge of Na on Pb met by vacancies in %, lowest and highest; above the threshold in 12 of 12', [min(shares), max(shares)], (7, 99), .6)
+    if r['mu_PbI2_eV'] not in (-.2, -.1, 0.): continue
+    p = r['share_on_Pb_pct'] / 100; share = 100 * r['vacancies_per_Na'] / p; limits = [M.threshold(v, *E[r['host']], c=p * r['Na_in_model_pct'] / 100) for v in (1e-5, 5e-5)]
+    above[r['method'], r['host'], r['mu_PbI2_eV']] = [share > x for x in limits]; r['charge'] = share
+shares = [r['charge'] for r in pbe if 'charge' in r]; few = [r['charge'] for r in other if 'charge' in r]; d4 = [r['charge'] for r in disp if r not in other and 'charge' in r]
+check('charge of Na on Pb met by vacancies in %, lowest and highest (PBE)', [min(shares), max(shares)], (6, 99), .6); assert len(shares) == 12 and all(all(v) for k, v in above.items() if k[0] == 'PBE')
+print('ok  PBE: above the threshold in 12 of 12 cases'); count += 1
+assert len(few) == 33 and max(few) < .8 and len(d4) == 3; check('the same in host m02 with D4', d4, (21, 5.7, 1.4), .06)
+over = [k for k, v in above.items() if k[0] != 'PBE' and any(v)]; assert over == [('PBE+D4', 'm02', -.2), ('PBE+D4', 'm02', -.1)] and all(all(above[k]) for k in over), over
+print(f'ok  with dispersion: at most {max(few):.1f} % and below the threshold in 34 of 36 cases; above it only in m02 with D4, at -0.2 and -0.1 eV'); count += 1
 
 # The front page and the caption page must quote the numbers that the data give
 n = {}
@@ -105,10 +104,11 @@ for el in ('Na', 'Sr', 'Bi'):
     m, lo, hi = interval([float(r['first_minus_far_meV']) for r in table('fig1_data.csv') if r['substituent'] == el and r['host'] in hosts]); n[el] = [round(abs(v)) for v in (m, lo, hi)]
 c, s = interval(squeeze), interval(stretch); old = [table(f'{ST}/02-true-saddles/true_saddle_dft.csv')[i] for i in range(4)]
 tru, top = ([round(float(r[k])) for r in old] for k in ('KRA_true_saddle_meV', 'KRA_old_top_meV')); a300 = [round(v) for v in interval([float(r['orb_300K_meV']) for r in rows])]
+n300 = [float(x) for x in re.search(r'mean DFT (\S+) ORB (\S+)', open(f'{ST}/04-sr-at-300K/dft-check/dft_result.txt').read()).groups()]
 raw = [json.load(open(f'{ST}/01-two-na-pairs/pair_readings.json'))[h]['Na']['excess'] for h in hosts]
 quotes = {'../README.md': [f"attracts it by {n['Na'][0]} meV [95 % interval {n['Na'][2]} to {n['Na'][1]}]", f"repels it by {n['Bi'][0]} meV [{n['Bi'][1]} to {n['Bi'][2]}]", f"by {n['Sr'][0]} meV [{n['Sr'][1]} to {n['Sr'][2]}]",
                            f"adds {-max(raw):.0f} to {-min(raw):.0f} meV of binding", f'are {min(tru)} to {max(tru)} meV', f'values of {min(top)} to {max(top)} meV',
-                           f'+{c[0]:.0f} meV [{c[1]:.0f}, {c[2]:.0f}]', f'−{-s[0]:.0f} meV [−{-s[1]:.0f}, −{-s[2]:.0f}]', f"by only {slow['B site', False, .01]:.0f} % at 1 % dopant", f'supply {min(shares):.0f} to {max(shares):.0f} % of the charge'],
+                           f'+{c[0]:.0f} meV [{c[1]:.0f}, {c[2]:.0f}]', f'−{-s[0]:.0f} meV [−{-s[1]:.0f}, −{-s[2]:.0f}]', f"by only {slow['B site', False, .01]:.0f} % at 1 % dopant", f'supply {min(shares):.0f} to {max(shares):.0f} % of the charge', f'below {np.ceil(10 * max(few)) / 10:.1f} % in 33 of 36 cases', f'{n300[0]} meV in DFT against {n300[1]} meV'],
           'README.md': [f"Na −{n['Na'][0]} [−{n['Na'][1]}, −{n['Na'][2]}]", f"Sr +{n['Sr'][0]} [{n['Sr'][1]}, {n['Sr'][2]}]", f"+{n['Bi'][0]} [{n['Bi'][1]}, {n['Bi'][2]}]", 'they are {}, {}, {} and {} meV'.format(*tru), '({}, {}, {}, {} meV)'.format(*top),
                         f'+{c[0]:.0f} meV [{c[1]:.0f}, {c[2]:.0f}]', f'−{-s[0]:.0f} meV [−{-s[1]:.0f}, −{-s[2]:.0f}]', f'+{a300[0]} meV [{a300[1]}, {a300[2]}]']}
 for name, phrases in quotes.items():

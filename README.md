@@ -11,14 +11,14 @@ the limits of each. Updated 26 December 2026.
 | level | meaning |
 |---|---|
 | **DFT** | energies from density-functional theory (PBE). The atoms were placed by an interatomic potential and not relaxed in DFT, unless stated |
-| **Potential only** | from a machine-learned potential. Not confirmed by DFT; the number may change |
+| **Potential only** | from a machine-learned potential. Not confirmed by DFT unless stated; the number may change |
 | **Lattice model** | a random-walk calculation with stated input energies |
 
-**Two assumptions hold everywhere.** (1) The dopant sits on the Pb site. For Na this holds only in part, and how far is not settled (result 3). For Sr it is being tested, for the other dopants it has not been. (2) The crystal is
+**Two assumptions hold everywhere.** (1) The dopant sits on the Pb site. For Na this holds for about half of it (result 3). For Sr it is being tested, for the other dopants it has not been. (2) The crystal is
 perfect apart from the defects studied: no grain boundaries, no surfaces.
 
-**One limit of the method.** PBE leaves out dispersion forces. Where this was tested, for interstitial Na, adding them moved the attraction or repulsion of a vacancy by only 18 to 48 meV, but raised the cost of making a vacancy by 0.46 to 0.49 eV, depending on the host.
-So results on *how many* vacancies form are much less certain than results on *where* they sit. For the other dopants and for the barriers this has not been tested.
+**One limit of the method.** PBE leaves out dispersion forces. Tested by adding them at fixed geometry: the attraction or repulsion between interstitial Na and a vacancy moved by
+at most 74 meV, and the gain from 1 % compression from 40 to 37 meV. But the cost of making a vacancy rose by 0.40 to 0.52 eV. So results on *how many* vacancies form are much less certain than results on *where* they sit. For the other dopants this has not been tested.
 
 ## Main results
 
@@ -30,22 +30,23 @@ charged element, In (+1), did not fit the trend and was set aside after its valu
 
 ![Binding of the vacancy to dopants](figures/fig1_dopant_binding.png)
 
-### 2. Two Na trap a vacancy more strongly, but Na may add more vacancies than it traps (DFT and site model)
+### 2. Two Na trap a vacancy more strongly, but this helps only if Na brings few vacancies with it (DFT and site model)
 
 A Na pair adds 79 to 225 meV of binding, depending on the host. But Na on Pb is negatively charged, and vacancies may supply the balancing charge. If they supply more than about 1 to 5 % of it, 1 % Na leaves more mobile
-vacancies than there were without it (native content 10⁻⁵ to 5 × 10⁻⁵ per formula unit; 16 to 41 % at the ion contents of aged devices). **Whether real Na passes this limit is not settled:**
-without dispersion forces the vacancies supply 7 to 99 % of the charge, above the limit for a fresh crystal; with them, less than 1 %, below it (result 3).
+vacancies than there were without it (native content 10⁻⁵ to 5 × 10⁻⁵ per formula unit; 16 to 41 % at the ion contents of aged devices). **Real Na probably stays below this limit,** because it mostly balances
+its own charge (result 3): with dispersion the vacancies supply below 0.8 % in 33 of 36 cases. The exception is host m02 with one of three dispersion methods, at 1 to 21 %. Without dispersion they supply 6 to 99 % of the charge, above the limit in every case.
 
 ![Two Na and the threshold](figures/fig2_two_na.png)
 
-### 3. Where Na sits is not settled (DFT, two readings that disagree)
+### 3. With dispersion, half of the Na sits on the Pb site and balances the other half (DFT)
 
-| reading | Na on the Pb site | vacancies per dissolved Na |
+| method | Na on the Pb site | vacancies per dissolved Na |
 |---|---|---|
-| PBE | 52 to 99 %, by host and PbI₂ content | 0.04 to 0.99 |
-| PBE with dispersion (D3) | 50 %, all hosts | below 0.01 |
+| PBE without dispersion | 51 to 99 %, by host and PbI₂ content | 0.03 to 0.99 |
+| PBE with dispersion, three methods | 50 %; up to 56 % in m02 with D4 | below 0.01; up to 0.12 in m02 with D4 |
 
-The rest of the Na sits between the lattice sites and repels the vacancy in both readings. A share of 50 % is only what charge balance gives; it is not a preference for the Pb site. Twelve DFT calculations with better geometries are queued.
+The other half sits between the lattice sites, has the opposite charge, and repels the vacancy. So Na in equilibrium creates few vacancies, but only half of it can trap one. A share of 50 % is what charge balance gives; it is not a preference for the Pb site.
+This rests on dispersion being included, and holds for equilibrium at 400 K. A real film may differ. How much Na dissolves cannot be given: it changes by orders of magnitude with the method.
 
 ![Site of Na](figures/fig8_na_site.png)
 
@@ -57,7 +58,7 @@ Every shift of the symmetric barrier (saddle minus the mean of both ends) is bel
 
 ### 5. Squeezing the crystal raises the barrier (DFT)
 
-1 % compression in all directions: +40 meV [37, 42]. 1 % stretch: −45 meV [−52, −38]. The same trend in all four hops. A film squeezed only in its plane will change less.
+1 % compression in all directions: +40 meV [37, 42]. 1 % stretch: −45 meV [−52, −38]. The same trend in all four hops. With dispersion: +37 and −42 meV. A film squeezed only in its plane gains less, about 15 to 18 meV per 1 %; this part uses the elastic response of the potential, not DFT.
 
 ![Strain](figures/fig4_strain.png)
 
@@ -67,15 +68,19 @@ A dopant that fully closes the six iodide sites around it slows vacancies by onl
 
 ![Blocking](figures/fig6_blocking_limit.png)
 
-Two more graphs, on Sr at 300 K (potential only) and on the GA and Sr additives, are in [`figures/`](figures/), with captions, data sources and limits.
+### 7. Sr still repels the vacancy at 300 K (potential, energies checked by DFT)
+
++109 meV [57, 162]. The runs use the potential; DFT on eight snapshots agrees (115.5 meV in DFT against 120.5 meV), but does not test whether the runs are long enough.
+
+Two more graphs, on Sr at 300 K and on the GA and Sr additives, are in [`figures/`](figures/), with captions, data sources and limits.
 
 ## What is not known yet
 
-- How Na divides between the Pb site and the space between lattice sites (calculations queued).
-- Which site Sr occupies, and how much Sr dissolves (queued).
-- Whether DFT confirms that Sr still repels the vacancy at 300 K (queued).
-- Whether the Na and Bi energies survive relaxation in DFT (Bi queued; Na on hold until its site is settled). For Sr, one near site in one host kept its repulsion.
-- How strain changes the number of vacancies, and how much a film squeezed only in its plane gains.
+- Which site Sr occupies (DFT under way).
+- How Na behaves in a real film, away from equilibrium, and how much of it dissolves.
+- How strong the Sr repulsion is at 300 K; longer runs in eight hosts are under way.
+- Whether the Bi energies survive relaxation in DFT (queued). For Na this was cancelled, because only half of it sits on the Pb site. For Sr, one near site in one host kept its repulsion.
+- How strain, La or Y change the number of vacancies (DFT under way).
 - Whether any of this holds in a real film, with grain boundaries and surfaces.
 
 Status of each calculation: [table of the nine current studies](results/objective2/studies-2026-12/).
@@ -107,7 +112,7 @@ Needs Python with numpy, scipy and matplotlib; no DFT code.
 ```sh
 python figures/check_headlines.py      # recomputes the headline numbers and checks that this page quotes them
 python figures/make_figures.py         # redraws the eight graphs
-python results/objective2/studies-2026-12/check_dft.py                   # barriers, strain, site of Na, from raw DFT outputs
+python results/objective2/studies-2026-12/check_dft.py                   # barriers, strain, 300 K check, site of Na, from raw DFT outputs
 python results/objective2/studies-2026-12/01-two-na-pairs/check_pairs.py # Na pairs, from raw DFT outputs
 python results/objective2/defect-transport-2026-12/figures-2026-12-25/check_numbers.py   # detailed figures, from raw DFT outputs
 python scripts/20_test_checks.py       # Regression suite (54 groups); run from this folder

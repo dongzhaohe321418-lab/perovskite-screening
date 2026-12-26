@@ -1,0 +1,9 @@
+thermal_m02_f1155 near-far DFT 208.1 ORB 223.8
+thermal_m02_f660 near-far DFT 163.5 ORB 157.3
+thermal_m12_f1155 near-far DFT 54.3 ORB 70.8
+thermal_m12_f660 near-far DFT 85.7 ORB 108.8
+thermal_m16_f1155 near-far DFT 140.4 ORB 122.9
+thermal_m16_f660 near-far DFT 277.7 ORB 261.5
+thermal_m26_f1155 near-far DFT -20.0 ORB 11.0
+thermal_m26_f660 near-far DFT 14.3 ORB 7.7
+mean DFT 115.5 ORB 120.5 | mean error 5.0 (limit 25) RMSE 18.2 (limit 40) | force RMSE 54 meV/A

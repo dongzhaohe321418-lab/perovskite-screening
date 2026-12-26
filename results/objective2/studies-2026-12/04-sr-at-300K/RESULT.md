@@ -1,4 +1,4 @@
-# Sr and the iodide vacancy at 300 K: result (2026-12-25, ORB only; DFT check pending)
+# Sr and the iodide vacancy at 300 K: result (2026-12-25; DFT check added 2026-12-26)
 
 **Verdict by the rule fixed beforehand: the repulsion survives, but the margin over the 52 meV line is small.**
 
@@ -22,6 +22,11 @@ Values in meV, Sr next to the vacancy minus Sr far from it, positive = repulsion
 - The vacancy never moved; no bonds to a wrong site were seen in the empty-site census. FA cations did turn: 57 of 76 changed axis by more than 45 degrees in 2.7 ps.
 
 **What it does not show.** Whether 300 K weakens the repulsion: 109 or 122 against 142 lies inside the interval. Runs are 3.5 ps in a fixed cell at one
-vacancy position per host. No 300 K structure has been checked with DFT; 16 single points are queued (dft-check/, rule in its README).
+vacancy position per host.
+
+**DFT check of 300 K frames (26 Dec, 16 single points, 1.68 node-h): passed.** Same frame, Sr near minus Sr far, 8 frames in 4 hosts.
+Mean DFT 115.5, ORB 120.5 meV; mean error 5.0 (limit 25), RMSE 18.2 (limit 40), largest single error 31 meV; force RMSE 54 meV/A (benchmark note: below about 60).
+Frame values run from -20 to 278 meV in DFT and ORB follows them (dft-check/dft_result.txt).
+The DFT check covers the energies of the frames, not the sampling: the length of the runs and the spread between hosts remain the main uncertainty.
 
 Files: PRESPEC.md (rules and one amendment), md_gap.py, analyse.py, recheck_mpa.py, results.txt, run/.
