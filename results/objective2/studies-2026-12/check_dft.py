@@ -21,7 +21,7 @@ def add(name, text, relaxed=False):
 
 for p in sorted(glob.glob(f'{HERE}/0[23467]-*/**/*.out.gz', recursive=True)):
     n = re.sub(r'(\.p1)?\.out\.gz$', '', os.path.basename(p)); add(n, gzip.open(p, 'rt', errors='replace').read(), 'bulk' in n)
-expected = 39 + 27 + 24 + 16 + 28 + 12 + 8
+expected = 39 + 27 + 24 + 16 + 28 + 12 + 15 + 8
 assert len(E) == expected, f'{len(E)} converged outputs, expected {expected}'
 for b in ('b1', 'b2', 'b4', 'b6', 'b8', 'b11'):
     with tarfile.open(f'{DT}/qe/{b}.tar.gz') as t:
@@ -160,6 +160,33 @@ path = f'{HERE}/06-site-check/results/na_site_readings.csv'; head = ['method', '
 if '--write' in sys.argv:
     with open(path, 'w', newline='') as f: csv.writer(f, lineterminator='\n').writerows([head] + text)
 assert list(csv.reader(open(path))) == [head] + text, 'na_site_readings.csv differs'; print('ok  na_site_readings.csv agrees with the outputs')
+
+print('\n06 site of Sr')
+sys.path.insert(0, f'{HERE}/06-site-check/sr/scripts'); import analyse_srsite as srsite, s58_sr_final as srfinal
+t = gzip.open(f'{HERE}/06-site-check/sr/outputs/s8_bulk_SrI2_exp.out.gz', 'rt', errors='replace').read(); e = [float(x) * RY for x in re.findall(r'^!\s+total energy\s+=\s+(-?\d+\.\d+)', t, re.M)]
+assert 'JOB DONE' not in t and abs(e[-1] - e[-2]) < .1        # stopped by its time limit; the last step changed the energy by 0.03 meV
+eV['s8_bulk_SrI2_exp'] = e[-1] / 1000; eV['s8_bulk_SrI2_vcr'] = e[-1] / 1000 - 8 * srsite.SRI2_GAIN
+rise, low = [], []
+for h in ('m02', 'm12'):
+    a, b = f's8_{h}_Sria', f's9_{h}_Sria'; (x0, F0, cell), (x1, F1, _) = forces(f'{HERE}/06-site-check/sr/outputs/{a}.out.gz'), forces(f'{HERE}/06-site-check/sr/second/outputs/{b}.out.gz')
+    u = x1 - x0; u -= np.round(u @ np.linalg.inv(cell)) @ cell; g0, g1, dE = -(F0 * u).sum(), -(F1 * u).sum(), E[b] - E[a]; s = np.linspace(0, 1, 1001)
+    rise.append(dE); low.append((g0 * s + (3 * dE - 2 * g0 - g1) * s ** 2 + (g0 + g1 - 2 * dE) * s ** 3).min())
+check('interstitial Sr at the corrected geometry, m02 and m12 (meV)', rise, (545, -32), .51); check('lowest point on the line between the two geometries', low, (-404, -241), .51)
+# The model uses this gain minus that of the host in the same region. The first host outputs are private, so the end point stands in for the host's lowest point here.
+check('the same relative to the host, against the values used (-359, -199)', [x - E[f's9_{h}_Sria_host'] + E[f's2_{h}_host'] for x, h in zip(low, ('m02', 'm12'))], (-359, -199), 3)
+SRF = srfinal.read_out(eV, DISP, show=lambda *a: None); own = json.load(open(f'{HERE}/06-site-check/sr/results/sr_final.json')); assert len(SRF) == len(own) == 16
+for a, b in zip(SRF, own):
+    assert (a['disp'], a['host']) == (b['disp'], b['host']) and np.allclose([a[k] for k in ('f_Pb_min', 'margin_i', 'margin_A', 'dH', 'to_i', 'to_FA')], [b[k] for k in ('f_Pb_min', 'margin_i', 'margin_A', 'dH', 'to_i', 'to_FA')], atol=1e-6)
+    for k in b['acceptor']: assert np.allclose(a['acceptor'][k], b['acceptor'][k], atol=1e-6)
+print('ok  sr_final.json agrees with the outputs (4 methods, 4 hosts)')
+assert min(a['f_Pb_min'] for a in SRF) > .99999; print('ok  share of Sr on the Pb site without other charged dopants: above 99.999 % in all 16 cases')
+check('further fall needed before that share drops below 90 %: interstitial, A site (eV; smallest and largest)', [f(-a[k] for a in SRF) for k in ('margin_i', 'margin_A') for f in (min, max)], (1.25, 1.83, 1.14, 1.62), .006)
+check('SrI2 + Pb -> Sr on Pb + PbI2 (eV): PBE, with dispersion (lowest, highest)', [f(a['dH'] for a in SRF if (a['disp'] == 'PBE') == p) for p in (True, False) for f in (min, max)], (-.09, -.08, -.02, .04), .006)
+S1 = [100 * np.exp(-(x + mu['PbI2'] - mu['SrI2'] + .15) / srsite.kT) for m, key in NAMES.items() for e in [{n: eV[n] + (DISP[key][n] if key and n in DISP[key] else 0) for n in eV}] for mu in [srsite.pots(e if not key else {**e, 's8_bulk_SrI2_vcr': eV['s8_bulk_SrI2_vcr'] + DISP[key]['s8_bulk_SrI2_exp']}, 0, 'vcr')] for h in HOSTS for x in [np.mean(srsite.srpb(e, h))]]
+check('upper limit of dissolved Sr (% per Pb) if this costs 0.15 eV more: lowest in PBE, lowest with dispersion', (min(S1[:4]), min(S1[4:])), (13.4, .43), .06)
+for na, pbe, dis in (('1e-05', .9999, .9995), ('0.001', .9998, .95), ('0.01', .98, .5)):
+    v = [[c[0] for a in SRF if (a['disp'] == 'PBE') == p for c in a['acceptor'][na]] for p in (True, False)]; assert min(v[0]) >= pbe and min(v[1]) >= dis - 5e-4, (na, min(v[0]), min(v[1]))
+    print(f'ok  {na} fixed acceptors per Pb, 1 % Sr: on Pb {100 * min(v[0]):.1f} to {100 * max(v[0]):.1f} % (PBE), {100 * min(v[1]):.1f} to {100 * max(v[1]):.1f} % (with dispersion)')
 
 print('\n07 Na and Bi in host m30, fixed geometry (meV)')
 R = json.load(open(f'{HERE}/07-m30-relaxation/fixed_readout.json'))

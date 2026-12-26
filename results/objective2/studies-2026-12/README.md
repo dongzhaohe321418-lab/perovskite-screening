@@ -15,15 +15,15 @@ change the number. *Lattice model*: a random-walk calculation with assumed energ
 | [03](03-barrier-vs-strain/) | Does strain change the barrier? | 1 % compression raises it by 40 meV, 1 % stretch lowers it by 45 meV. Squeezed only in its plane: about 15 to 18 meV per 1 % (estimate) | DFT at saddles from the potential | **done**, equal strain in three directions |
 | [04](04-sr-at-300K/) | Does Sr still repel the vacancy at 300 K? | Yes, +127 meV (95 % 110 to 143, eight hosts) | potential; energies checked by DFT in 4 of 8 hosts | **done** |
 | [05](05-dopant-coverage/) | How much can a dopant slow vacancies by blocking its neighbours? | About 2 % at 1 % dopant, 8 % at 5 % | lattice model | **done** |
-| [06](06-site-check/) | Do Na and Sr sit on the Pb site at all? | Na: with dispersion about half, the rest is interstitial and repels the vacancy; few vacancies form. Without dispersion 51 to 99 %. Sr: not known yet | DFT, four methods | Na **done**; Sr under way |
+| [06](06-site-check/) | Do Na and Sr sit on the Pb site at all? | Na: with dispersion about half, the rest is interstitial and repels the vacancy; few vacancies form. Without dispersion 51 to 99 %. Sr: yes, more than 99.99 %, except beside about 1 % of fixed acceptors | DFT, four methods | **done** |
 | [07](07-m30-relaxation/) | Do the Na and Bi results survive DFT relaxation? | not known yet. At fixed geometry a fifth host agrees: Na −123, Bi +222 meV | DFT, fixed geometry | 4 Bi relaxations queued; 4 Na cancelled |
 | [08](08-second-host-dopants/) | Do nine more dopants behave the same in a second host? | not known yet | – | prepared, on hold |
 | [09](09-la-y-donors/) | Can a little La or Y lower the number of vacancies? | not known yet | – | 14 calculations queued |
 
 Graphs of 01 to 06: [`../../../figures/`](../../../figures/).
 
-**The assumption behind most of this:** the dopant sits on the Pb site. For Na, study 06 finds that it holds for about half of the Na. For Sr it is
-being tested, for the other dopants it has not been. Every binding result here means "for a dopant on the Pb site".
+**The assumption behind most of this:** the dopant sits on the Pb site. For Na, study 06 finds that it holds for about half of the Na. For Sr it
+holds, except beside about 1 % of fixed acceptors. For the other dopants it has not been tested. Every binding result here means "for a dopant on the Pb site".
 
 **Check the DFT results.** `python check_dft.py` recomputes studies 02, 03, 04 (DFT part), 06 and 07 from the raw outputs; `python 01-two-na-pairs/check_pairs.py` does the same for 01.
 

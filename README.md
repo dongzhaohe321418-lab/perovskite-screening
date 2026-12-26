@@ -14,7 +14,7 @@ the limits of each. Updated 26 December 2026.
 | **Potential only** | from a machine-learned potential. Not confirmed by DFT unless stated; the number may change |
 | **Lattice model** | a random-walk calculation with stated input energies |
 
-**Two assumptions hold everywhere.** (1) The dopant sits on the Pb site. For Na this holds for about half of it (result 3). For Sr it is being tested, for the other dopants it has not been. (2) The crystal is
+**Two assumptions hold everywhere.** (1) The dopant sits on the Pb site. For Na this holds for about half of it (result 3). For Sr it holds, unless the film also has about 1 % of other dopants with charge −1 (below). For the other dopants it has not been tested. (2) The crystal is
 perfect apart from the defects studied: no grain boundaries, no surfaces.
 
 **One limit of the method.** PBE leaves out dispersion forces. Tested by adding them at fixed geometry: the attraction or repulsion between interstitial Na and a vacancy moved by
@@ -50,6 +50,11 @@ This rests on dispersion being included, and holds for equilibrium at 400 K. A r
 
 ![Site of Na](figures/fig8_na_site.png)
 
+**Sr is different (DFT, four methods, four hosts).** As the only dopant, more than 99.99 % of the dissolved Sr sits on the Pb site, so the Sr results stand. One exception: with 1 % Sr and 1 % of fixed acceptors (dopants with charge −1 that do not balance themselves), 20 to 50 % of the Sr moves between the
+lattice sites once dispersion is included. About one per cent of Sr could dissolve, but this is an upper limit: competing phases such as CsSrI₃ are left out.
+
+![Site of Sr](figures/fig9_sr_site.png)
+
 ### 4. Beyond its nearest neighbours, Sr hardly changes the barrier; for Bi this is undecided (DFT)
 
 Sr: every shift of the symmetric barrier (saddle minus the mean of both ends) is below 14 meV, and one-way barriers move by up to 24 meV. Both are less than the thermal energy (26 meV at 300 K). The barriers themselves are 177 to 293 meV. Older values of 234 to 414 meV were read at points that were not true saddles and are superseded.
@@ -81,7 +86,7 @@ One more graph, on the GA and Sr additives, is in [`figures/`](figures/), with c
 
 ## What is not known yet
 
-- Which site Sr occupies (DFT under way).
+- How much Sr really dissolves: only an upper limit is known, and published work disagrees.
 - Whether Bi shifts distant barriers on average, and, in DFT, what hops into or out of a dopant's first shell cost.
 - How Na behaves in a real film, away from equilibrium, and how much of it dissolves.
 - Whether heat weakens the Sr repulsion: the change from 0 K to 300 K is smaller than its uncertainty.
@@ -117,8 +122,8 @@ Needs Python with numpy, scipy and matplotlib; no DFT code.
 
 ```sh
 python figures/check_headlines.py      # recomputes the headline numbers and checks that this page quotes them
-python figures/make_figures.py         # redraws the eight graphs
-python results/objective2/studies-2026-12/check_dft.py                   # barriers, strain, 300 K check, site of Na, from raw DFT outputs
+python figures/make_figures.py         # redraws the nine graphs
+python results/objective2/studies-2026-12/check_dft.py                   # barriers, strain, 300 K check, sites of Na and Sr, from raw DFT outputs
 python results/objective2/studies-2026-12/01-two-na-pairs/check_pairs.py # Na pairs, from raw DFT outputs
 python results/objective2/defect-transport-2026-12/figures-2026-12-25/check_numbers.py   # detailed figures, from raw DFT outputs
 python scripts/20_test_checks.py       # Regression suite (54 groups); run from this folder

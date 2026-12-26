@@ -220,7 +220,20 @@ def fig8():
     return save(fig, 'fig8_na_site.png')
 
 
-FIGS = [fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8]
+def fig9():
+    """Site of Sr against fixed acceptors: DFT energies in a defect model, results/objective2/studies-2026-12/06-site-check/sr/."""
+    fig, a = plt.subplots(figsize=(4.8, 3.5), layout='constrained'); R = json.load(open(f'{ST}/06-site-check/sr/results/sr_final.json')); K = ('0', '1e-05', '0.001', '0.01')
+    for pbe, c, m, lab in ((True, GREY, 'o', 'PBE without dispersion'), (False, BLUE, 's', 'with dispersion, three methods')):
+        v = [[100 * p[0] for r in R if (r['disp'] == 'PBE') == pbe for p in r['acceptor'][k]] for k in K]; x = np.arange(4) + (-.06 if pbe else .06)
+        lo, hi = [min(q) for q in v], [max(q) for q in v]
+        a.errorbar(x, [(p + q) / 2 for p, q in zip(lo, hi)], [(q - p) / 2 for p, q in zip(lo, hi)], fmt='none', color=c, lw=2.2, capsize=4); a.plot(x, lo, marker=m, color=c, ms=5.5, lw=1.2, mfc='white' if pbe else c, mew=1.3, label=lab)
+    a.set_xticks(range(4), ['none', '0.001 %', '0.1 %', '1 %']); a.set_xlim(-.4, 3.4); a.set_ylim(0, 106); a.grid(axis='y', color='#E6E6E6', lw=.6); a.set_axisbelow(True)
+    a.set_xlabel('Other dopants with charge −1, fixed in the film (per Pb)'); a.set_ylabel('Share of dissolved Sr on the Pb site (%)')
+    a.set_title('Sr sits on the Pb site, unless the film also\nholds about 1 % of fixed acceptors'); a.legend(loc='lower left', title='marks: lowest value; bars: range over\n4 hosts and PbI$_2$ content', title_fontsize=8, alignment='left', frameon=True, facecolor='white', edgecolor='none', framealpha=1)
+    return save(fig, 'fig9_sr_site.png')
+
+
+FIGS = [fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9]
 if __name__ == '__main__':
     for f in FIGS:
         f()

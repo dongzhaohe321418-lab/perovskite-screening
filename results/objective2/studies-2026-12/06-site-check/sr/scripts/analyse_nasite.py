@@ -39,10 +39,16 @@ def read(root):
 def ebar(E, m, labs): return [E[l] - E['s2_%s_host' % m] for l in labs if l in E]
 
 
+def vsites(E, m):
+    """V_I energies per SITE. All VX cells hold the vacancy at I127 (the label is the dopant whose free region is matched), so they are one site; I175 exists in m02 only."""
+    v = [float(np.mean(ebar(E, m, ['s2_%s_VX%d' % (m, j) for j in (53, 90, 175, 126, 138)])))]
+    return v + (ebar(E, m, ['s3_m02_V175']) if m == 'm02' else [])
+
+
 def table(E, m='m02'):
     """X = E[cell] - E[host] (eV) of every defect, list over the computed sites."""
     T = {'Na_Pb': ebar(E, m, ['s3_%s_NaPb%d' % (m, j) for j in (124, 136, 76, 172)]),
-         'V_I': ebar(E, m, ['s2_%s_VX53' % m] + ['s2_%s_VX%d' % (m, j) for j in (90, 175, 222, 126, 138)] + (['s3_m02_V175'] if m == 'm02' else [])),
+         'V_I': vsites(E, m),
          'Na_i': ebar(E, m, (['s7_m02_NaiW10', 's7_m02_NaiW05', 's3_m02_Nai'] if m == 'm02' else ['s7_%s_Nainear' % m, 's7_%s_Naifar' % m]))}
     if m == 'm02':
         T.update({'I_i': ebar(E, m, ['s3_m02_Ii49', 's3_m02_Ii175', 's3_m02_Ii222']), 'V_Cs': ebar(E, m, ['s7_m02_VCs']), 'V_FA': ebar(E, m, ['s7_m02_VFA']),
@@ -95,8 +101,9 @@ def potentials(E, d, which='vcr'):
 
 def Xset(E, T):
     X = {k: float(np.mean(T[k])) for k in ('Na_Pb', 'V_I', 'I_i', 'V_Cs', 'V_FA', 'V_Pb', 'Na_Cs', 'Na_FA')}; X['Na_i'] = min(T['Na_i'])
+    # the binding is defined against the I127 vacancy
     bind = [E['s3_m02_NaPb%d_V127' % j] - E['s3_m02_NaPb%d' % j] - E['s2_m02_VB%d' % j] + E['s2_m02_host'] for j in (124, 136)]
-    X['NaPb-V_I'] = X['Na_Pb'] + X['V_I'] + float(np.mean(bind)); X['NaPb-Na_i'] = T['pair_NaPb_Nai'][0]; return X
+    X['NaPb-V_I'] = X['Na_Pb'] + T['V_I'][0] + float(np.mean(bind)); X['NaPb-Na_i'] = T['pair_NaPb_Nai'][0]; return X
 
 
 def assoc(E):

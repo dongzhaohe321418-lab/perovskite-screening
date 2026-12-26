@@ -1,10 +1,10 @@
 # Overview graphs
 
-Eight graphs of the current results. `python figures/make_figures.py` redraws them from the data files named below; `python figures/check_headlines.py` recomputes the
+Nine graphs of the current results. `python figures/make_figures.py` redraws them from the data files named below; `python figures/check_headlines.py` recomputes the
 numbers quoted here. Detailed versions of figures 1 to 3: [`figures-2026-12-25/`](../results/objective2/defect-transport-2026-12/figures-2026-12-25/).
 
 **Evidence.** *DFT*: PBE energies on atoms placed by a potential. *Potential only*: ORB v3, not confirmed by DFT. *Lattice model*: a random walk with stated energies.
-**Hosts** (m02, m12, …) are copies of the crystal FA₁₉Cs₁Pb₂₀I₆₀ with different Cs positions and FA directions. **Every binding value is for a dopant on the Pb site;** about half of the Na sits there (figure 8); for the others it is untested.
+**Hosts** (m02, m12, …) are copies of the crystal FA₁₉Cs₁Pb₂₀I₆₀ with different Cs positions and FA directions. **Every binding value is for a dopant on the Pb site;** about half of the Na (figure 8) and nearly all of the Sr (figure 9) sit there; for the others it is untested.
 Intervals are 95 % t intervals over hosts. With four hosts they are wide and assume roughly normal scatter.
 
 | figure | evidence | n | data |
@@ -21,6 +21,7 @@ Intervals are 95 % t intervals over hosts. With four hosts they are wide and ass
 | 7 | potential and DFT | 9 to 12 hosts | [`WP2B_RESULT.md`](../results/objective2/dopant_shell/WP2B_RESULT.md) section 3, [`CORPUS108_RESULT.md`](../results/objective2/paired_pilot/CORPUS108_RESULT.md) |
 | 8a | DFT without and with dispersion (three methods), defect model at 400 K | 4 hosts | [`na_site_readings.csv`](../results/objective2/studies-2026-12/06-site-check/results/na_site_readings.csv) |
 | 8b | DFT | 4 hosts | [`na_read1.json`](../results/objective2/studies-2026-12/06-site-check/results/na_read1.json), [`fig1_data.csv`](../results/objective2/defect-transport-2026-12/figures-2026-12-25/fig1_data.csv) |
+| 9 | DFT without and with dispersion (three methods), defect model at 400 K | 4 hosts | [`sr_final.json`](../results/objective2/studies-2026-12/06-site-check/sr/results/sr_final.json) |
 
 ## Figure 1. Na attracts the iodide vacancy; Sr and Bi repel it
 
@@ -85,3 +86,11 @@ Change of the barrier by GA or Sr in the crystal, with 95 % intervals. Grey: ±5
 (b) Na on the Pb site attracts the vacancy, interstitial Na repels it (PBE: 304, 360, 261, 97 meV; it repels with every dispersion method, 115 to 379 meV). Hatched: an FA ion turned in one of the cells, so these two values are less certain.
 *Limits:* 50 % is what charge balance gives when the two kinds of Na compensate each other, not a preference for the Pb site. Dispersion is added at PBE geometries. The geometries are improved by an interpolation between two DFT points in m02 and m26, and by their mean in m12 and m16; this departs from the rules
 fixed beforehand, but with dispersion the result is the same without it. Equilibrium only: no surfaces, grain boundaries or kinetics. The amount of Na that dissolves is not given, because it changes by orders of magnitude with the method.
+
+## Figure 9. Sr sits on the Pb site, unless the film also holds about 1 % of fixed acceptors
+
+![Figure 9](fig9_sr_site.png)
+
+Share of the dissolved Sr on the Pb site at 400 K and 1 % Sr, against the amount of other dopants with a fixed charge of −1. Marks: the lowest value over four hosts and two PbI₂ contents. Bars: the full range. Without acceptors more than 99.99 % is on the Pb site with every method. At 1 % acceptors it is 50 to 80 % with
+dispersion and 98 to 100 % without: the rest is interstitial Sr (+2), which balances two acceptors.
+*Limits:* the acceptor scan was added after the first reading and is not in the rules fixed beforehand. Interstitial Sr is not relaxed in DFT; its energy is interpolated between two DFT points in m02 and m12, and m16 and m26 use the m02 value. Equilibrium only: no surfaces, grain boundaries or kinetics.

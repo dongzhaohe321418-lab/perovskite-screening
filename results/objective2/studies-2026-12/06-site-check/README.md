@@ -1,6 +1,8 @@
 # 06. Which site do Na and Sr occupy?
 
-**Answer for Na.** With dispersion forces included, about half of the Na sits on the Pb site (charge −1) and half between the lattice sites (charge +1), in all four hosts. The two balance each other, so few vacancies form. All 40 calculations are read.
+## Na
+
+**Answer.** With dispersion forces included, about half of the Na sits on the Pb site (charge −1) and half between the lattice sites (charge +1), in all four hosts. The two balance each other, so few vacancies form. All 40 calculations are read.
 
 | share on the Pb site, % (PbI₂-poor / middle / PbI₂-rich) | m02 | m12 | m16 | m26 |
 |---|---|---|---|---|
@@ -33,10 +35,29 @@
 - The tables by host, D3(0) and D4 were added after the first reading. Only the energies of Na on Pb, interstitial Na and the vacancy are specific to each host; the other defects have their m02 energies, and the vacancy energy rests on one site in m12, m16 and m26.
 - Not included: relaxation with dispersion, surfaces, grain boundaries, kinetics, vibrational entropy.
 
-**Sr: not known yet.** A first DFT set has run and five more calculations are under way; the result will be added when it is final. Rules: [`sr/PRESPEC_SR.md`](sr/PRESPEC_SR.md). Published work disagrees on the site of Sr.
+## Sr
 
-**Check it.** `python ../check_dft.py` recomputes both tables from raw outputs, public energies and `results/disp.json` ([`na_site_readings.csv`](results/na_site_readings.csv); `first` and `best` are the geometries before and after the interpolation). The dispersion energies come from
+**Answer: the Pb site.** With Sr as the only dopant, more than 99.99 % of the dissolved Sr sits there, in all four hosts and with all four methods. By the rules fixed beforehand ([`sr/PRESPEC_SR.md`](sr/PRESPEC_SR.md)) this is rule 1, "keep": the Sr results need no change.
+
+| on the Pb site, % (1 % Sr; range over 4 hosts and PbI₂ content) | no other dopant | 0.001 % fixed acceptors | 0.1 % | 1 % |
+|---|---|---|---|---|
+| PBE without dispersion | > 99.99 | > 99.99 | 99.9 to 100 | 98 to 100 |
+| with dispersion, three methods | > 99.99 | 99.9 to 100 | 95 to 99 | **50 to 80** |
+
+- **Margin.** Interstitial Sr would have to be a further 1.25 to 1.83 eV lower, or Sr on the A site 1.14 to 1.62 eV lower, before the share dropped below 90 %.
+- **Exception.** Interstitial Sr has charge +2 and can balance two acceptors (−1) that are fixed in the film. This matters for co-doping. It was added after the first reading and is not in the rules.
+- **How much dissolves: an upper limit only.** SrI₂ + Pb → Sr on Pb + PbI₂ costs −0.09 to −0.08 eV in PBE and −0.02 to +0.04 eV with dispersion. By the rule (PBE) Sr "dissolves at the per-cent level". Ternary phases such as CsSrI₃ are not included, and with D3(BJ) and an error of 0.15 eV the limit falls to 0.4 %.
+- **Weak points.** The correction of the interstitial geometry overshot: the energy rose by 545 meV in m02 and fell by only 32 meV in m12. The model uses an interpolation between the two DFT points, and the m02 value in m16 and m26. These cells still have forces of 1 to 2 eV/Å. The missing relaxation would have to be worth
+  more than 1.25 eV to change the answer. Bulk SrI₂ was stopped one step before its threshold (last step 0.03 meV), and its energy at the PBE lattice is estimated from its stress.
+- Published work disagrees on whether Sr enters the crystal. This study covers equilibrium in the bulk, not surfaces.
+
+Full reading: [`sr/RESULTS_SR.md`](sr/RESULTS_SR.md). Figure: [figure 9](../../../../figures/README.md).
+
+## Files and checks
+
+**Check it.** `python ../check_dft.py` recomputes the tables for Na and Sr from raw outputs, public energies and `results/disp.json` ([`na_site_readings.csv`](results/na_site_readings.csv); `first` and `best` are the geometries before and after the interpolation). The dispersion energies come from
 `scripts/s56_disp_methods.py` (needs dftd3 and dftd4). The falls in energy of the hosts, the vacancy and Na on Pb need private outputs and are read from `scripts/s55_line.py`, not recomputed.
+For interstitial Sr the same step uses private host outputs; the check reproduces it within 3 meV. `sr/scripts/s58_sr_final.py` holds the model for Sr.
 
-**Files.** [`RESULTS.md`](RESULTS.md) (full reading), `results/`, `outputs/` (28 runs) and `second/outputs/` (12 runs), all converged, `inputs/`, `geometries.tar.gz`, `geometries_m02/`, `correction_test_m30.jsonl` (test of the planned force correction),
+**Files.** [`RESULTS.md`](RESULTS.md) (full reading), `results/`, `outputs/` (28 runs) and `second/outputs/` (12 runs) for Na, `sr/outputs/` and `sr/second/outputs/` (16 runs) for Sr, all converged except bulk SrI₂ (above), `inputs/`, `geometries.tar.gz`, `geometries_m02/`, `correction_test_m30.jsonl` (test of the planned force correction),
 `scripts/` (`analyse_nasite.py`, `hosts_na.py` and `s54` to `s57` read the outputs; the builders are a record). `PROJECT_FILES/` in a script stands for a private folder.

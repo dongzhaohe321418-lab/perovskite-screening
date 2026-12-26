@@ -5,7 +5,7 @@
 [corrected figures](results/objective2/defect-transport-2026-12/figures-2026-12-25/).
 
 **One row per question: current conclusion · scope · authoritative file · raw data · next step.**
-Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 2026-12-25; Q10 to Q13 added 2026-12-26.
+Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 2026-12-25; Q10 to Q14 added 2026-12-26.
 
 | question | short answer | evidence |
 |---|---|---|
@@ -22,6 +22,7 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 | Q11 | Sr still repels the vacancy at 300 K | potential; energies checked by DFT in 4 of 8 hosts |
 | Q12 | A dopant that only blocks its neighbours hardly slows vacancies at 1 % | lattice model |
 | Q13 | With dispersion, about half of the Na sits on the Pb site and half between the sites; it balances itself and creates few vacancies. Without dispersion: 51 to 99 % on Pb | DFT, four methods |
+| Q14 | As the only dopant, more than 99.99 % of the dissolved Sr sits on the Pb site; with 1 % of fixed acceptors 20 to 50 % leaves it once dispersion is included | DFT, four methods |
 
 ---
 
@@ -180,7 +181,7 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
   this is a description, not a predictive rule. **Not in the trend:** In (+1) reads −64 meV, attraction. It is left out because its DFT forces were 0.33 eV/Å (others 0.06 to 0.21) and its two near sites differ by 169 meV;
   that limit was set after the value was seen. Zn left the Pb site and was not computed in DFT. **Ag (−292.9 meV) was withdrawn on 2026-12-26:** it moves about 1.7 Å off the Pb site.
 - **A fifth host, m30 (2026-12-26, DFT, fixed geometry, one near and one far site):** Na −123, Bi +222 meV.
-- **Site (2026-12-26):** all twelve were placed on Pb. Only the site of Na has been tested (Q13). Published work speaks against Pb for K, Tl, Ag and Ba and
+- **Site (2026-12-26):** all twelve were placed on Pb. Only the sites of Na (Q13) and Sr (Q14) have been tested. Published work speaks against Pb for K, Tl, Ag and Ba and
   disagrees for Sr, Ca and La (sources: `results/objective2/studies-2026-12/08-second-host-dopants/PRESPEC.md`, `06-site-check/sr/PRESPEC_SR.md`).
 - **Scope:** PBE single points on MACE-MP-0 geometries, 233-atom FA₁₉Cs₁Pb₂₀I₆₀ cells, first shell relative to far sites; the
   relaxation error is not bounded.
@@ -192,7 +193,7 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 - **Raw data:** `results/objective2/defect-transport-2026-12/qe/` (thirteen batches). Host, vacancy and Sr outputs of m12, m16 and
   m26 behind the four-host values are not public; only their energies are (`dft-readings/batch8_readings.json`). The 544 single points of the eight-host
   campaign are in a private archive; their manifest hash is in `results/objective2/s2/C3B_NOTE.md`.
-- **Next:** which site Sr occupies (`results/objective2/studies-2026-12/06-site-check/`, queued); DFT relaxation of Bi in m30
+- **Next:** DFT relaxation of Bi in m30
   (`07-m30-relaxation/`; the Na relaxations are cancelled, see Q13); nine more dopants in a second host (`08-second-host-dopants/`, on hold).
 
 ## Q6. Do Sr and Bi change the migration barrier outside their first shell?
@@ -305,7 +306,17 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
   the D3(0) and D4 methods were added after the first reading. No surfaces, grain boundaries or kinetics.
 - **Authoritative:** `results/objective2/studies-2026-12/06-site-check/README.md` · `results/objective2/studies-2026-12/06-site-check/RESULTS.md`
 - **Raw data:** `results/objective2/studies-2026-12/06-site-check/outputs/` · `results/objective2/studies-2026-12/06-site-check/second/outputs/` · `results/objective2/studies-2026-12/06-site-check/results/`
-- **Next:** the same question for Sr: a first DFT set has run, five more calculations are under way.
+
+## Q14. Which site does Sr occupy?
+
+- **Current conclusion (2026-12-26, DFT):** the Pb site. With Sr as the only dopant, more than 99.99 % of the dissolved Sr is there, in four hosts, with PBE and with three dispersion methods. Rule 1 ("keep") of the rules fixed beforehand is met. Interstitial Sr would have to be a further 1.25 to 1.83 eV lower,
+  or Sr on the A site 1.14 to 1.62 eV lower, before the share dropped below 90 %.
+- **Exception, added after the first reading:** interstitial Sr (+2) can balance two fixed acceptors (−1). With 0.1 % acceptors at least 95 % stays on Pb; with 1 % acceptors and 1 % Sr 50 to 80 % does once dispersion is included (98 to 100 % in PBE).
+- **How much dissolves:** at the per-cent level by the rule, which uses PBE. Upper limit only: ternary phases such as CsSrI₃ are not included. With D3(BJ) and an error of 0.15 eV it can fall to 0.4 %.
+- **Scope:** 400 K, equilibrium, PbI₂ chemical potential −0.2 to 0 eV. The cells of interstitial Sr are not relaxed in DFT (largest force 1 to 2 eV/Å); an interpolation between two DFT points is used in m02 and m12, and the m02 value in m16 and m26. Sr on the Cs site and the pair with an FA vacancy come from m02.
+  Bulk SrI₂ stopped one step before its threshold (last step 0.03 meV). No surfaces, kinetics or vibrational entropy.
+- **Authoritative:** `results/objective2/studies-2026-12/06-site-check/README.md` · `results/objective2/studies-2026-12/06-site-check/sr/RESULTS_SR.md`
+- **Raw data:** `results/objective2/studies-2026-12/06-site-check/sr/outputs/` · `results/objective2/studies-2026-12/06-site-check/sr/second/outputs/`
 
 ## Historical (retained, superseded, do not cite as current)
 

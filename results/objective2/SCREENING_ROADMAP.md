@@ -572,8 +572,9 @@ One folder per question in `studies-2026-12/`; its README has the status table.
 5. **Blocking (lattice model).** A Pb-site dopant that closes its first shell slows vacancies by 2 % at 1 %.
 6. **Withdrawn:** the Ag value in m02 (−292.9 meV); Ag leaves the Pb site.
 7. **Site of Na (DFT, done).** With dispersion about half on Pb and half interstitial, few vacancies; without it 51 to 99 % on Pb. Na claims hold for Na on the Pb site only. The four Na relaxations are cancelled.
+   **Site of Sr (DFT, done).** More than 99.99 % on Pb as the only dopant; 50 to 80 % beside 1 % of fixed acceptors once dispersion is included.
 8. **A fifth host (DFT, fixed geometry).** m30: Na −123, Bi +222 meV.
-9. **Running or queued in DFT:** La/Y (14), the Sr site (last 5), iodide defects against strain (28), four Bi relaxations. On hold: nine dopants in m26.
+9. **Running or queued in DFT:** La/Y (14), iodide defects against strain (28), four Bi relaxations. On hold: nine dopants in m26.
 
 **Why this order.** At low doping, blocking alone cannot stabilise the material (item 5). The next candidates act on the whole lattice (strain) or on
 the number of vacancies (La, Y).

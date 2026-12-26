@@ -5,8 +5,8 @@ and Q5 to Q13. Graphs: [`../../figures/`](../../figures/). Studies and their sta
 
 1. **Binding (DFT).** Na on Pb attracts the iodide vacancy; Sr and Bi repel it, in all four hosts tested. Sr also repels in the
    eight-host evaluation. A fifth host agrees for Na and Bi. Fixed geometry; only one first-shell Sr quartet has been relaxed.
-2. **The site of Na (DFT).** With dispersion, about half of the Na sits on the Pb site and half between the sites, in all four hosts. The two balance each other and few vacancies form. Without dispersion: 51 to 99 % on Pb. Interstitial Na repels the
-   vacancy, so Na claims hold for Na on the Pb site only. The site of Sr is being computed.
+2. **The sites of Na and Sr (DFT).** With dispersion, about half of the Na sits on the Pb site and half between the sites, in all four hosts. The two balance each other and few vacancies form. Without dispersion: 51 to 99 % on Pb. Interstitial Na repels the
+   vacancy, so Na claims hold for Na on the Pb site only. Sr as the only dopant sits on the Pb site (more than 99.99 %, four hosts, four methods); with 1 % of fixed acceptors 20 to 50 % leaves it once dispersion is included.
 3. **Two Na (DFT).** A Na pair holds a vacancy 79 to 225 meV more strongly than two single Na, depending on the host. Trapping is undone when more than about
    3 to 5 % (three hosts) or 1 to 3 % (m26) of the Na charge is compensated by iodide vacancies (1 % random Na, native contents of 1 to 5 × 10⁻⁵ per formula
    unit; the limit rises with the native content). With dispersion, Na stays below this limit in 34 of 36 cases (item 2).
