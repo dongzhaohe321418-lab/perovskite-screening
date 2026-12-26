@@ -559,7 +559,7 @@ An index. Numbers and limits are in the files named.
    All of them put Na on the Pb site, which has not been tested; that check comes before the Na relaxations.
 5. **No fine-tuned potential is adopted**, and none of the re-tests changes that.
 
-## Update 2026-12-26 — nine follow-up studies
+## Update 2026-12-26 — ten follow-up studies
 
 One folder per question in `studies-2026-12/`; its README has the status table.
 
@@ -568,13 +568,14 @@ One folder per question in `studies-2026-12/`; its README has the status table.
 2. **True saddle points (DFT, done beyond the first shell).** The old barrier tops were not saddles; the four barriers fall from 414, 234, 269 and 325 to 225, 177, 250 and 293 meV. Sr outside its first
    shell shifts them by less than 14 meV (before: 7). Bi: mean shift undecided, +7 meV [−15, +29] at about 7 Å and +5 [−58, +68] at about 10 Å.
 3. **Strain (DFT, done).** 1 % compression +40 meV, 1 % stretch −45 meV, four hops, strain equal in three directions. In-plane only: about 15 to 18 meV per 1 % (estimate).
+   **Cost of a vacancy against strain (DFT, done, 28 cells):** not settled by the rules; dearer when formed with an interstitial (+40 to +73 meV), −12 to +31 meV when FAI leaves.
 4. **Sr at 300 K (potential, energies checked by DFT in 4 of 8 hosts).** +127 meV [110, 143] over eight hosts: still repels.
 5. **Blocking (lattice model).** A Pb-site dopant that closes its first shell slows vacancies by 2 % at 1 %.
 6. **Withdrawn:** the Ag value in m02 (−292.9 meV); Ag leaves the Pb site.
 7. **Site of Na (DFT, done).** With dispersion about half on Pb and half interstitial, few vacancies; without it 51 to 99 % on Pb. Na claims hold for Na on the Pb site only. The four Na relaxations are cancelled.
    **Site of Sr (DFT, done).** More than 99.99 % on Pb as the only dopant; 50 to 80 % beside 1 % of fixed acceptors once dispersion is included.
 8. **A fifth host (DFT, fixed geometry).** m30: Na −123, Bi +222 meV.
-9. **Running or queued in DFT:** La/Y (14), iodide defects against strain (28), four Bi relaxations. On hold: nine dopants in m26.
+9. **Running or queued in DFT:** La/Y (14), four Bi relaxations. On hold: nine dopants in m26.
 
 **Why this order.** At low doping, blocking alone cannot stabilise the material (item 5). The next candidates act on the whole lattice (strain) or on
 the number of vacancies (La, Y).

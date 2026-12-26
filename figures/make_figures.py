@@ -131,7 +131,7 @@ def fig3():
 
 
 def fig4():
-    fig, a = plt.subplots(figsize=(4.8, 3.8), layout='constrained')
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 4.1), layout='constrained', width_ratios=[1.15, 1])
     R = table(f'{ST}/03-barrier-vs-strain/strain_dft.csv'); V = {}
     for k, c in (('KRA_dft', BLUE), ('KRA_orb', ORANGE)):
         V[k] = [[float(r[k]) for s in (-1, 0, 1) for r in R if r['hop'] == h and int(r['strain_pct']) == s] for h in HOPS]
@@ -139,10 +139,21 @@ def fig4():
         a.plot([-1, 0, 1], v, marker=MARK[h], color=GREY, lw=1, ms=5, mfc='white'); a.text(1.07, v[2], h, va='center', fontsize=8, color=GREY)
     m, o = np.mean(V['KRA_dft'], 0), np.mean(V['KRA_orb'], 0)
     a.plot([-1, 0, 1], o, '--', color=ORANGE, lw=1.8, label='mean of the four hops, potential'); a.plot([-1, 0, 1], m, '-', color=BLUE, lw=2.8, label='mean of the four hops, DFT')
-    a.text(1.36, 346, f'DFT, 1 % squeezed: +{m[0] - m[1]:.0f} meV\nDFT, 1 % stretched: −{m[1] - m[2]:.0f} meV', color=BLUE, ha='right', va='center')
+    a.text(1.36, 348, f'DFT, 1 % squeezed: +{m[0] - m[1]:.0f} meV\nDFT, 1 % stretched: −{m[1] - m[2]:.0f} meV', color=BLUE, ha='right', va='center')
     a.set_xticks([-1, 0, 1], ['−1 %\n(squeezed)', '0', '+1 %\n(stretched)']); a.set_xlim(-1.2, 1.4); a.set_ylim(120, 370); a.grid(axis='y', color='#E6E6E6', lw=.6)
-    a.set_xlabel('Strain, equal in all three directions'); a.set_ylabel('Vacancy migration barrier (meV)'); a.set_title('Squeezing the lattice raises the barrier (DFT)')
-    fig.legend(loc='outside lower center', ncols=1)
+    a.set_xlabel('Strain, equal in all three directions'); a.set_ylabel('Vacancy migration barrier (meV)'); a.set_title('Squeezing the lattice raises\nthe barrier (DFT)')
+    a.legend(loc='upper center', bbox_to_anchor=(.45, -.24))
+    W = table(f'{ST}/10-defect-cost-vs-strain/strain_defects.csv')
+    for x, q in enumerate('FPA'):
+        for i, (m, h) in enumerate((m, h) for m in ('PBE', 'PBE+D3') for h in ('m26', 'm02c')):
+            w = next(o for o in W if (o['method'], o['host'], o['reaction']) == (m, h, q)); c = BLUE if m == 'PBE' else GREEN
+            b.plot(x + (i - 1.5) * .17, float(w['change_per_vacancy_meV']), 'o' if h == 'm26' else 's', color=c, mfc=c if w['resolved'] == 'yes' else 'white', mew=1.4, ms=6)
+    b.axhline(0, color='k', lw=.8); b.grid(axis='y', color='#E6E6E6', lw=.6); b.set_axisbelow(True); b.set_xlim(-.5, 2.5); b.set_ylim(-20, 85)
+    b.set_xticks(range(3), ['with an\ninterstitial', 'PbI$_2$\nleaves', 'FAI\nleaves']); b.set_xlabel('How the vacancy forms')
+    b.set_ylabel('Change of its cost, 1 % squeezed (meV)'); b.set_title('The cost of a vacancy: depends on\nhow it forms (DFT; not settled)')
+    P = lambda mk, c, f, l: plt.Line2D([], [], marker=mk, ls='', color=c, mfc=f, mew=1.4, ms=6, label=l)
+    b.legend(handles=[P('o', GREY, GREY, 'host m26'), P('s', GREY, GREY, 'host m02c'), P('o', GREY, 'white', 'open: unresolved'), P('D', BLUE, BLUE, 'PBE'), P('D', GREEN, GREEN, 'with dispersion')], loc='upper center', bbox_to_anchor=(.45, -.24), ncols=2)
+    letter(a, 'a', -.17); letter(b, 'b', -.2)
     return save(fig, 'fig4_strain.png')
 
 

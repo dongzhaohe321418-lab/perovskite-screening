@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Recompute the DFT results of studies 02, 03, 04, 06 and 07 from raw Quantum ESPRESSO outputs, and stop if one has changed.
-usage: python check_dft.py      (numpy and scipy). With --write it rewrites true_saddle_dft.csv (02) and na_site_readings.csv (06).
+"""Recompute the DFT results of studies 02, 03, 04, 06, 07 and 10 from raw Quantum ESPRESSO outputs, and stop if one has changed.
+usage: python check_dft.py      (numpy and scipy). With --write it rewrites true_saddle_dft.csv (02), na_site_readings.csv (06) and strain_defects.csv (10).
 
 Raw outputs: the outputs folders of the studies and the batches in ../defect-transport-2026-12/qe/. Host, vacancy and single-Sr cells:
 DFT energies in mlip_benchmark_cells.csv (their raw outputs are in a private archive). Study 01 has its own check_pairs.py."""
@@ -19,9 +19,9 @@ def add(name, text, relaxed=False):
         E[name] = float(e[-1]) * RY
 
 
-for p in sorted(glob.glob(f'{HERE}/0[23467]-*/**/*.out.gz', recursive=True)):
+for p in sorted(glob.glob(f'{HERE}/0[23467]-*/**/*.out.gz', recursive=True) + glob.glob(f'{HERE}/10-*/outputs/*.out.gz')):
     n = re.sub(r'(\.p1)?\.out\.gz$', '', os.path.basename(p)); add(n, gzip.open(p, 'rt', errors='replace').read(), 'bulk' in n)
-expected = 39 + 27 + 24 + 16 + 28 + 12 + 15 + 8
+expected = 39 + 27 + 24 + 16 + 28 + 12 + 15 + 8 + 28
 assert len(E) == expected, f'{len(E)} converged outputs, expected {expected}'
 for b in ('b1', 'b2', 'b4', 'b6', 'b8', 'b11'):
     with tarfile.open(f'{DT}/qe/{b}.tar.gz') as t:
@@ -193,4 +193,32 @@ R = json.load(open(f'{HERE}/07-m30-relaxation/fixed_readout.json'))
 v = {el: [E[f's4_m30_{el}{j}o0_vac'] - E[f's4_m30_{el}{j}o0_novac'] for j in (136, 76)] for el in ('Na', 'Bi')}
 # the reference cells of m30 are private; they are the same for Na and Bi, so only the difference can be recomputed here
 check('Bi minus Na, near minus far', v['Bi'][0] - v['Bi'][1] - v['Na'][0] + v['Na'][1], R['Bi']['near_minus_far_meV'] - R['Na']['near_minus_far_meV'])
+print('\n10 cost of iodide defects against strain (meV per vacancy, for 1 % compression)')
+P = f'{HERE}/10-defect-cost-vs-strain'; D3 = json.load(open(f'{P}/d3_energies_eV.json')); own = json.load(open(f'{P}/strain_result.json')); LAB = dict(h='host', V='V127', I='Ii175', A='VA', Pb='VPb')
+SUM = {'F': (lambda e: e['V'] + e['I'] - 2 * e['h'], 2), 'P': (lambda e: 2 * e['V'] + e['Pb'] - 3 * e['h'], 3), 'A': (lambda e: e['V'] + e['A'] - 2 * e['h'], 2)}
+gain = {'PBE': np.mean(squeeze), 'PBE+D3': np.mean([D[h, -1] - D[h, 0] for h in HOPS])}; G, rows = {}, []
+
+
+def defects(h, s, d3):
+    n = {k: f's8_{h}_' + {-1: 'c1', 0: 'z', 1: 'e1'}[s] + '_' + v for k, v in LAB.items()}
+    if (h, s) == ('m26', 0): n.update(h='s2_m26_host', V='s2_m26_VB124')          # archived; their outputs are private, the energies public
+    return {k: E[v] + (1000 * D3[v] if d3 else 0) for k, v in n.items()}
+
+
+for m in ('PBE', 'PBE+D3'):
+    for h in ('m26', 'm02c'):
+        for q, (f, k) in SUM.items():
+            x = [f(defects(h, s, m != 'PBE')) for s in (-1, 0, 1)]; slope, c = (x[0] - x[2]) / 2, x[0] + x[2] - 2 * x[1]; bad = abs(c) > 2 * abs(slope) and abs(c) > 40; o = own[m]['readings'][f'{h} {q}']
+            assert abs(slope / k - o['g']) < .1 and abs(c - o['curvature']) < .2 and bad == o['unresolved'] and not o['failed_gate'], (m, h, q)
+            G[m, h, q] = slope / k; rows.append([m, h, q, f'{slope / k:.1f}', f'{(x[0] - x[1]) / k:.1f}', f'{(x[1] - x[2]) / k:.1f}', f'{c:.1f}', 'no' if bad else 'yes'])
+for m, want in (('PBE', (40.2, 69.9, 36.1, 41.0, -11.8, 0)), ('PBE+D3', (45.4, 73.3, 60.6, 64.1, 20.5, 31.1))):
+    check(f'{m}: with interstitial, PbI2 leaves, FAI leaves (m26, m02c each)', [G[m, h, q] for q in SUM for h in ('m26', 'm02c')], want, .11)
+check('with interstitial, one side at a time: smallest and largest', [f(float(r[i]) for r in rows if r[2] == 'F' for i in (4, 5)) for f in (min, max)], (25.9, 75.3), .11)
+check('smallest sum of this change and the barrier gain', min(gain[k[0]] + v for k, v in G.items()), 27.8, .11)
+full = {m: all(r[7] == 'yes' for r in rows if r[0] == m) for m in gain}; assert not any(full.values())                    # the curvature test fails somewhere in both readings
+assert not any(all(G[m, h, q] <= -10 and [r for r in rows if r[:3] == [m, h, q]][0][7] == 'yes' for h in ('m26', 'm02c')) for m in gain for q in SUM); print('ok  rules fixed beforehand: none of "compete", "drop", "reinforce", "neutral" is met: not settled')
+path = f'{P}/strain_defects.csv'; head = ['method', 'host', 'reaction', 'change_per_vacancy_meV', 'from_-1_to_0_only_meV', 'from_0_to_+1_only_meV', 'curvature_meV', 'resolved']
+if '--write' in sys.argv:
+    with open(path, 'w', newline='') as f: csv.writer(f, lineterminator='\n').writerows([head] + rows)
+assert list(csv.reader(open(path))) == [head] + rows, 'strain_defects.csv differs'; print('ok  strain_defects.csv agrees with the outputs')
 print('\nall DFT results reproduced')

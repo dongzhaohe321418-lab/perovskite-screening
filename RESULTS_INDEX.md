@@ -1,11 +1,11 @@
 # RESULTS_INDEX — every scientific question, its current answer, and where the evidence is
 
 **Updated 26 December 2026.** Graphs: [`figures/`](figures/). Data of the latest work:
-[nine follow-up studies](results/objective2/studies-2026-12/) · [snapshot of 3 December](results/objective2/defect-transport-2026-12/) ·
+[ten follow-up studies](results/objective2/studies-2026-12/) · [snapshot of 3 December](results/objective2/defect-transport-2026-12/) ·
 [corrected figures](results/objective2/defect-transport-2026-12/figures-2026-12-25/).
 
 **One row per question: current conclusion · scope · authoritative file · raw data · next step.**
-Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 2026-12-25; Q10 to Q14 added 2026-12-26.
+Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 2026-12-25; Q10 to Q15 added 2026-12-26.
 
 | question | short answer | evidence |
 |---|---|---|
@@ -23,6 +23,7 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 | Q12 | A dopant that only blocks its neighbours hardly slows vacancies at 1 % | lattice model |
 | Q13 | With dispersion, about half of the Na sits on the Pb site and half between the sites; it balances itself and creates few vacancies. Without dispersion: 51 to 99 % on Pb | DFT, four methods |
 | Q14 | As the only dopant, more than 99.99 % of the dissolved Sr sits on the Pb site; with 1 % of fixed acceptors 20 to 50 % leaves it once dispersion is included | DFT, four methods |
+| Q15 | Not settled: 1 % compression makes a vacancy formed with an interstitial 40 to 73 meV dearer; for FAI loss the change is −12 to +31 meV | DFT, two hosts |
 
 ---
 
@@ -263,10 +264,9 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 
 - **Current conclusion (DFT, 2026-12-26):** yes. 1 % compression raises the barrier by 40 meV, 95 % CI [37, 42] (hops: +38, +40, +38, +41); 1 % stretch lowers it by 45 meV [38, 52]. The rule fixed beforehand is met.
 - **Scope:** four hops, two of them in one host; strain equal in three directions; DFT energies at saddles located with a potential; 0 K. The interval covers the spread between hops only. A film squeezed only in its plane
-  gains about 15 to 18 meV per 1 % (DFT slope, elastic response from the potential or a Poisson ratio of 0.3). With D3 at fixed geometry: +37 and −42 meV. The number of vacancies may change with strain too; that is not computed yet.
+  gains about 15 to 18 meV per 1 % (DFT slope, elastic response from the potential or a Poisson ratio of 0.3). With D3 at fixed geometry: +37 and −42 meV. The cost of a vacancy changes with strain too (Q15).
 - **Authoritative:** `results/objective2/studies-2026-12/03-barrier-vs-strain/README.md`
 - **Raw data:** `results/objective2/studies-2026-12/03-barrier-vs-strain/dft-outputs/` · unstrained: `results/objective2/studies-2026-12/02-true-saddles/dft-outputs/`
-- **Next:** the cost of iodide defects against strain (28 DFT calculations, queued).
 
 ## Q11. Does Sr still repel the vacancy at 300 K?
 
@@ -317,6 +317,15 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
   Bulk SrI₂ stopped one step before its threshold (last step 0.03 meV). No surfaces, kinetics or vibrational entropy.
 - **Authoritative:** `results/objective2/studies-2026-12/06-site-check/README.md` · `results/objective2/studies-2026-12/06-site-check/sr/RESULTS_SR.md`
 - **Raw data:** `results/objective2/studies-2026-12/06-site-check/sr/outputs/` · `results/objective2/studies-2026-12/06-site-check/sr/second/outputs/`
+
+## Q15. Does strain change the cost of an iodide vacancy?
+
+- **Current conclusion (DFT, 2026-12-26): not settled** by the rules fixed beforehand. Change per vacancy for 1 % compression, without and with dispersion, in two hosts (m26, m02c): formed with an interstitial +40, +70 and +45, +73 meV; PbI₂ leaves +36, +41 and +61, +64; FAI leaves −12, 0 and +21, +31.
+  Three of these values fail the curvature test (m26: PbI₂ in PBE, FAI in both).
+- **What holds:** the first reaction costs more under compression in every case. The change never cancels the gain in the barrier (Q10); the smallest sum is +28 meV.
+- **Scope:** equal strain in three directions, one site per defect, MACE-MP-0 geometries with DFT forces up to 0.6 eV/Å, no temperature. A film held only in its plane is not calculated. Which reaction sets the number of vacancies is not known.
+- **Authoritative:** `results/objective2/studies-2026-12/10-defect-cost-vs-strain/README.md`
+- **Raw data:** `results/objective2/studies-2026-12/10-defect-cost-vs-strain/outputs/`
 
 ## Historical (retained, superseded, do not cite as current)
 

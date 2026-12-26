@@ -14,7 +14,8 @@ Intervals are 95 % t intervals over hosts. With four hosts they are wide and ass
 | 2a | DFT | 4 hosts, one pair of sites each | [`pair_readings.json`](../results/objective2/studies-2026-12/01-two-na-pairs/pair_readings.json) |
 | 2b | site model on DFT energies | – | [`na_threshold_model.py`](../results/objective2/defect-transport-2026-12/figures-2026-12-25/na_threshold_model.py) |
 | 3 | DFT (filled), potential (open, orange) | 4 hops in 3 hosts | [`true_saddle_dft.csv`](../results/objective2/studies-2026-12/02-true-saddles/true_saddle_dft.csv), [`true_saddle_orb.csv`](../results/objective2/studies-2026-12/02-true-saddles/true_saddle_orb.csv) |
-| 4 | DFT; dashed line: potential | the same 4 hops | [`strain_dft.csv`](../results/objective2/studies-2026-12/03-barrier-vs-strain/strain_dft.csv) |
+| 4a | DFT; dashed line: potential | the same 4 hops | [`strain_dft.csv`](../results/objective2/studies-2026-12/03-barrier-vs-strain/strain_dft.csv) |
+| 4b | DFT without and with dispersion | 2 hosts | [`strain_defects.csv`](../results/objective2/studies-2026-12/10-defect-cost-vs-strain/strain_defects.csv) |
 | 5a | potential only | 8 hosts | [`round2_table.json`](../results/objective2/studies-2026-12/04-sr-at-300K/run/round2_table.json) |
 | 5b | DFT and potential | 8 snapshots, 2 in each of 4 hosts | [`dft_result.txt`](../results/objective2/studies-2026-12/04-sr-at-300K/dft-check/dft_result.txt) |
 | 6 | lattice model | 4 dopant arrangements per point | [`blocking_limit.csv`](../results/objective2/studies-2026-12/05-dopant-coverage/blocking_limit.csv) |
@@ -56,8 +57,10 @@ potential alone. Bars: DFT mean and 95 % interval over the four hops, 0.0 [−12
 
 ![Figure 4](fig4_strain.png)
 
-DFT barrier against strain, equal in three directions. Mean change: +40 meV [37, 42] at 1 % compression, −45 meV [−52, −38] at 1 % stretch. The potential (dashed) lies about 33 meV higher but gives the same slope. The intervals are over four hops, two of them in
+(a) DFT barrier against strain, equal in three directions. Mean change: +40 meV [37, 42] at 1 % compression, −45 meV [−52, −38] at 1 % stretch. The potential (dashed) lies about 33 meV higher but gives the same slope. The intervals are over four hops, two of them in
 one host, and cover only the spread between hops. *Limits:* no temperature; a film strained only in its plane will change less, by about 15 to 18 meV per 1 % (elastic response from the potential). With dispersion the changes are +37 and −42 meV.
+(b) Change of the energy per vacancy for 1 % compression, for three ways to form it. With an interstitial: +40 to +73 meV. FAI leaves: −12 to +31 meV, depending on dispersion. Open marks fail the curvature test fixed beforehand. The rules give "not settled". *Limits:* two hosts, one site per defect, fixed geometry; which way is
+the real one in a film is not known.
 
 ## Figure 5. Sr still repels the vacancy at 300 K
 

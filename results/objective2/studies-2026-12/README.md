@@ -19,16 +19,17 @@ change the number. *Lattice model*: a random-walk calculation with assumed energ
 | [07](07-m30-relaxation/) | Do the Na and Bi results survive DFT relaxation? | not known yet. At fixed geometry a fifth host agrees: Na −123, Bi +222 meV | DFT, fixed geometry | 4 Bi relaxations queued; 4 Na cancelled |
 | [08](08-second-host-dopants/) | Do nine more dopants behave the same in a second host? | not known yet | – | prepared, on hold |
 | [09](09-la-y-donors/) | Can a little La or Y lower the number of vacancies? | not known yet | – | 14 calculations queued |
+| [10](10-defect-cost-vs-strain/) | Does strain change the cost of a vacancy? | Not settled. With 1 % compression, a vacancy formed with an interstitial costs 40 to 73 meV more; if FAI leaves, −12 to +31 meV, depending on dispersion | DFT, fixed geometry, two hosts | **done**, equal strain in three directions |
 
-Graphs of 01 to 06: [`../../../figures/`](../../../figures/).
+Graphs of 01 to 06 and 10: [`../../../figures/`](../../../figures/).
 
 **The assumption behind most of this:** the dopant sits on the Pb site. For Na, study 06 finds that it holds for about half of the Na. For Sr it
 holds, except beside about 1 % of fixed acceptors. For the other dopants it has not been tested. Every binding result here means "for a dopant on the Pb site".
 
-**Check the DFT results.** `python check_dft.py` recomputes studies 02, 03, 04 (DFT part), 06 and 07 from the raw outputs; `python 01-two-na-pairs/check_pairs.py` does the same for 01.
+**Check the DFT results.** `python check_dft.py` recomputes studies 02, 03, 04 (DFT part), 06, 07 and 10 from the raw outputs; `python 01-two-na-pairs/check_pairs.py` does the same for 01.
 
 **Names.** `m02`, `m12`, `m16`, `m26`, `m30`: "hosts", copies of the same crystal (FA₁₉Cs₁Pb₂₀I₆₀, one iodide missing where stated) that differ in
 where Cs sits and how the FA ions point. `m02p1`: a hop (path 1) in host m02. `V127`: the vacancy at iodide site 127. `PRESPEC.md` files are kept as
 they were written, so they use the folder names of that time: `na-pair-hosts` = 01, `barriers-bi-na` = 02, `barrier-strain-dft` and
-`design-plan/strain-orb` = 03, `sr-300k` = 04, `na-site-check` = 06, `m30-na-bi-relax` = 07, `dopants-second-host` = 08, `la-y-donor` = 09.
+`design-plan/strain-orb` = 03, `sr-300k` = 04, `na-site-check` = 06, `m30-na-bi-relax` = 07, `dopants-second-host` = 08, `la-y-donor` = 09, `defect-strain` = 10.
 Scripts marked as a record call private archives or a potential checkpoint and do not run from this repository alone.
