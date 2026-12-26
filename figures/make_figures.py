@@ -244,7 +244,23 @@ def fig9():
     return save(fig, 'fig9_sr_site.png')
 
 
-FIGS = [fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9]
+def fig10():
+    """La and Y: fall of the vacancy number against the dissolved dose, results/objective2/studies-2026-12/09-la-y-donors/."""
+    fig, a = plt.subplots(figsize=(4.8, 4.2), layout='constrained'); R = [r for r in table(f'{ST}/09-la-y-donors/la_y_table.csv') if r['mu_PbI2_eV'] == '-0.1']; x = np.logspace(-6.3, -1.9, 200)
+    for v0, c, name in ((4.9e-5, BLUE, 'few vacancies at the start\n(4.9 × 10$^{-5}$ per Pb)'), (1.1e-3, ORANGE, 'many at the start\n(1.1 × 10$^{-3}$ per Pb)')):
+        v = np.array([np.roots([1, d, 0, -v0 ** 3]).real.max() for d in x]); a.plot(100 * x, v0 / v, '-' if v0 < 1e-4 else '--', color=c, lw=1.6)          # neutrality with Pb vacancies alone: (V + dose) V^2 = V0^3
+        a.text(.0004 if v0 < 1e-4 else .05, 2.3 if v0 < 1e-4 else .73, name, color=c, fontsize=8, va='center')
+        for r in R:
+            if float(r['undoped_vacancies_per_Pb']) == v0: a.plot(100 * min(float(r['dissolved_per_Pb']), 1e-3), float(r['vacancies_fall_by']), 'o' if r['dopant'] == 'La' else '^', color=c, mfc=c if r['method'] == 'PBE' else 'white', mew=1.3, ms=6)
+    a.axhline(10, color=GREY, lw=1, ls=':'); a.text(6e-5, 10.6, 'goal fixed beforehand: 10 times fewer', color=GREY, fontsize=8)
+    a.set_xscale('log'); a.set_yscale('log'); a.set_xlim(5e-5, 1.2); a.set_ylim(.6, 14); a.set_yticks([1, 2, 5, 10], ['1', '2', '5', '10']); a.minorticks_off(); a.set_xticks([1e-4, 1e-3, .01, .1, 1], ['0.0001', '0.001', '0.01', '0.1', '1'])
+    a.grid(color='#E6E6E6', lw=.6); a.set_axisbelow(True); a.set_xlabel('Dissolved La or Y (% of Pb; at most 0.1 % used)'); a.set_ylabel('Iodide vacancies fall by this factor'); a.set_title('0.1 % La lowers the number of vacancies\n4.5 times at best')
+    P = lambda m, f, l: plt.Line2D([], [], marker=m, ls='', color=GREY, mfc=f, mew=1.3, ms=6, label=l)
+    fig.legend(handles=[P('o', GREY, 'La, PBE'), P('^', GREY, 'Y, PBE'), P('o', 'white', 'La, with dispersion'), P('^', 'white', 'Y, with dispersion'), plt.Line2D([], [], color=GREY, lw=1.6, label='lines: Pb vacancies\ntake all the charge')], loc='outside lower center', ncols=3)
+    return save(fig, 'fig10_la_y.png')
+
+
+FIGS = [fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9, fig10]
 if __name__ == '__main__':
     for f in FIGS:
         f()

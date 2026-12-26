@@ -575,7 +575,8 @@ One folder per question in `studies-2026-12/`; its README has the status table.
 7. **Site of Na (DFT, done).** With dispersion about half on Pb and half interstitial, few vacancies; without it 51 to 99 % on Pb. Na claims hold for Na on the Pb site only. The four Na relaxations are cancelled.
    **Site of Sr (DFT, done).** More than 99.99 % on Pb as the only dopant; 50 to 80 % beside 1 % of fixed acceptors once dispersion is included.
 8. **A fifth host (DFT, fixed geometry).** m30: Na −123, Bi +222 meV.
-9. **Running or queued in DFT:** La/Y (14), four Bi relaxations. On hold: nine dopants in m26.
+9. **La and Y as donors (DFT, done).** 4.5 times fewer iodide vacancies at best at 0.1 % La, because Pb vacancies take up the charge; depends on dispersion.
+10. **Queued in DFT:** four Bi relaxations. On hold: nine dopants in m26.
 
 **Why this order.** At low doping, blocking alone cannot stabilise the material (item 5). The next candidates act on the whole lattice (strain) or on
-the number of vacancies (La, Y).
+the number of vacancies (La, Y). *Later that day:* La and Y turned out weak (item 9); strain remains.

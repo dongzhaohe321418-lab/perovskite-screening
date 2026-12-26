@@ -85,6 +85,13 @@ Whether heat weakens the repulsion is not resolved.
 
 ![Sr at 300 K](figures/fig5_sr_300K.png)
 
+### 8. A little La or Y lowers the number of vacancies only slightly (DFT energies in a defect model)
+
+La³⁺ or Y³⁺ on the Pb site should push out positively charged iodide vacancies. But Pb vacancies take up nearly all the extra charge. At 0.1 % La the number of iodide vacancies falls 4.5 times at best, and 1.3 times if the film starts with many. With dispersion much less dissolves and the gain is smaller:
+1.1 to 1.6 times in the middle of the PbI₂ range. The goal fixed beforehand was ten times; by those rules the verdict is "depends on dispersion".
+
+![La and Y](figures/fig10_la_y.png)
+
 One more graph, on the GA and Sr additives, is in [`figures/`](figures/), with captions, data sources and limits.
 
 ## What is not known yet
@@ -95,7 +102,6 @@ One more graph, on the GA and Sr additives, is in [`figures/`](figures/), with c
 - Whether heat weakens the Sr repulsion: the change from 0 K to 300 K is smaller than its uncertainty.
 - Whether the Bi energies survive relaxation in DFT (queued). For Na this was cancelled, because only half of it sits on the Pb site. For Sr, one near site in one host kept its repulsion.
 - How strain changes the number of vacancies in a film: it depends on how they form, and a film held only in its plane has not been calculated.
-- Whether La or Y lower the number of vacancies (DFT under way).
 - Whether any of this holds in a real film, with grain boundaries and surfaces.
 
 Status of each calculation: [table of the ten current studies](results/objective2/studies-2026-12/).
@@ -126,8 +132,8 @@ Needs Python with numpy, scipy and matplotlib; no DFT code.
 
 ```sh
 python figures/check_headlines.py      # recomputes the headline numbers and checks that this page quotes them
-python figures/make_figures.py         # redraws the nine graphs
-python results/objective2/studies-2026-12/check_dft.py                   # barriers, strain, 300 K check, sites of Na and Sr, from raw DFT outputs
+python figures/make_figures.py         # redraws the ten graphs
+python results/objective2/studies-2026-12/check_dft.py                   # barriers, strain, 300 K check, sites of Na and Sr, La and Y, from raw DFT outputs
 python results/objective2/studies-2026-12/01-two-na-pairs/check_pairs.py # Na pairs, from raw DFT outputs
 python results/objective2/defect-transport-2026-12/figures-2026-12-25/check_numbers.py   # detailed figures, from raw DFT outputs
 python scripts/20_test_checks.py       # Regression suite (54 groups); run from this folder

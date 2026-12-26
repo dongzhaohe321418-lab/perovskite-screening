@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Recompute the DFT results of studies 02, 03, 04, 06, 07 and 10 from raw Quantum ESPRESSO outputs, and stop if one has changed.
-usage: python check_dft.py      (numpy and scipy). With --write it rewrites true_saddle_dft.csv (02), na_site_readings.csv (06) and strain_defects.csv (10).
+"""Recompute the DFT results of studies 02, 03, 04, 06, 07, 09 and 10 from raw Quantum ESPRESSO outputs, and stop if one has changed.
+usage: python check_dft.py      (numpy and scipy). With --write it rewrites true_saddle_dft.csv (02), na_site_readings.csv (06), la_y_table.csv (09) and strain_defects.csv (10).
 
 Raw outputs: the outputs folders of the studies and the batches in ../defect-transport-2026-12/qe/. Host, vacancy and single-Sr cells:
 DFT energies in mlip_benchmark_cells.csv (their raw outputs are in a private archive). Study 01 has its own check_pairs.py."""
@@ -19,9 +19,9 @@ def add(name, text, relaxed=False):
         E[name] = float(e[-1]) * RY
 
 
-for p in sorted(glob.glob(f'{HERE}/0[23467]-*/**/*.out.gz', recursive=True) + glob.glob(f'{HERE}/10-*/outputs/*.out.gz')):
+for p in sorted(glob.glob(f'{HERE}/0[23467]-*/**/*.out.gz', recursive=True) + glob.glob(f'{HERE}/09-*/outputs/*.out.gz') + glob.glob(f'{HERE}/10-*/outputs/*.out.gz')):
     n = re.sub(r'(\.p1)?\.out\.gz$', '', os.path.basename(p)); add(n, gzip.open(p, 'rt', errors='replace').read(), 'bulk' in n)
-expected = 39 + 27 + 24 + 16 + 28 + 12 + 15 + 8 + 28
+expected = 39 + 27 + 24 + 16 + 28 + 12 + 15 + 8 + 14 + 28      # 09 also holds two LaI3 relaxations that ran out of time; they are not counted
 assert len(E) == expected, f'{len(E)} converged outputs, expected {expected}'
 for b in ('b1', 'b2', 'b4', 'b6', 'b8', 'b11'):
     with tarfile.open(f'{DT}/qe/{b}.tar.gz') as t:
@@ -221,4 +221,39 @@ path = f'{P}/strain_defects.csv'; head = ['method', 'host', 'reaction', 'change_
 if '--write' in sys.argv:
     with open(path, 'w', newline='') as f: csv.writer(f, lineterminator='\n').writerows([head] + rows)
 assert list(csv.reader(open(path))) == [head] + rows, 'strain_defects.csv differs'; print('ok  strain_defects.csv agrees with the outputs')
+print('\n09 La and Y')
+P = f'{HERE}/09-la-y-donors'; sys.path.insert(0, f'{P}/scripts'); import analyse_lay as lay
+for b in ('b9', 'b10'):                                      # La and Y on Pb in m02
+    with tarfile.open(f'{DT}/qe/{b}.tar.gz') as t:
+        for m in t:
+            if re.search(r'/s3_m02_(La|Y)Pb\d+\.out$', m.name): add(os.path.basename(m.name)[:-4], t.extractfile(m).read().decode(errors='replace'))
+units = {}                                                   # formula units in each bulk cell, from the outputs: the first reading had this wrong for LaI3 and YI3
+for n, size in (('06-site-check/outputs/s7_bulk_PbI2_vcr', 3), ('06-site-check/outputs/s7_bulk_CsI_vcr', 2), ('09-la-y-donors/outputs/s9_bulk_LaI3_vcrsp', 4), ('09-la-y-donors/outputs/s9_bulk_LaI3_expsp', 4), ('09-la-y-donors/outputs/s9_bulk_YI3_vcr', 4), ('09-la-y-donors/outputs/s9_bulk_YI3_exp', 4)):
+    units[n.split('bulk_')[1]] = int(re.search(r'number of atoms/cell\s+=\s+(\d+)', gzip.open(f'{HERE}/{n}.out.gz', 'rt', errors='replace').read()).group(1)) / size
+assert units == {'PbI2_vcr': 1, 'CsI_vcr': 1, 'LaI3_vcrsp': 2, 'LaI3_expsp': 2, 'YI3_vcr': 2, 'YI3_exp': 2}, units; print('ok  formula units per bulk cell: PbI2 1, CsI 1, LaI3 2, YI3 2')
+eL = {k: v / 1000 for k, v in E.items()}; dL = {**json.load(open(f'{HERE}/10-defect-cost-vs-strain/d3_energies_eV.json')), **DISP['d3bj'], **json.load(open(f'{P}/d3_energies_eV.json'))}
+for q in (eL, dL): q.update({f's9_bulk_LaI3_{v}': q[f's9_bulk_LaI3_{v}sp'] for v in ('vcr', 'exp')})
+assert np.isclose(lay.potentials(eL, 'm02', 'La', 0, 'vcr')['M'], eL['s9_bulk_LaI3_vcrsp'] / units['LaI3_vcrsp']) and np.isclose(lay.potentials(eL, 'm02', 'Y', 0, 'vcr')['M'], eL['s9_bulk_YI3_vcr'] / units['YI3_vcr'])
+own = json.load(open(f'{P}/lay_result.json')); rows, C = [], {}
+for m, e in (('PBE', eL), ('PBE+D3', {k: eL[k] + dL[k] for k in dL if k in eL})):
+    for el in ('La', 'Y'):
+        for h in ('m02', 'm26'):
+            v, w, X, _, bind = lay.verdict(e, h, el); o = own[f'{m} {el} {h}']; assert v == o['central'] and abs(bind - o['bind']) < 1e-4 and all(abs(np.log(a['c_max'] / b['c_max'])) < .01 for a, b in zip(w, o['window'])); C[m, el, h] = w[5]['c_max']
+            for d in (-.2, -.1, 0.):
+                for v0 in (4.9e-5, 1.1e-3):
+                    q = lay.at_measured(e, h, el, v0, d); D0 = min(q['c_max'], 1e-3); V = v0 / q['R']; rows.append([m, el, h, f'{d:.1f}', f'{v0:.1e}', f"{q['c_max']:.1e}", f"{q['R']:.2f}"])
+                    assert abs((V + D0) * V ** 2 / v0 ** 3 - 1) < (.12 if d < 0 else .6), rows[-1]               # what charge balance with Pb vacancies alone gives
+check('dissolved at d = -0.1 eV in 1e-5 per Pb, PBE (La m02, La m26, Y m02, Y m26)', [1e5 * C['PBE', el, h] for el in ('La', 'Y') for h in ('m02', 'm26')], (360, 610, 7.0, 21), 6)
+check('the same with dispersion', [1e5 * C['PBE+D3', el, h] for el in ('La', 'Y') for h in ('m02', 'm26')], (3.1, 5.1, 3.5, 9.9), .06)
+R = {(r[0], r[1], r[2], float(r[3]), float(r[4])): float(r[6]) for r in rows}
+for m, v0, want in (('PBE', 4.9e-5, (4.5, 4.5, 1.4, 2.1)), ('PBE+D3', 4.9e-5, (1.1, 1.3, 1.2, 1.6)), ('PBE', 1.1e-3, (1.3, 1.3, 1, 1)), ('PBE+D3', 1.1e-3, (1, 1, 1, 1))):
+    check(f'{m}: vacancies fall by, from {v0:.1e} per Pb, d = -0.1 eV', [R[m, el, h, -.1, v0] for el in ('La', 'Y') for h in ('m02', 'm26')], want, .055)
+check('largest fall anywhere in the window: from 4.9e-5, from 1.1e-3', [max(v for k, v in R.items() if k[4] == v0) for v0 in (4.9e-5, 1.1e-3)], (4.54, 1.30), .006)
+check('dissolved dopant needed for a tenfold fall from 4.9e-5 per Pb (%)', 100 * (4.9e-5 ** 3 / 4.9e-6 ** 2 - 4.9e-6), .49, .006)
+for m, want in (('PBE', 'not settled'), ('PBE+D3', 'drop')): assert {o['final'] for k, o in own.items() if k.startswith(m + ' ')} == {want}
+print('ok  rules fixed beforehand (lay_result.json): PBE not settled, with dispersion drop: depends on dispersion')
+path = f'{P}/la_y_table.csv'; head = ['method', 'dopant', 'host', 'mu_PbI2_eV', 'undoped_vacancies_per_Pb', 'dissolved_per_Pb', 'vacancies_fall_by']
+if '--write' in sys.argv:
+    with open(path, 'w', newline='') as f: csv.writer(f, lineterminator='\n').writerows([head] + rows)
+assert list(csv.reader(open(path))) == [head] + rows, 'la_y_table.csv differs'; print('ok  la_y_table.csv agrees with the outputs')
 print('\nall DFT results reproduced')

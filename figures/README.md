@@ -1,6 +1,6 @@
 # Overview graphs
 
-Nine graphs of the current results. `python figures/make_figures.py` redraws them from the data files named below; `python figures/check_headlines.py` recomputes the
+Ten graphs of the current results. `python figures/make_figures.py` redraws them from the data files named below; `python figures/check_headlines.py` recomputes the
 numbers quoted here. Detailed versions of figures 1 to 3: [`figures-2026-12-25/`](../results/objective2/defect-transport-2026-12/figures-2026-12-25/).
 
 **Evidence.** *DFT*: PBE energies on atoms placed by a potential. *Potential only*: ORB v3, not confirmed by DFT. *Lattice model*: a random walk with stated energies.
@@ -23,6 +23,7 @@ Intervals are 95 % t intervals over hosts. With four hosts they are wide and ass
 | 8a | DFT without and with dispersion (three methods), defect model at 400 K | 4 hosts | [`na_site_readings.csv`](../results/objective2/studies-2026-12/06-site-check/results/na_site_readings.csv) |
 | 8b | DFT | 4 hosts | [`na_read1.json`](../results/objective2/studies-2026-12/06-site-check/results/na_read1.json), [`fig1_data.csv`](../results/objective2/defect-transport-2026-12/figures-2026-12-25/fig1_data.csv) |
 | 9 | DFT without and with dispersion (three methods), defect model at 400 K | 4 hosts | [`sr_final.json`](../results/objective2/studies-2026-12/06-site-check/sr/results/sr_final.json) |
+| 10 | DFT without and with dispersion, defect model at 400 K | 2 hosts | [`la_y_table.csv`](../results/objective2/studies-2026-12/09-la-y-donors/la_y_table.csv) |
 
 ## Figure 1. Na attracts the iodide vacancy; Sr and Bi repel it
 
@@ -97,3 +98,11 @@ fixed beforehand, but with dispersion the result is the same without it. Equilib
 Share of the dissolved Sr on the Pb site at 400 K and 1 % Sr, against the amount of other dopants with a fixed charge of −1. Marks: the lowest value over four hosts and two PbI₂ contents. Bars: the full range. Without acceptors more than 99.99 % is on the Pb site with every method. At 1 % acceptors it is 50 to 80 % with
 dispersion and 98 to 100 % without: the rest is interstitial Sr (+2), which balances two acceptors.
 *Limits:* the acceptor scan was added after the first reading and is not in the rules fixed beforehand. Interstitial Sr is not relaxed in DFT; its energy is interpolated between two DFT points in m02 and m12, and m16 and m26 use the m02 value. Equilibrium only: no surfaces, grain boundaries or kinetics.
+
+## Figure 10. 0.1 % La lowers the number of iodide vacancies 4.5 times at best
+
+![Figure 10](fig10_la_y.png)
+
+Factor by which the iodide vacancies become fewer, against the dissolved La or Y, at 400 K and a PbI₂ chemical potential of −0.1 eV. The dose is 0.1 % of Pb, or what dissolves if that is less. The two colours are the ends of the measured range of mobile ions. Marks: the full defect model in two hosts. Lines: neutrality
+if Pb vacancies alone take up the charge; the marks fall on them. The goal of ten times is not reached.
+*Limits:* equilibrium only; the dopant is assumed to sit on the Pb site; atoms placed by a potential; dispersion added at fixed geometry changes how much dissolves by up to about 120 times.

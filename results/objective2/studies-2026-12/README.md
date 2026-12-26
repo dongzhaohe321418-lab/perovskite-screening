@@ -18,15 +18,15 @@ change the number. *Lattice model*: a random-walk calculation with assumed energ
 | [06](06-site-check/) | Do Na and Sr sit on the Pb site at all? | Na: with dispersion about half, the rest is interstitial and repels the vacancy; few vacancies form. Without dispersion 51 to 99 %. Sr: yes, more than 99.99 %, except beside about 1 % of fixed acceptors | DFT, four methods | **done** |
 | [07](07-m30-relaxation/) | Do the Na and Bi results survive DFT relaxation? | not known yet. At fixed geometry a fifth host agrees: Na −123, Bi +222 meV | DFT, fixed geometry | 4 Bi relaxations queued; 4 Na cancelled |
 | [08](08-second-host-dopants/) | Do nine more dopants behave the same in a second host? | not known yet | – | prepared, on hold |
-| [09](09-la-y-donors/) | Can a little La or Y lower the number of vacancies? | not known yet | – | 14 calculations queued |
+| [09](09-la-y-donors/) | Can a little La or Y lower the number of vacancies? | Only a little: 4.5 times at best at 0.1 % La, 1.3 times if the film starts with many. Verdict by the rules: depends on dispersion | DFT and defect model, two hosts | **done** |
 | [10](10-defect-cost-vs-strain/) | Does strain change the cost of a vacancy? | Not settled. With 1 % compression, a vacancy formed with an interstitial costs 40 to 73 meV more; if FAI leaves, −12 to +31 meV, depending on dispersion | DFT, fixed geometry, two hosts | **done**, equal strain in three directions |
 
-Graphs of 01 to 06 and 10: [`../../../figures/`](../../../figures/).
+Graphs of 01 to 06, 09 and 10: [`../../../figures/`](../../../figures/).
 
 **The assumption behind most of this:** the dopant sits on the Pb site. For Na, study 06 finds that it holds for about half of the Na. For Sr it
 holds, except beside about 1 % of fixed acceptors. For the other dopants it has not been tested. Every binding result here means "for a dopant on the Pb site".
 
-**Check the DFT results.** `python check_dft.py` recomputes studies 02, 03, 04 (DFT part), 06, 07 and 10 from the raw outputs; `python 01-two-na-pairs/check_pairs.py` does the same for 01.
+**Check the DFT results.** `python check_dft.py` recomputes studies 02, 03, 04 (DFT part), 06, 07, 09 and 10 from the raw outputs; `python 01-two-na-pairs/check_pairs.py` does the same for 01.
 
 **Names.** `m02`, `m12`, `m16`, `m26`, `m30`: "hosts", copies of the same crystal (FA₁₉Cs₁Pb₂₀I₆₀, one iodide missing where stated) that differ in
 where Cs sits and how the FA ions point. `m02p1`: a hop (path 1) in host m02. `V127`: the vacancy at iodide site 127. `PRESPEC.md` files are kept as
