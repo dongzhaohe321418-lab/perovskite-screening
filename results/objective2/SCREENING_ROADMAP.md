@@ -568,7 +568,7 @@ One folder per question in `studies-2026-12/`; its README has the status table.
 2. **True saddle points (DFT, Sr done).** The old barrier tops were not saddles; the four barriers fall from 414, 234, 269 and 325 to 225, 177, 250 and 293 meV. Sr outside its first
    shell shifts them by less than 14 meV (before: 7).
 3. **Strain (DFT, done).** 1 % compression +40 meV, 1 % stretch −45 meV, four hops, strain equal in three directions. In-plane only: about 15 to 18 meV per 1 % (estimate).
-4. **Sr at 300 K (potential, energies checked by DFT).** +109 meV [57, 162]: still repels.
+4. **Sr at 300 K (potential, energies checked by DFT in 4 of 8 hosts).** +127 meV [110, 143] over eight hosts: still repels.
 5. **Blocking (lattice model).** A Pb-site dopant that closes its first shell slows vacancies by 2 % at 1 %.
 6. **Withdrawn:** the Ag value in m02 (−292.9 meV); Ag leaves the Pb site.
 7. **Site of Na (DFT, done).** With dispersion about half on Pb and half interstitial, few vacancies; without it 51 to 99 % on Pb. Na claims hold for Na on the Pb site only. The four Na relaxations are cancelled.

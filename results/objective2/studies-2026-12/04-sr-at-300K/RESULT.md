@@ -1,4 +1,35 @@
-# Sr and the iodide vacancy at 300 K: result (2026-12-25; DFT check added 2026-12-26)
+# Sr and the iodide vacancy at 300 K: final result (round 2, 2026-12-26)
+
+**Sr still repels the iodide vacancy at 300 K: +127 meV near minus far, 95 % 110 to 143, 8 hosts. The rule fixed beforehand (lower limit above 52 meV)
+is met with a wide margin.** Rules: PRESPEC2.md. Numbers: results_round2.txt, run/round2_table.json.
+
+| Host | 300 K, primary | Bennett (one near, one far site) | Second-order formula | Halves | 0 K, ORB |
+|---|---|---|---|---|---|
+| m02 | 118.2 | 136.5 | 109.2 | 111.8 / 124.7 | 160.9 |
+| m06 (new) | 149.0 | 158.0 | 121.0 | 162.8 / 135.3 | 23.0 |
+| m12 | 149.2 | 126.1 | 155.8 | 138.4 / 160.0 | 118.7 |
+| m16 | 108.1 | 107.2 | 90.7 | 115.8 / 100.4 | 122.6 |
+| m22 (new) | 117.4 | 145.3 | 125.9 | 115.9 / 118.9 | 159.7 |
+| m23 (new) | 111.5 | 137.3 | 85.4 | 133.8 / 89.3 | 151.2 |
+| m26 | 108.8 | 131.1 | 81.6 | 82.7 / 135.0 | 166.4 |
+| m32 (new) | 152.2 | 189.6 | 137.0 | 147.8 / 156.7 | 144.6 |
+| **mean (95 %)** | **126.8 (110.4 to 143.3)** | 141.4 (121.0 to 161.8) | 113.3 (91.2 to 135.4) | 126.1 / 127.5 | |
+
+- **Independent repeat:** the 4 new hosts alone give 132.5 (99.0 to 166.0). Without m06: 123.6 (106.1 to 141.1).
+- **Choice of estimate:** the three methods span 113 to 141 meV, so about +-15 meV of method uncertainty sits beside the statistical interval.
+  All three pass the 52 meV line.
+- **m06:** its 0 K value was spoiled by one FA cation frozen in the wrong direction. At 300 K the cations turn and m06 behaves like the others.
+- **0 K against 300 K:** paired difference -4.1 (-54.5 to 46.3); without m06 -22.7 (-52.2 to 6.8). Neither excludes 0: do not say that heat weakens it.
+- **Temperature, settled:** the low readings of round 1 were a reading error. In 16 continued runs the mid-step temperature is 300 K for H, 301 K for C and N
+  and 294 +- 5 K for I, Pb and Sr, while the full-step reading of the same runs is 275 and 273 K for the light atoms (temp_test.py; theory in PRESPEC2.md).
+  The 1.5 fs run planned for this was too short to decide it (H 263 K); its near-far gap, 147 meV, is close to the 154 meV of the 3 fs run.
+- **Vacancy:** it stayed on its site in every run.
+- **DFT:** 8 frames of m02, m12, m16 and m26 (next section). The 4 new hosts have no DFT at 300 K.
+- **Limits:** 3.5 ps per vacancy run and 2 ps per Sr run, fixed cell, one vacancy position per host, neutral ORB model without explicit charge.
+
+---
+
+# Round 1 (4 hosts), kept as reported on 25 December. The estimate and the temperature remarks are superseded by round 2.
 
 **Verdict by the rule fixed beforehand: the repulsion survives, but the margin over the 52 meV line is small.**
 

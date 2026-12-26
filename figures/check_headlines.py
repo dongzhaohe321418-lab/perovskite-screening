@@ -69,7 +69,11 @@ check('interstitial Na and the vacancy (DFT)', [a[h]['near_minus_far'] for h in 
 r = json.load(open(f'{ST}/07-m30-relaxation/fixed_readout.json')); check('fifth host m30, Na and Bi (DFT)', [r[e]['near_minus_far_meV'] for e in ('Na', 'Bi')], (-123, 222))
 
 rows = table(f'{ST}/04-sr-at-300K/sr300_by_host.csv')
-check('Sr at 300 K, mean and 95 % (potential)', interval([float(r['orb_300K_meV']) for r in rows]), (109, 57, 162))
+check('Sr at 300 K, first round, 4 hosts, superseded (potential)', interval([float(r['orb_300K_meV']) for r in rows]), (109, 57, 162))
+R2 = json.load(open(f'{ST}/04-sr-at-300K/run/round2_table.json')); assert len(R2) == 8; T = {k: interval([r[k] for r in R2.values()]) for k in ('D', 'bennett', 'second')}; new = [h for h in R2 if h not in hosts]
+check('Sr at 300 K, 8 hosts, mean and 95 % (potential)', T['D'], (127, 110, 143)); check('the same, 4 new hosts', interval([R2[h]['D'] for h in new]), (133, 99, 166)); check('the same, without m06', interval([r['D'] for h, r in R2.items() if h != 'm06']), (124, 106, 141))
+check('two other methods, means', (T['second'][0], T['bennett'][0]), (113, 141)); assert min(t[1] for t in T.values()) > 51.7
+check('300 K minus 0 K, 8 hosts', interval([r['D'] - r['static'] for r in R2.values()]), (-4, -54, 46))
 check('Sr at 0 K, mean (potential)', np.mean([float(r['orb_0K_meV']) for r in rows]), 142)
 
 rows = table(f'{ST}/05-dopant-coverage/blocking_limit.csv')
@@ -104,12 +108,12 @@ n = {}
 for el in ('Na', 'Sr', 'Bi'):
     m, lo, hi = interval([float(r['first_minus_far_meV']) for r in table('fig1_data.csv') if r['substituent'] == el and r['host'] in hosts]); n[el] = [round(abs(v)) for v in (m, lo, hi)]
 c, s = interval(squeeze), interval(stretch); old = [table(f'{ST}/02-true-saddles/true_saddle_dft.csv')[i] for i in range(4)]
-tru, top = ([round(float(r[k])) for r in old] for k in ('KRA_true_saddle_meV', 'KRA_old_top_meV')); a300 = [round(v) for v in interval([float(r['orb_300K_meV']) for r in rows])]
+tru, top = ([round(float(r[k])) for r in old] for k in ('KRA_true_saddle_meV', 'KRA_old_top_meV')); a300 = [round(v) for v in T['D']]
 n300 = [float(x) for x in re.search(r'mean DFT (\S+) ORB (\S+)', open(f'{ST}/04-sr-at-300K/dft-check/dft_result.txt').read()).groups()]
 raw = [json.load(open(f'{ST}/01-two-na-pairs/pair_readings.json'))[h]['Na']['excess'] for h in hosts]
 quotes = {'../README.md': [f"attracts it by {n['Na'][0]} meV [95 % interval {n['Na'][2]} to {n['Na'][1]}]", f"repels it by {n['Bi'][0]} meV [{n['Bi'][1]} to {n['Bi'][2]}]", f"by {n['Sr'][0]} meV [{n['Sr'][1]} to {n['Sr'][2]}]",
                            f"adds {-max(raw):.0f} to {-min(raw):.0f} meV of binding", f'are {min(tru)} to {max(tru)} meV', f'values of {min(top)} to {max(top)} meV',
-                           f'+{c[0]:.0f} meV [{c[1]:.0f}, {c[2]:.0f}]', f'−{-s[0]:.0f} meV [−{-s[1]:.0f}, −{-s[2]:.0f}]', f"by only {slow['B site', False, .01]:.0f} % at 1 % dopant", f'supply {min(shares):.0f} to {max(shares):.0f} % of the charge', f'below {np.ceil(10 * max(few)) / 10:.1f} % in 33 of 36 cases', f'{n300[0]} meV in DFT against {n300[1]} meV'],
+                           f'+{c[0]:.0f} meV [{c[1]:.0f}, {c[2]:.0f}]', f'−{-s[0]:.0f} meV [−{-s[1]:.0f}, −{-s[2]:.0f}]', f"by only {slow['B site', False, .01]:.0f} % at 1 % dopant", f'supply {min(shares):.0f} to {max(shares):.0f} % of the charge', f'below {np.ceil(10 * max(few)) / 10:.1f} % in 33 of 36 cases', f'{n300[0]} meV in DFT against {n300[1]} meV', f'+{a300[0]} meV [{a300[1]}, {a300[2]}]'],
           'README.md': [f"Na −{n['Na'][0]} [−{n['Na'][1]}, −{n['Na'][2]}]", f"Sr +{n['Sr'][0]} [{n['Sr'][1]}, {n['Sr'][2]}]", f"+{n['Bi'][0]} [{n['Bi'][1]}, {n['Bi'][2]}]", 'they are {}, {}, {} and {} meV'.format(*tru), '({}, {}, {}, {} meV)'.format(*top),
                         f'+{c[0]:.0f} meV [{c[1]:.0f}, {c[2]:.0f}]', f'−{-s[0]:.0f} meV [−{-s[1]:.0f}, −{-s[2]:.0f}]', f'+{a300[0]} meV [{a300[1]}, {a300[2]}]']}
 for name, phrases in quotes.items():

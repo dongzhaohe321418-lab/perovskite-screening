@@ -147,16 +147,17 @@ def fig4():
 
 def fig5():
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.5), layout='constrained', width_ratios=(1.35, 1))
-    R = table(f'{ST}/04-sr-at-300K/sr300_by_host.csv')
-    for x, k in enumerate(('orb_0K_meV', 'orb_300K_meV')):
-        v = [float(r[k]) for r in R]; m, e = interval(v)
-        a.errorbar(x + .2, m, e, fmt='s', color=(DARK, ORANGE)[x], ms=7, lw=2, capsize=5); a.text(x + .2, m + e + 3, f'{m:.0f}', ha='center')
-    for r in R:
-        y = [float(r['orb_0K_meV']), float(r['orb_300K_meV'])]; a.plot([0, 1], y, '-', color='#BBBBBB', lw=1, zorder=0)
-        for x in (0, 1): a.plot(x, y[x], HMARK[r['host']], color=GREY, mfc='white', mew=1.2, ms=5.5, label=r['host'] if x == 0 else None)
-    a.axhline(51.7, color=BLUE, lw=1, ls='--'); a.text(-.32, 48, 'pass line set beforehand (2$k_BT$)', color=BLUE, fontsize=8, va='top')
-    a.axhline(0, color='k', lw=.8); a.set_xticks([0, 1], ['0 K', '300 K']); a.set_xlim(-.35, 1.5); a.set_ylim(-8, 225); a.legend(ncols=4, loc='upper center', columnspacing=1, handletextpad=.2)
-    a.set_xlabel('Bars: mean and 95 % interval, 4 hosts'); a.set_ylabel('Repulsion between Sr and vacancy (meV)'); a.set_title('Sr still repels the vacancy at 300 K\n(runs with the potential)')
+    R = json.load(open(f'{ST}/04-sr-at-300K/run/round2_table.json')); hosts = sorted(R); shape = {**HMARK, **dict(zip([h for h in hosts if h not in HMARK], ('v', 'P', 'X', '*')))}; assert len(hosts) == 8
+    for x, k in enumerate(('static', 'D')):
+        m, e = interval([R[h][k] for h in hosts])
+        a.errorbar(x + (.22 if x else -.22), m, e, fmt='s', color=(DARK, ORANGE)[x], ms=7, lw=2, capsize=5); a.text(x + (.29 if x else -.29), m, f'{m:.0f}', ha='left' if x else 'right', va='center')
+    for h in hosts:
+        y = [R[h]['static'], R[h]['D']]; a.plot([0, 1], y, '-', color='#BBBBBB', lw=1, zorder=0)
+        for x in (0, 1): a.plot(x, y[x], shape[h], color=GREY, mfc='white', mew=1.2, ms=5.5, label=h if x == 0 else None)
+    a.annotate('m06: one FA ion\nturned wrongly', (.04, R['m06']['static']), (.2, 24), fontsize=8, color=GREY, va='center', arrowprops=dict(arrowstyle='-', color=GREY, lw=.8))
+    a.axhline(51.7, color=BLUE, lw=1, ls='--'); a.text(1.55, 48, 'pass line set\nbeforehand (2$k_BT$)', color=BLUE, fontsize=8, va='top', ha='right')
+    a.axhline(0, color='k', lw=.8); a.set_xticks([0, 1], ['0 K', '300 K']); a.set_xlim(-.55, 1.6); a.set_ylim(-14, 245); a.legend(ncols=4, loc='upper center', columnspacing=1, handletextpad=.2)
+    a.set_xlabel('Bars: mean and 95 % interval, 8 hosts'); a.set_ylabel('Repulsion between Sr and vacancy (meV)'); a.set_title('Sr still repels the vacancy at 300 K\n(runs with the potential)')
     P = [(h, float(x), float(y)) for h, x, y in re.findall(r'thermal_(m\d\d)_f\d+ near-far DFT (\S+) ORB (\S+)', open(f'{ST}/04-sr-at-300K/dft-check/dft_result.txt').read())]; assert len(P) == 8
     b.plot([-50, 320], [-50, 320], color='#BBBBBB', lw=1, zorder=0); b.text(312, -15, 'grey line: equal', fontsize=8, color=GREY, ha='right', va='top')
     for h, x, y in P: b.plot(x, y, HMARK[h], color=BLUE, mfc='white', mew=1.4, ms=6)

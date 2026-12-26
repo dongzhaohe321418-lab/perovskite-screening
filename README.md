@@ -68,17 +68,20 @@ A dopant that fully closes the six iodide sites around it slows vacancies by onl
 
 ![Blocking](figures/fig6_blocking_limit.png)
 
-### 7. Sr still repels the vacancy at 300 K (potential, energies checked by DFT)
+### 7. Sr still repels the vacancy at 300 K (potential, energies partly checked by DFT)
 
-+109 meV [57, 162]. The runs use the potential; DFT on eight snapshots agrees (115.5 meV in DFT against 120.5 meV), but does not test whether the runs are long enough.
++127 meV [110, 143] over eight hosts. Three ways of computing it give 113, 127 and 141 meV, so the method adds about ±15 meV. The runs use the potential. DFT on eight snapshots from four of the hosts agrees (115.5 meV in DFT against 120.5 meV), but does not test whether the runs are long enough.
+Whether heat weakens the repulsion is not resolved.
 
-Two more graphs, on Sr at 300 K and on the GA and Sr additives, are in [`figures/`](figures/), with captions, data sources and limits.
+![Sr at 300 K](figures/fig5_sr_300K.png)
+
+One more graph, on the GA and Sr additives, is in [`figures/`](figures/), with captions, data sources and limits.
 
 ## What is not known yet
 
 - Which site Sr occupies (DFT under way).
 - How Na behaves in a real film, away from equilibrium, and how much of it dissolves.
-- How strong the Sr repulsion is at 300 K; longer runs in eight hosts are under way.
+- Whether heat weakens the Sr repulsion: the change from 0 K to 300 K is smaller than its uncertainty.
 - Whether the Bi energies survive relaxation in DFT (queued). For Na this was cancelled, because only half of it sits on the Pb site. For Sr, one near site in one host kept its repulsion.
 - How strain, La or Y change the number of vacancies (DFT under way).
 - Whether any of this holds in a real film, with grain boundaries and surfaces.
@@ -117,7 +120,7 @@ python results/objective2/studies-2026-12/01-two-na-pairs/check_pairs.py # Na pa
 python results/objective2/defect-transport-2026-12/figures-2026-12-25/check_numbers.py   # detailed figures, from raw DFT outputs
 python scripts/20_test_checks.py       # Regression suite (54 groups); run from this folder
 python results/objective2/studies-2026-12/05-dopant-coverage/blocking_limit.py           # rebuilds the lattice-model table
-python results/objective2/studies-2026-12/04-sr-at-300K/analyse.py results/objective2/studies-2026-12/04-sr-at-300K/run   # 300 K values from the runs (needs ase)
+python results/objective2/studies-2026-12/04-sr-at-300K/analyse2.py results/objective2/studies-2026-12/04-sr-at-300K/run   # 300 K values from the runs (needs ase)
 ```
 
 Not recomputed by any script here: the energies of the potential itself, which need its model file.

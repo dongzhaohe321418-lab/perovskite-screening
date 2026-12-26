@@ -15,7 +15,7 @@ Intervals are 95 % t intervals over hosts. With four hosts they are wide and ass
 | 2b | site model on DFT energies | – | [`na_threshold_model.py`](../results/objective2/defect-transport-2026-12/figures-2026-12-25/na_threshold_model.py) |
 | 3 | DFT (filled), potential (open, orange) | 4 hops in 3 hosts | [`true_saddle_dft.csv`](../results/objective2/studies-2026-12/02-true-saddles/true_saddle_dft.csv), [`true_saddle_orb.csv`](../results/objective2/studies-2026-12/02-true-saddles/true_saddle_orb.csv) |
 | 4 | DFT; dashed line: potential | the same 4 hops | [`strain_dft.csv`](../results/objective2/studies-2026-12/03-barrier-vs-strain/strain_dft.csv) |
-| 5a | potential only | 4 hosts | [`sr300_by_host.csv`](../results/objective2/studies-2026-12/04-sr-at-300K/sr300_by_host.csv) |
+| 5a | potential only | 8 hosts | [`round2_table.json`](../results/objective2/studies-2026-12/04-sr-at-300K/run/round2_table.json) |
 | 5b | DFT and potential | 8 snapshots, 2 in each of 4 hosts | [`dft_result.txt`](../results/objective2/studies-2026-12/04-sr-at-300K/dft-check/dft_result.txt) |
 | 6 | lattice model | 4 dopant arrangements per point | [`blocking_limit.csv`](../results/objective2/studies-2026-12/05-dopant-coverage/blocking_limit.csv) |
 | 7 | potential and DFT | 9 to 12 hosts | [`WP2B_RESULT.md`](../results/objective2/dopant_shell/WP2B_RESULT.md) section 3, [`CORPUS108_RESULT.md`](../results/objective2/paired_pilot/CORPUS108_RESULT.md) |
@@ -61,8 +61,8 @@ one host, and cover only the spread between hops. *Limits:* no temperature; a fi
 
 ![Figure 5](fig5_sr_300K.png)
 
-(a) +109 meV [57, 162] at 300 K against +142 meV at 0 K in the same potential. The pass line, 52 meV, was fixed beforehand. With the two-way value for m16, which the rule asks for, the mean is +113 [64, 163]. *Limits:* runs of 3.5 ps with the potential; three of four hosts ran slightly too cool for the rule, and in two of four the halves of the run differ by more than the 40 meV allowed; the data do not show that heat weakens
-the repulsion. (b) Energy with Sr near minus Sr far from the vacancy, in the same snapshot, in DFT and in the potential: mean 115.5 and 120.5 meV, typical error (RMS) 18 meV; both limits fixed beforehand (25 and 40 meV) are met. This checks the energies, not the length of the runs. Markers as in (a).
+(a) +127 meV [110, 143] at 300 K over eight hosts. The pass line, 52 meV, was fixed beforehand. The four hosts not used before give +133 [99, 166] alone. Two other ways of computing it give 113 and 141 meV, so the method adds about ±15 meV. In m06 at 0 K one FA ion was frozen the wrong way; at 300 K the FA ions turn. The change
+from 0 K to 300 K is −4 meV [−54, +46], so it is not shown that heat weakens the repulsion. This replaces the first round in four hosts, +109 [57, 162]. *Limits:* runs of 2 to 3.5 ps with the potential, fixed cell, one vacancy position per host. (b) Energy with Sr near minus Sr far from the vacancy, in the same snapshot, in DFT and in the potential: mean 115.5 and 120.5 meV, typical error (RMS) 18 meV; both limits fixed beforehand (25 and 40 meV) are met. This checks the energies, not the length of the runs. Markers as in (a); the four new hosts have no DFT at 300 K.
 
 ## Figure 6. Blocking the neighbours of a dopant hardly slows vacancies at low doping
 

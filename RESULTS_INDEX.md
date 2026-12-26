@@ -19,7 +19,7 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 | Q8 | Fine-tuned MACE cannot replace DFT here | method |
 | Q9 | ORB v3 comes closest to DFT among 14 untrained potentials | method |
 | Q10 | 1 % compression raises the barrier by 40 meV | DFT |
-| Q11 | Sr still repels the vacancy at 300 K | potential; energies checked by DFT |
+| Q11 | Sr still repels the vacancy at 300 K | potential; energies checked by DFT in 4 of 8 hosts |
 | Q12 | A dopant that only blocks its neighbours hardly slows vacancies at 1 % | lattice model |
 | Q13 | With dispersion, about half of the Na sits on the Pb site and half between the sites; it balances itself and creates few vacancies. Without dispersion: 51 to 99 % on Pb | DFT, four methods |
 
@@ -267,13 +267,13 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 
 ## Q11. Does Sr still repel the vacancy at 300 K?
 
-- **Current conclusion (runs with the potential, energies checked by DFT):** yes, +109 meV, 95 % CI [57, 162], four hosts; with the two-way value for m16, which the rule asks for, +113 [64, 163]; the line fixed beforehand was 52 meV. At 0 K the same potential gives
-  +142 meV. It is not shown that heat weakens the repulsion.
-- **Scope:** ORB v3, 3.5 ps per run, one vacancy position per host. Checks missed: three of four hosts the temperature rule, two of four (m16, m26) the 40 meV rule between the halves of a run, one of two the 30 meV rule between methods.
-- **Authoritative:** `results/objective2/studies-2026-12/04-sr-at-300K/RESULT.md`
-- **Raw data:** `results/objective2/studies-2026-12/04-sr-at-300K/run/` · DFT: `results/objective2/studies-2026-12/04-sr-at-300K/dft-check/outputs/`
-- **DFT check (2026-12-26):** passed. Sr near minus Sr far in eight snapshots: 115.5 meV in DFT, 120.5 in the potential; RMS error 18.2 meV (limits fixed beforehand: mean 25, RMS 40). It tests the energies, not the length of the runs.
-- **Next:** longer runs in eight hosts, under way.
+- **Current conclusion (runs with the potential, energies partly checked by DFT):** yes, +127 meV, 95 % CI [110, 143], eight hosts; the line fixed beforehand was 52 meV. The four new hosts alone: +133 [99, 166]. Without m06: +124 [106, 141].
+- **Method spread:** three estimates give 113, 127 and 141 meV, so about ±15 meV beside the interval. The primary one was chosen after the first round but before the new runs. All three pass the line.
+- **0 K against 300 K:** −4 meV [−54, +46]. It is not shown that heat weakens the repulsion.
+- **Superseded (kept as a record):** the first round in four hosts, +109 [57, 162], or +113 [64, 163] with the two-way value for m16; and its remark that the runs were too cool. The low temperatures were a reading error of light atoms at a 3 fs step (`temp_test.py`).
+- **Scope:** ORB v3, 3.5 ps per vacancy run and 2 ps per Sr run, fixed cell, one vacancy position per host.
+- **DFT check (2026-12-26):** passed. Sr near minus Sr far in eight snapshots: 115.5 meV in DFT, 120.5 in the potential; RMS error 18.2 meV (limits fixed beforehand: mean 25, RMS 40). It tests the energies, not the length of the runs. The four new hosts have no DFT at 300 K.
+- **Next:** none scheduled.
 
 ## Q12. How much can a dopant slow vacancies by blocking its neighbours?
 
