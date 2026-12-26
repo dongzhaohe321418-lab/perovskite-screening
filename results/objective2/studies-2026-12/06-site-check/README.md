@@ -25,7 +25,7 @@
 **How far to trust it.**
 - The result rests on dispersion. Without it, PBE puts most of the Na on Pb in m02 and m12. Three ways of adding it agree; one of them (D4) lets the coefficients follow the charge of the ion.
 - A share of 50 % is what charge balance gives, not a preference for the Pb site.
-- **m02 is the least certain host for the number of vacancies.** With D4 up to 0.12 per Na form there, about 21 % of the charge of Na on Pb, which is above the limit of study [01](../01-two-na-pairs/) at which Na does harm. In the literal reading described below D3 gives up to 0.06, and up to 0.28 if Na on Pb is favoured by a further 0.15 eV.
+- **m02 is the least certain host for the number of vacancies.** With D4 up to 0.12 per Na form there, about 21 % of the charge of Na on Pb, above the limit at which Na does harm (about 2 to 4 % for the 0.56 % Na then on Pb; [figure 2b](../../../../figures/README.md) shows it for 1 %). In the literal reading described below D3 gives up to 0.06, and up to 0.28 if Na on Pb is favoured by a further 0.15 eV.
 - **A prediction failed.** Better geometries were expected to favour interstitial Na by a further 0.23 to 0.34 eV. In DFT its energy rose, by 65 meV (m02) and 27 meV (m26), because the step was too long. The tables use an interpolation between the two DFT points instead.
   This departs from the rules. Read literally, they give PBE shares of 100 / 100 / 99 % (m02) and 93 / 85 / 71 % (m26), and with D3 53 / 51 / 50 % in m02 and 50 % elsewhere, so the split with dispersion is nearly the same.
 - m12 and m16 have no second DFT set; they use the mean of m02 and m26.

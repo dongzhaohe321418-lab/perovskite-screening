@@ -34,7 +34,7 @@ charged element, In (+1), did not fit the trend and was set aside after its valu
 
 A Na pair adds 79 to 225 meV of binding, depending on the host. But Na on Pb is negatively charged, and vacancies may supply the balancing charge. If they supply more than about 1 to 5 % of it, 1 % Na leaves more mobile
 vacancies than there were without it (native content 10⁻⁵ to 5 × 10⁻⁵ per formula unit; 16 to 41 % at the ion contents of aged devices). **Real Na probably stays below this limit,** because it mostly balances
-its own charge (result 3): with dispersion the vacancies supply below 0.8 % in 33 of 36 cases. The exception is host m02 with one of three dispersion methods, at 1 to 21 %. Without dispersion they supply 6 to 99 % of the charge, above the limit in every case.
+its own charge (result 3): with dispersion the vacancies supply below 0.8 % in 33 of 36 cases. The exception is host m02 with one of three dispersion methods, at 1 to 21 %; there the limit is about 2 to 4 %, lower than for 1 % Na, because only half of the Na is on Pb. Without dispersion they supply 6 to 99 % of the charge, above the limit in every case.
 
 ![Two Na and the threshold](figures/fig2_two_na.png)
 

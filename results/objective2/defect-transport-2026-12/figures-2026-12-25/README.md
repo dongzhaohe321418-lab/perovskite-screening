@@ -108,7 +108,7 @@ of its charge is compensated by something other than iodide vacancies. How stron
 a factor of 10⁴ or more in three hosts, about 10 in m26.
 
 **Where real Na lies.** In study 06, with dispersion, the vacancies meet below 0.8 % of the charge of Na on Pb in 33 of 36 combinations of method, host and PbI₂ content. In m02 with D4 it is 21, 5.7 and 1.4 %, above the threshold in the first two. Without dispersion it is 6 to 99 %, above the
-threshold in all twelve (native contents 10⁻⁵ and 5 × 10⁻⁵). The comparison joins a 400 K and a 300 K model and leaves interstitial Na out of the second one. This figure is therefore a condition, not a result about real films.
+threshold in all twelve (native contents 10⁻⁵ and 5 × 10⁻⁵). The threshold is taken at the Na content that is actually on Pb: for the 0.5 to 0.6 % in m02 it is 2 % (native 10⁻⁵) and 4 % (5 × 10⁻⁵), not the 3.3 and 4.6 % that hold for 1 % on Pb. The comparison joins a 400 K and a 300 K model and leaves interstitial Na out of the second one. This figure is therefore a condition, not a result about real films.
 
 **What it assumes.** Na sits on the Pb site. [Study 06](../../studies-2026-12/06-site-check/) finds part of the Na between the lattice sites, with the opposite charge, so
 "one vacancy per Na" is not a general rule and the plotted share is a condition, not a prediction. The two lower native contents are assumed, not computed, and the threshold

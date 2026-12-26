@@ -90,11 +90,12 @@ above = {}
 for r in site:
     if r['mu_PbI2_eV'] not in (-.2, -.1, 0.): continue
     p = r['share_on_Pb_pct'] / 100; share = 100 * r['vacancies_per_Na'] / p; limits = [M.threshold(v, *E[r['host']], c=p * r['Na_in_model_pct'] / 100) for v in (1e-5, 5e-5)]
-    above[r['method'], r['host'], r['mu_PbI2_eV']] = [share > x for x in limits]; r['charge'] = share
+    above[r['method'], r['host'], r['mu_PbI2_eV']] = [share > x for x in limits]; r['charge'], r['limits'] = share, limits
 shares = [r['charge'] for r in pbe if 'charge' in r]; few = [r['charge'] for r in other if 'charge' in r]; d4 = [r['charge'] for r in disp if r not in other and 'charge' in r]
 check('charge of Na on Pb met by vacancies in %, lowest and highest (PBE)', [min(shares), max(shares)], (6, 99), .6); assert len(shares) == 12 and all(all(v) for k, v in above.items() if k[0] == 'PBE')
 print('ok  PBE: above the threshold in 12 of 12 cases'); count += 1
 assert len(few) == 33 and max(few) < .8 and len(d4) == 3; check('the same in host m02 with D4', d4, (21, 5.7, 1.4), .06)
+m02 = [r['limits'] for r in disp if r not in other and r['mu_PbI2_eV'] in (-.2, -.1)]; check('its thresholds, for the Na that is on Pb (native 1e-5, 5e-5 at -0.2 eV; the same at -0.1 eV)', sum(m02, []), (2.1, 3.8, 2.0, 3.6), .06)
 over = [k for k, v in above.items() if k[0] != 'PBE' and any(v)]; assert over == [('PBE+D4', 'm02', -.2), ('PBE+D4', 'm02', -.1)] and all(all(above[k]) for k in over), over
 print(f'ok  with dispersion: at most {max(few):.1f} % and below the threshold in 34 of 36 cases; above it only in m02 with D4, at -0.2 and -0.1 eV'); count += 1
 

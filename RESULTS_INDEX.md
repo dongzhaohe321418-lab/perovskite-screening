@@ -221,7 +221,7 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 
   With every energy taken from one host the ranges are 0.6 to 3.7 % and 2.0 to 6.4 % for the first two rows.
 - **Where real Na lies (2026-12-26):** from Q13, with dispersion vacancies supply below 0.8 % of the charge of Na on Pb in 33 of 36 combinations of method, host and PbI₂ content. In m02 with D4 it is 21, 5.7 and 1.4 %; the first two are above the threshold (native contents
-  10⁻⁵ and 5 × 10⁻⁵). Without dispersion it is 6 to 99 %, above the threshold in all twelve. So Na probably adds few mobile vacancies, but this rests on dispersion. The comparison joins a 400 K and a 300 K model and leaves out interstitial Na: a consistency
+  10⁻⁵ and 5 × 10⁻⁵). Without dispersion it is 6 to 99 %, above the threshold in all twelve. The threshold is taken at the Na content that is actually on Pb: for the 0.5 to 0.6 % in m02 it is 2 % (native 10⁻⁵) and 4 % (5 × 10⁻⁵), not the 3.3 and 4.6 % that hold for 1 % on Pb. So Na probably adds few mobile vacancies, but this rests on dispersion. The comparison joins a 400 K and a 300 K model and leaves out interstitial Na: a consistency
   check, not a prediction. Script: `figures/check_headlines.py`.
 - **Two Na (DFT, 2026-12-25):** a vacancy between two Na is bound 225, 213, 206 and 79 meV more strongly than by two single Na (m02, m12, m16, m26). The
   sign repeats in all hosts; the 95 % interval over the three new ones (−353 to +21 meV) includes zero because m26 is much weaker. Why is not known.
