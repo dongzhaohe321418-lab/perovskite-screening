@@ -67,6 +67,9 @@ Bi: the mean shift is +7 meV [−15, +29] at about 7 Å and +5 meV [−58, +68] 
 
 1 % compression in all directions: +40 meV [37, 42]. 1 % stretch: −45 meV [−52, −38]. The same trend in all four hops. With dispersion: +37 and −42 meV. A film squeezed only in its plane gains less, about 15 to 18 meV per 1 %; this part uses the elastic response of the potential, not DFT.
 
+Compression also changes how much a vacancy costs, but this is **not settled** by the rules fixed beforehand. Per vacancy and 1 % compression, a vacancy formed together with an interstitial costs 40 to 73 meV more. If FAI leaves the crystal, the change is −12 to +31 meV, depending on dispersion.
+In no case does it cancel the gain in the barrier (two hosts, DFT).
+
 ![Strain](figures/fig4_strain.png)
 
 ### 6. Blocking neighbouring sites is not enough (lattice model)
@@ -82,6 +85,13 @@ Whether heat weakens the repulsion is not resolved.
 
 ![Sr at 300 K](figures/fig5_sr_300K.png)
 
+### 8. A little La or Y lowers the number of vacancies only slightly (DFT energies in a defect model)
+
+La³⁺ or Y³⁺ on the Pb site should push out positively charged iodide vacancies. But Pb vacancies take up nearly all the extra charge. At 0.1 % La the number of iodide vacancies falls 4.5 times at best, and 1.3 times if the film starts with many. With dispersion much less dissolves and the gain is smaller:
+1.1 to 1.6 times in the middle of the PbI₂ range. The goal fixed beforehand was ten times; by those rules the verdict is "depends on dispersion".
+
+![La and Y](figures/fig10_la_y.png)
+
 One more graph, on the GA and Sr additives, is in [`figures/`](figures/), with captions, data sources and limits.
 
 ## What is not known yet
@@ -91,10 +101,10 @@ One more graph, on the GA and Sr additives, is in [`figures/`](figures/), with c
 - How Na behaves in a real film, away from equilibrium, and how much of it dissolves.
 - Whether heat weakens the Sr repulsion: the change from 0 K to 300 K is smaller than its uncertainty.
 - Whether the Bi energies survive relaxation in DFT (queued). For Na this was cancelled, because only half of it sits on the Pb site. For Sr, one near site in one host kept its repulsion.
-- How strain, La or Y change the number of vacancies (DFT under way).
+- How strain changes the number of vacancies in a film: it depends on how they form, and a film held only in its plane has not been calculated.
 - Whether any of this holds in a real film, with grain boundaries and surfaces.
 
-Status of each calculation: [table of the nine current studies](results/objective2/studies-2026-12/).
+Status of each calculation: [table of the ten current studies](results/objective2/studies-2026-12/).
 
 ## Where to look
 
@@ -102,7 +112,7 @@ Status of each calculation: [table of the nine current studies](results/objectiv
 |---|---|
 | **Every current conclusion**, one entry per question | [`RESULTS_INDEX.md`](RESULTS_INDEX.md) |
 | The graphs, their data and the script | [`figures/`](figures/) |
-| The nine current studies (December 2026) | [`results/objective2/studies-2026-12/`](results/objective2/studies-2026-12/) |
+| The ten current studies (December 2026) | [`results/objective2/studies-2026-12/`](results/objective2/studies-2026-12/) |
 | Dopant–vacancy data and raw DFT outputs | [`results/objective2/defect-transport-2026-12/`](results/objective2/defect-transport-2026-12/) |
 | Detailed figures of the dopant–vacancy work | [`figures-2026-12-25/`](results/objective2/defect-transport-2026-12/figures-2026-12-25/) |
 | The eight-host test, rules fixed beforehand (November 2026) | [`S2B_RESULT.md`](results/objective2/s2/S2B_RESULT.md) |
@@ -122,8 +132,8 @@ Needs Python with numpy, scipy and matplotlib; no DFT code.
 
 ```sh
 python figures/check_headlines.py      # recomputes the headline numbers and checks that this page quotes them
-python figures/make_figures.py         # redraws the nine graphs
-python results/objective2/studies-2026-12/check_dft.py                   # barriers, strain, 300 K check, sites of Na and Sr, from raw DFT outputs
+python figures/make_figures.py         # redraws the ten graphs
+python results/objective2/studies-2026-12/check_dft.py                   # barriers, strain, 300 K check, sites of Na and Sr, La and Y, from raw DFT outputs
 python results/objective2/studies-2026-12/01-two-na-pairs/check_pairs.py # Na pairs, from raw DFT outputs
 python results/objective2/defect-transport-2026-12/figures-2026-12-25/check_numbers.py   # detailed figures, from raw DFT outputs
 python scripts/20_test_checks.py       # Regression suite (54 groups); run from this folder
