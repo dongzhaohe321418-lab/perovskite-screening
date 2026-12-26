@@ -2,7 +2,7 @@
 """Draw the eight overview figures from data files in this repository. usage: python figures/make_figures.py
 Needs numpy, scipy and matplotlib. Every number is read from the files named in the code; the only typed values are the GA/Sr
 intervals of figure 7, copied from section 3 of results/objective2/dopant_shell/WP2B_RESULT.md."""
-import csv, importlib.util, json, os
+import csv, importlib.util, json, os, re
 import numpy as np
 from scipy import stats
 import matplotlib
@@ -104,28 +104,29 @@ def fig2():
 
 
 def fig3():
-    """DFT barriers and Sr shifts at true saddle points, from raw outputs by results/objective2/studies-2026-12/check_dft.py."""
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.7), layout='constrained', width_ratios=[1, 1.35])
+    """DFT barriers and the shifts by Sr and Bi at true saddle points, from raw outputs by results/objective2/studies-2026-12/check_dft.py."""
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.2, 3.9), layout='constrained', width_ratios=[1, 1.25, 1.25]); c.sharey(b)
     R = {r['hop']: r for r in table(f'{ST}/02-true-saddles/true_saddle_dft.csv')}
     for h in HOPS:
         y = [float(R[h][k]) for k in ('KRA_old_top_meV', 'KRA_true_saddle_meV')]
         a.plot([0, 1], y, '-', color=GREY, lw=1); a.plot(0, y[0], MARK[h], color=GREY, mfc='white', mew=1.3, ms=6); a.plot(1, y[1], MARK[h], color=BLUE, ms=6)
     a.set_xticks([0, 1], ['old top\n(superseded)', 'true\nsaddle']); a.set_xlim(-.4, 1.4); a.set_ylim(150, 440); a.grid(axis='y', color='#E6E6E6', lw=.6)
-    a.set_ylabel('Barrier without dopant (meV)'); a.set_title('The old barriers were too high (DFT)'); a.set_xlabel('Where the barrier is read')
-    P = {(r['hop'], r['position']): float(r['dKRA_matched_meV']) for r in table(f'{ST}/02-true-saddles/true_saddle_orb.csv') if r['dopant'] == 'Sr'}
-    for x, (k, p) in enumerate((('Sr_shift_second_shell_meV', 'S2'), ('Sr_shift_far_meV', 'F'))):
-        v = [float(R[h][k]) for h in HOPS]; m, e = interval(v)
-        for i, h in enumerate(HOPS):
-            b.plot(x + (i - 1.5) * .11 - .1, v[i], MARK[h], color=BLUE, ms=6); b.plot(x + (i - 1.5) * .11 - .06, P[h, p], MARK[h], color=ORANGE, mfc='none', ms=4.5)
-        b.errorbar(x + .25, m, e, fmt='_', color=DARK, ms=12, mew=2.2, lw=2, capsize=4)
-    b.axhspan(-25.9, 25.9, color='#EEEEEE', lw=0); b.axhline(0, color='k', lw=.8); b.set_ylim(-32, 32); b.set_xlim(-.5, 1.5)
-    b.set_xticks([0, 1], ['second shell\n(about 7 Å)', 'far\n(about 10 Å)']); b.set_xlabel('Position of Sr'); b.text(1.46, -24.5, 'grey: ±$k_BT$, 300 K', ha='right', fontsize=8)
-    b.set_ylabel('Change of the barrier by Sr (meV)'); b.set_title('Sr changes them by less than the thermal energy')
+    a.set_ylabel('Barrier without dopant (meV)'); a.set_title('Old barriers were\ntoo high (DFT)'); a.set_xlabel('Where the barrier is read')
+    P = {(r['dopant'], r['hop'], r['position']): float(r['dKRA_matched_meV']) for r in table(f'{ST}/02-true-saddles/true_saddle_orb.csv') if r['dopant'] != 'none'}
+    for ax, d, title in ((b, 'Sr', 'Sr: less than the\nthermal energy'), (c, 'Bi', 'Bi: no clear mean shift,\nlarge scatter')):
+        for x, (k, p) in enumerate((('second_shell', 'S2'), ('far', 'F'))):
+            v = [float(R[h][f'{d}_shift_{k}_meV']) for h in HOPS]; m, e = interval(v)
+            for i, h in enumerate(HOPS):
+                ax.plot(x + (i - 1.5) * .14 - .1, v[i], MARK[h], color=BLUE, ms=5.5); ax.plot(x + (i - 1.5) * .14 - .04, P[d, h, p], MARK[h], color=ORANGE, mfc='none', ms=4.5)
+            ax.errorbar(x + .32, m, e, fmt='_', color=DARK, ms=9, mew=2.2, lw=2, capsize=3)
+        ax.axhspan(-25.9, 25.9, color='#EEEEEE', lw=0); ax.axhline(0, color='k', lw=.8); ax.set_ylim(-75, 75); ax.set_xlim(-.5, 1.5)
+        ax.set_xticks([0, 1], ['2nd shell\n(about 7 Å)', 'far\n(about 10 Å)']); ax.set_xlabel(f'Position of {d}'); ax.set_title(title)
+    b.text(-.46, -37, 'grey: ±$k_BT$, 300 K', fontsize=8); b.set_ylabel('Change of the barrier (meV)'); c.tick_params(labelleft=False)
     L = [plt.Line2D([], [], marker=MARK[h], ls='', color=GREY, ms=5.5, label=f'hop {h}') for h in HOPS]
     L += [plt.Line2D([], [], marker='o', ls='', color=BLUE, ms=6, label='DFT'), plt.Line2D([], [], marker='o', ls='', color=ORANGE, mfc='none', ms=4.5, label='potential'),
           plt.Line2D([], [], marker='_', ls='', color=DARK, ms=12, mew=2.2, label='DFT mean, 95 %')]
     fig.legend(handles=L, loc='outside lower center', ncols=4)
-    letter(a, 'a', -.24); letter(b, 'b', -.15)
+    letter(a, 'a', -.33); letter(b, 'b', -.24); letter(c, 'c', -.06)
     return save(fig, 'fig3_sr_barriers.png')
 
 
@@ -146,17 +147,23 @@ def fig4():
 
 
 def fig5():
-    fig, a = plt.subplots(figsize=(4.8, 3.6), layout='constrained')
-    R = table(f'{ST}/04-sr-at-300K/sr300_by_host.csv')
-    for x, k in enumerate(('orb_0K_meV', 'orb_300K_meV')):
-        v = [float(r[k]) for r in R]; m, e = interval(v)
-        a.errorbar(x + .2, m, e, fmt='s', color=(DARK, ORANGE)[x], ms=7, lw=2, capsize=5); a.text(x + .2, m + e + 3, f'{m:.0f}', ha='center')
-    for r in R:
-        y = [float(r['orb_0K_meV']), float(r['orb_300K_meV'])]; a.plot([0, 1], y, '-', color='#BBBBBB', lw=1, zorder=0)
-        for x in (0, 1): a.plot(x, y[x], HMARK[r['host']], color=GREY, mfc='white', mew=1.2, ms=5.5, label=r['host'] if x == 0 else None)
-    a.axhline(51.7, color=BLUE, lw=1, ls='--'); a.text(-.32, 48, 'pass line set beforehand (2$k_BT$)', color=BLUE, fontsize=8, va='top')
-    a.axhline(0, color='k', lw=.8); a.set_xticks([0, 1], ['0 K', '300 K']); a.set_xlim(-.35, 1.5); a.set_ylim(-8, 225); a.legend(ncols=4, loc='upper center', columnspacing=1, handletextpad=.2)
-    a.set_xlabel('Temperature (bars: mean and 95 % interval, 4 hosts)'); a.set_ylabel('Repulsion between Sr and vacancy (meV)'); a.set_title('Sr still repels the vacancy at 300 K\n(potential only, DFT check queued)')
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.5), layout='constrained', width_ratios=(1.35, 1))
+    R = json.load(open(f'{ST}/04-sr-at-300K/run/round2_table.json')); hosts = sorted(R); shape = {**HMARK, **dict(zip([h for h in hosts if h not in HMARK], ('v', 'P', 'X', '*')))}; assert len(hosts) == 8
+    for x, k in enumerate(('static', 'D')):
+        m, e = interval([R[h][k] for h in hosts])
+        a.errorbar(x + (.22 if x else -.22), m, e, fmt='s', color=(DARK, ORANGE)[x], ms=7, lw=2, capsize=5); a.text(x + (.29 if x else -.29), m, f'{m:.0f}', ha='left' if x else 'right', va='center')
+    for h in hosts:
+        y = [R[h]['static'], R[h]['D']]; a.plot([0, 1], y, '-', color='#BBBBBB', lw=1, zorder=0)
+        for x in (0, 1): a.plot(x, y[x], shape[h], color=GREY, mfc='white', mew=1.2, ms=5.5, label=h if x == 0 else None)
+    a.annotate('m06: one FA ion\nturned wrongly', (.04, R['m06']['static']), (.2, 24), fontsize=8, color=GREY, va='center', arrowprops=dict(arrowstyle='-', color=GREY, lw=.8))
+    a.axhline(51.7, color=BLUE, lw=1, ls='--'); a.text(1.55, 48, 'pass line set\nbeforehand (2$k_BT$)', color=BLUE, fontsize=8, va='top', ha='right')
+    a.axhline(0, color='k', lw=.8); a.set_xticks([0, 1], ['0 K', '300 K']); a.set_xlim(-.55, 1.6); a.set_ylim(-14, 245); a.legend(ncols=4, loc='upper center', columnspacing=1, handletextpad=.2)
+    a.set_xlabel('Bars: mean and 95 % interval, 8 hosts'); a.set_ylabel('Repulsion between Sr and vacancy (meV)'); a.set_title('Sr still repels the vacancy at 300 K\n(runs with the potential)')
+    P = [(h, float(x), float(y)) for h, x, y in re.findall(r'thermal_(m\d\d)_f\d+ near-far DFT (\S+) ORB (\S+)', open(f'{ST}/04-sr-at-300K/dft-check/dft_result.txt').read())]; assert len(P) == 8
+    b.plot([-50, 320], [-50, 320], color='#BBBBBB', lw=1, zorder=0); b.text(312, -15, 'grey line: equal', fontsize=8, color=GREY, ha='right', va='top')
+    for h, x, y in P: b.plot(x, y, HMARK[h], color=BLUE, mfc='white', mew=1.4, ms=6)
+    b.set_xlim(-50, 320); b.set_ylim(-50, 320); b.set_aspect('equal'); b.set_xticks(range(0, 301, 100)); b.set_yticks(range(0, 301, 100))
+    b.set_xlabel('DFT (meV)'); b.set_ylabel('Potential (meV)'); b.set_title('DFT confirms the energies\nof 8 snapshots at 300 K'); letter(a, 'a', -.16); letter(b, 'b', -.24)
     return save(fig, 'fig5_sr_300K.png')
 
 
@@ -191,15 +198,16 @@ def fig8():
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.6), layout='constrained', width_ratios=[1.25, 1])
     S = table(f'{ST}/06-site-check/results/na_site_readings.csv'); C = dict(zip(HOSTS, (BLUE, GREEN, DARK, ORANGE)))
     for h in HOSTS:
-        for m in ('PBE', 'PBE+D3'):
-            r = [o for o in S if o['host'] == h and o['method'] == m]
-            if m == 'PBE': a.plot([float(o['mu_PbI2_eV']) for o in r], [float(o['share_on_Pb_pct']) for o in r], marker=HMARK[h], color=C[h], lw=1.8, ms=5, mfc='white', mew=1.3, label=h)
-    v = [float(o['share_on_Pb_pct']) for o in S if o['method'] == 'PBE+D3']; assert max(v) - min(v) < .2   # one line stands for the four hosts
-    a.plot([-.2, 0], [np.mean(v)] * 2, '--', color=GREY, lw=2.2); a.text(-.2, 47.5, 'with dispersion: 50 % in all four hosts,\nas charge balance alone gives', fontsize=8, color=GREY, va='top')
-    a.text(-.002, 98, 'without dispersion', fontsize=8, ha='right')
+        for m in ('PBE', 'PBE+D4'):
+            r = [o for o in S if (o['host'], o['method'], o['geometry']) == (h, m, 'best')]; x, y = ([float(o[k]) for o in r] for k in ('mu_PbI2_eV', 'share_on_Pb_pct'))
+            if m == 'PBE': a.plot(x, y, marker=HMARK[h], color=C[h], lw=1.2, ms=5, mfc='white', mew=1.3, label=h)
+            elif h == 'm02': a.plot(x, y, marker=HMARK[h], color=C[h], lw=2.2, ms=5)
+    v = [float(o['share_on_Pb_pct']) for o in S if o['geometry'] == 'best' and o['method'] != 'PBE' and (o['method'], o['host']) != ('PBE+D4', 'm02')]; assert max(v) - min(v) < .3   # one line stands for these eleven
+    a.plot([-.2, 0], [np.mean(v)] * 2, color=GREY, lw=3, zorder=3); a.text(-.2, 47.5, 'thick: with dispersion, three methods;\n50 % except m02 in one of them (D4, filled)', fontsize=8, color=GREY, va='top')
+    a.text(-.002, 98, 'open: without dispersion', fontsize=8, ha='right')
     a.set_xlim(-.215, .015); a.set_ylim(28, 104); a.set_xticks([-.2, -.15, -.1, -.05, 0], ['−0.20', '−0.15', '−0.10', '−0.05', '0']); a.legend(loc='lower left', ncols=4, columnspacing=1, handlelength=1.6)
     a.set_xlabel('PbI$_2$ chemical potential (eV); 0 = with solid PbI$_2$'); a.set_ylabel('Share of dissolved Na on the Pb site (%)')
-    a.set_title('Not settled: how much Na sits on the Pb site\ndepends on the DFT method')
+    a.set_title('With dispersion, half of the Na sits on\nthe Pb site and half between the sites')
     N = {r['host']: float(r['first_minus_far_meV']) for r in table(f'{DT}/figures-2026-12-25/fig1_data.csv') if r['substituent'] == 'Na'}
     I = json.load(open(f'{ST}/06-site-check/results/na_read1.json'))['assoc_meV']
     for x, h in enumerate(HOSTS):
@@ -212,7 +220,20 @@ def fig8():
     return save(fig, 'fig8_na_site.png')
 
 
-FIGS = [fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8]
+def fig9():
+    """Site of Sr against fixed acceptors: DFT energies in a defect model, results/objective2/studies-2026-12/06-site-check/sr/."""
+    fig, a = plt.subplots(figsize=(4.8, 3.5), layout='constrained'); R = json.load(open(f'{ST}/06-site-check/sr/results/sr_final.json')); K = ('0', '1e-05', '0.001', '0.01')
+    for pbe, c, m, lab in ((True, GREY, 'o', 'PBE without dispersion'), (False, BLUE, 's', 'with dispersion, three methods')):
+        v = [[100 * p[0] for r in R if (r['disp'] == 'PBE') == pbe for p in r['acceptor'][k]] for k in K]; x = np.arange(4) + (-.06 if pbe else .06)
+        lo, hi = [min(q) for q in v], [max(q) for q in v]
+        a.errorbar(x, [(p + q) / 2 for p, q in zip(lo, hi)], [(q - p) / 2 for p, q in zip(lo, hi)], fmt='none', color=c, lw=2.2, capsize=4); a.plot(x, lo, marker=m, color=c, ms=5.5, lw=1.2, mfc='white' if pbe else c, mew=1.3, label=lab)
+    a.set_xticks(range(4), ['none', '0.001 %', '0.1 %', '1 %']); a.set_xlim(-.4, 3.4); a.set_ylim(0, 106); a.grid(axis='y', color='#E6E6E6', lw=.6); a.set_axisbelow(True)
+    a.set_xlabel('Other dopants with charge −1, fixed in the film (per Pb)'); a.set_ylabel('Share of dissolved Sr on the Pb site (%)')
+    a.set_title('Sr sits on the Pb site, unless the film also\nholds about 1 % of fixed acceptors'); a.legend(loc='lower left', title='marks: lowest value; bars: range over\n4 hosts and PbI$_2$ content', title_fontsize=8, alignment='left', frameon=True, facecolor='white', edgecolor='none', framealpha=1)
+    return save(fig, 'fig9_sr_site.png')
+
+
+FIGS = [fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9]
 if __name__ == '__main__':
     for f in FIGS:
         f()

@@ -1,0 +1,58 @@
+[
+ {
+  "cell": "s9_m02_Sria",
+  "charge": 2,
+  "nat": 234,
+  "electrons": 1078,
+  "gain_pred_meV": -1378.5,
+  "min_heavy_A": 3.07,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.7,
+  "Sr_I_A": [
+   3.07,
+   3.27,
+   3.29,
+   3.3,
+   3.32,
+   5.44
+  ]
+ },
+ {
+  "cell": "s9_m02_Sria_host",
+  "charge": 0,
+  "nat": 233,
+  "electrons": 1070,
+  "gain_pred_meV": -65.8,
+  "min_heavy_A": 3.15,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.12
+ },
+ {
+  "cell": "s9_m12_Sria",
+  "charge": 2,
+  "nat": 234,
+  "electrons": 1078,
+  "gain_pred_meV": -590.4,
+  "min_heavy_A": 3.05,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.42,
+  "Sr_I_A": [
+   3.19,
+   3.21,
+   3.21,
+   3.22,
+   5.19,
+   5.32
+  ]
+ },
+ {
+  "cell": "s9_m12_Sria_host",
+  "charge": 0,
+  "nat": 233,
+  "electrons": 1070,
+  "gain_pred_meV": -63.3,
+  "min_heavy_A": 3.11,
+  "min_any_A": 1.02,
+  "max_dr_A": 0.12
+ }
+]

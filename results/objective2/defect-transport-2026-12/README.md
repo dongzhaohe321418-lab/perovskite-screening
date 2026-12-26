@@ -3,8 +3,8 @@
 > **Update, 25 December 2026.** The three figures were redrawn and corrected: [`figures-2026-12-25/`](figures-2026-12-25/). The main change
 > is Figure 3, which now uses the DFT energy of a vacancy between two Na and includes the vacancies that compensate the Na charge. The
 > fourth row of the table below describes the older model and is superseded. The studies that
-> followed, with their results and inputs, are in [`studies-2026-12/`](../studies-2026-12/). **Every Na result here is for Na on the Pb site.** How much
-> Na sits there is not settled (52 to 99 % in PBE, 50 % with dispersion); the rest is interstitial and repels the vacancy ([study 06](../studies-2026-12/06-site-check/)). **The migration barriers below are superseded** by DFT at true saddle
+> followed, with their results and inputs, are in [`studies-2026-12/`](../studies-2026-12/). **Every Na result here is for Na on the Pb site.** With dispersion
+> about half of the Na sits there (51 to 99 % in PBE alone); the rest is interstitial and repels the vacancy ([study 06](../studies-2026-12/06-site-check/)). **The migration barriers below are superseded** by DFT at true saddle
 > points ([study 02](../studies-2026-12/02-true-saddles/)). The text below is that of 3 December except where marked.
 
 Research snapshot, 3 December 2026. The calculations ask whether a Pb-site dopant changes where a positively charged iodide vacancy prefers to sit and how difficult it is for the vacancy to hop. Static association and migration use different energy references. The three figures show which comparison each calculation supports. [Figures of 3 December (three-page PDF)](main-figures/main_figures.pdf) · [Detailed captions and assumptions (中文)](main-figures/figure_notes.md)

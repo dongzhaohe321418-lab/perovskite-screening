@@ -15,8 +15,9 @@ DFT, in meV. The rule fixed beforehand ([`PRESPEC.md`](PRESPEC.md)) asked for at
 **What it means.** If only the barrier changed, 40 meV would make hops at 300 K about 5 times rarer.
 
 **Limits.**
-- The strain is equal in all three directions. A film squeezed only in its plane will change less; that has not been computed.
+- The strain is equal in all three directions. A film squeezed only in its plane gains less: about 18 meV per 1 % with the elastic response of the potential, 15 with a Poisson ratio of 0.3. This is an estimate, not DFT, averaged over the three crystal axes ([`in-plane/`](in-plane/)).
 - The intervals are over four hops, two of them in one host. They cover the spread between hops, not the error of PBE or of the saddle geometries.
+- With dispersion (D3(BJ), fixed geometry, [`d3_barrier_meV.json`](d3_barrier_meV.json)) the means are +37 and −42 meV.
 - 0 K. How strain changes the *number* of vacancies is a separate question and is not answered here.
 - m02p0 at −1 % and m01p0 at +1 % have an FA turned by 19 and 12 degrees. Without them the means are +40 and −47 meV.
 

@@ -1,6 +1,6 @@
 # 07. DFT relaxation of Na and Bi on Pb in host m30
 
-**Answer: not known yet for relaxed cells.** The four Bi relaxations are queued. The four Na relaxations are on hold until the site of Na is settled ([06](../06-site-check/)).
+**Answer: not known yet for relaxed cells.** The four Bi relaxations are queued. The four Na relaxations are cancelled: with dispersion only about half of the Na sits on the Pb site and few vacancies form, so they would describe a minority case ([06](../06-site-check/)). Their inputs are kept.
 
 **Already read: the same cells at fixed geometry (DFT).** A fifth host agrees with the four earlier ones.
 

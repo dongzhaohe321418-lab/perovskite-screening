@@ -29,7 +29,7 @@ def one(a):
 
 
 if __name__ == '__main__':
-    E = A.read(ROOTS); need = set(n for n in E if n.startswith('s7_'))
+    E = A.read(ROOTS); need = set(n for n in E if n.startswith(('s7_', 's8_')) or re.match(r's2_m(02|12|16|26)_Sr\d+o0_novac', n) or n.startswith('s9_'))
     for m in ('m02', 'm12', 'm16', 'm26'): need |= {'s2_%s_host' % m, 's2_%s_VX53' % m} | {'s2_%s_VX%d' % (m, j) for j in (90, 175, 222, 126, 138)} | {'s3_%s_NaPb%d' % (m, j) for j in (124, 136, 76, 172)}
     need |= {'s3_m02_V175', 's3_m02_Nai', 's3_m02_Ii49', 's3_m02_Ii175', 's3_m02_Ii222', 's2_m02_VB124', 's2_m02_VB136', 's3_m02_NaPb124_V127', 's3_m02_NaPb136_V127', 's3_m02_Nai_V127', 's3_m02_Nai_V175'}; need &= set(E)
     P = {}

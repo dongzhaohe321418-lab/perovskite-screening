@@ -1,0 +1,19 @@
+m02 {'D': 118.2, 'gap': 141.9, 'Lnear': 88.9, 'Lfar': 65.2, 'bennett': 136.5, 'second': 109.2, 'h1': 111.8, 'h2': 124.7, 'static': 160.9, 'T': 288.3, 'turn45': 16.0} empty-site census {((124, 135),)}
+m06 {'D': 149.0, 'gap': 152.0, 'Lnear': 51.2, 'Lfar': 48.2, 'bennett': 158.0, 'second': 121.0, 'h1': 162.8, 'h2': 135.3, 'static': 23.0, 'T': 285.2, 'turn45': 15.0} empty-site census {((124, 135),)}
+m12 {'D': 149.2, 'gap': 154.2, 'Lnear': 64.0, 'Lfar': 59.0, 'bennett': 126.1, 'second': 155.8, 'h1': 138.4, 'h2': 160.0, 'static': 118.7, 'T': 279.6, 'turn45': 10.0} empty-site census {((124, 135),)}
+m16 {'D': 108.1, 'gap': 142.9, 'Lnear': 75.9, 'Lfar': 41.1, 'bennett': 107.2, 'second': 90.7, 'h1': 115.8, 'h2': 100.4, 'static': 122.6, 'T': 294.0, 'turn45': 15.0} empty-site census {((124, 135),)}
+m22 {'D': 117.4, 'gap': 165.5, 'Lnear': 106.4, 'Lfar': 58.3, 'bennett': 145.3, 'second': 125.9, 'h1': 115.9, 'h2': 118.9, 'static': 159.7, 'T': 284.8, 'turn45': 18.0} empty-site census {((124, 135),)}
+m23 {'D': 111.5, 'gap': 143.6, 'Lnear': 80.1, 'Lfar': 48.0, 'bennett': 137.3, 'second': 85.4, 'h1': 133.8, 'h2': 89.3, 'static': 151.2, 'T': 287.2, 'turn45': 13.0} empty-site census {((124, 135),)}
+m26 {'D': 108.8, 'gap': 139.0, 'Lnear': 69.1, 'Lfar': 38.9, 'bennett': 131.1, 'second': 81.6, 'h1': 82.7, 'h2': 135.0, 'static': 166.4, 'T': 283.7, 'turn45': 16.0} empty-site census {((124, 135),)}
+m32 {'D': 152.2, 'gap': 180.4, 'Lnear': 72.3, 'Lfar': 44.1, 'bennett': 189.6, 'second': 137.0, 'h1': 147.8, 'h2': 156.7, 'static': 144.6, 'T': 278.8, 'turn45': 15.0} empty-site census {((124, 135),)}
+PRIMARY mean 126.8, 95% 110.4 to 143.3, SD 19.7, n 8
+new hosts only mean 132.5, 95% 99.0 to 166.0, SD 21.1, n 4
+without m06 mean 123.6, 95% 106.1 to 141.1, SD 18.9, n 7
+bennett mean 141.4, 95% 121.0 to 161.8, SD 24.4, n 8
+second mean 113.3, 95% 91.2 to 135.4, SD 26.4, n 8
+gap mean 152.4, 95% 140.6 to 164.3, SD 14.2, n 8
+Lnear mean 76.0, 95% 62.1 to 89.9, SD 16.6, n 8
+Lfar mean 50.4, 95% 42.5 to 58.3, SD 9.5, n 8
+h1 mean 126.1, 95% 105.3 to 146.9, SD 24.8, n 8
+h2 mean 127.5, 95% 106.8 to 148.2, SD 24.8, n 8
+300 K minus 0 K, paired mean -4.1, 95% -54.5 to 46.3, SD 60.3, n 8 | without m06 mean -22.7, 95% -52.2 to 6.8, SD 31.9, n 7

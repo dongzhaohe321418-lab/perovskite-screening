@@ -20,7 +20,7 @@ Negative = binds. Sr is the neutral control and shows almost nothing, as it shou
 
 - The rule for ordered Na is met (binding of a second Na beside a Na–vacancy pair: −290, −300, −250 meV, limit −200), so thresholds for ordered Na are given in Figure 3. They can be used at 500 K only; at 400 K and below the model does not hold.
 
-**Limits.** The result is for Na on the Pb site; how much Na sits there is not settled (study [06](../06-site-check/)). One pair of sites per host. Geometries come from the MACE potential.
+**Limits.** The result is for Na on the Pb site; with dispersion about half of the Na sits there (study [06](../06-site-check/)). One pair of sites per host. Geometries come from the MACE potential.
 Why m26 is weaker is not known.
 
 **Check it.** `python check_pairs.py` recomputes 84 values from the raw outputs in seconds (standard library only).

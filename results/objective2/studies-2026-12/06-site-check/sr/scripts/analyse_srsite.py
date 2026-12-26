@@ -57,6 +57,16 @@ def report(E):
     return r
 
 
+# SrI2 (exp lattice) was stopped by its time limit after 18 BFGS steps: last step 2.3e-6 Ry, total force 6.1e-4 Ry/bohr. Energy of that step.
+# SrI2 at the PBE lattice was not run. Its gain is estimated as c P^2 V from the residual pressure (10.35 kbar, 834 bohr^3 per SrI2), with
+# c = 4.5, 3.9 and 4.4e-4 meV/(kbar^2 bohr^3) measured on NaI, CsI and PbI2 of the Na set: 38 +- 3 meV per SrI2.
+SRI2_EXP_RY, SRI2_GAIN = -1098.20209869, 0.038
+
+
+def read_sr(root):
+    E = A.read(root); E.setdefault('s8_bulk_SrI2_exp', SRI2_EXP_RY * A.RY); E.setdefault('s8_bulk_SrI2_vcr', E['s8_bulk_SrI2_exp'] - 8 * SRI2_GAIN); return E
+
+
 if __name__ == '__main__':
-    r = report(A.read(sys.argv[1]))
+    r = report(read_sr(sys.argv[1]))
     if '--json' in sys.argv: json.dump(r, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1, default=float)

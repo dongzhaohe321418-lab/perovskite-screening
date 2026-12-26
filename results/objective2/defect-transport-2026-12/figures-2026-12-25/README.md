@@ -1,7 +1,7 @@
 # Corrected Figures 1 to 3 (25 December 2026; Figure 3 updated 26 December)
 
 > **26 December 2026: Figure 2 is new.** The barrier tops of the first version were not true saddle points. More: [study 02](../../studies-2026-12/02-true-saddles/) and
-> [overview figure 3](../../../../figures/README.md). Figures 1 and 3 hold for Na on the Pb site only, and how much Na sits there is not settled: 52 to 99 % in PBE, 50 % with dispersion ([study 06](../../studies-2026-12/06-site-check/)).
+> [overview figure 3](../../../../figures/README.md). Figures 1 and 3 hold for Na on the Pb site only, and with dispersion only about half of the Na sits there (51 to 99 % in PBE alone; [study 06](../../studies-2026-12/06-site-check/)).
 
 These replace the three figures in [`../main-figures/`](../main-figures/), which stay there as the record of 3 December.
 All binding energies are PBE single points on geometries relaxed with an interatomic potential. DFT relaxation could change them.
@@ -107,8 +107,8 @@ These rows and two more: [`fig3_threshold_vs_native.csv`](fig3_threshold_vs_nati
 of its charge is compensated by something other than iodide vacancies. How strongly Na traps at fixed vacancy content depends on the host:
 a factor of 10⁴ or more in three hosts, about 10 in m26.
 
-**Which side real Na is on is not settled.** In study 06 the vacancies meet 7 to 99 % of the charge of Na on Pb without dispersion, above the threshold in all twelve combinations of host and PbI₂ content (native contents 10⁻⁵ and 5 × 10⁻⁵), and less
-than 1 % with dispersion, below it in all twelve. The comparison joins a 400 K and a 300 K model and leaves interstitial Na out of the second one. This figure is therefore a condition, not a result about real films.
+**Where real Na lies.** In study 06, with dispersion, the vacancies meet below 0.8 % of the charge of Na on Pb in 33 of 36 combinations of method, host and PbI₂ content. In m02 with D4 it is 21, 5.7 and 1.4 %, above the threshold in the first two. Without dispersion it is 6 to 99 %, above the
+threshold in all twelve (native contents 10⁻⁵ and 5 × 10⁻⁵). The threshold is taken at the Na content that is actually on Pb: for the 0.5 to 0.6 % in m02 it is 2 % (native 10⁻⁵) and 4 % (5 × 10⁻⁵), not the 3.3 and 4.6 % that hold for 1 % on Pb. The comparison joins a 400 K and a 300 K model and leaves interstitial Na out of the second one. This figure is therefore a condition, not a result about real films.
 
 **What it assumes.** Na sits on the Pb site. [Study 06](../../studies-2026-12/06-site-check/) finds part of the Na between the lattice sites, with the opposite charge, so
 "one vacancy per Na" is not a general rule and the plotted share is a condition, not a prediction. The two lower native contents are assumed, not computed, and the threshold
