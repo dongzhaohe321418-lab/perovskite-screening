@@ -34,7 +34,7 @@ Intervals are 95 % t intervals over hosts. With four hosts they are wide and ass
 Energy of the vacancy next to the dopant minus far from it; negative means attraction. (a) Open marks: hosts. Bars: mean and 95 % interval. Na −132 [−165, −98], Sr +138 [96, 180], Bi
 +209 [159, 259] meV. The order of Sr and Bi is not resolved (paired difference +71 [−11, +153]). (b) Twelve elements in host m02, exploratory. Ag is hatched because its value was
 withdrawn: it leaves the Pb site. **Not shown:** In (+1), which reads −64 meV, against the trend. Its DFT forces were 0.33 eV/Å (0.06 to 0.21 for the others) and its two near sites differ by 169 meV; this limit was set after its value was seen. Zn left the Pb site and was not computed in DFT.
-A fifth host, not drawn, agrees (m30, one near and one far site): Na −123, Bi +222 meV. After DFT relaxation Bi falls to +134 meV there.
+A fifth host, not drawn, agrees (m30, one near and one far site): Na −123, Bi +222 meV. After DFT relaxation Bi falls to +134 meV there (indicative only: one reference cell failed a validity check).
 *Caution (27 December):* the sizes for charged elements are probably too large; in m26 the attraction by Na may vanish. *Limits:* fixed geometry; one near Sr site in one host was relaxed in DFT and kept its repulsion.
 
 ## Figure 2. A pair of Na traps more strongly, but Na helps only below a threshold

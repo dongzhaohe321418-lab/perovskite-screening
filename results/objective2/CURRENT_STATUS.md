@@ -3,10 +3,10 @@
 **Updated 2026-12-27. The current state of Objective 2, in seven lines.** Details, scope and sources: `../../RESULTS_INDEX.md`, Q1
 and Q5 to Q13. Graphs: [`../../figures/`](../../figures/). Studies and their status: [`studies-2026-12/`](studies-2026-12/).
 
-> **Caution, 27 December 2026.** The energies of charged dopants in items 1, 2, 3 and 6 (Na, Na pairs, Bi, La, Y) are probably too large; the Na limit in item 3 is provisional. Sr stands. [Details](../../RESULTS_INDEX.md#caution-of-27-december-2026).
+> **Caution, 27 December 2026.** The energies of charged dopants in items 1, 2, 3 and 6 (Na, Na pairs, Bi, La, Y) are probably too large; the Na limit in item 3 is provisional. Sr stands (item 5: eight hosts at 300 K). [Details](../../RESULTS_INDEX.md#caution-of-27-december-2026).
 
 1. **Binding (DFT).** Na on Pb attracts the iodide vacancy; Sr and Bi repel it, in all four hosts tested. Sr also repels in the
-   eight-host evaluation. A fifth host agrees for Na and Bi. Fixed geometry; relaxed in DFT in one host only: Sr (+125 to +116 meV) and Bi (+222 to +134 meV).
+   eight-host evaluation. A fifth host agrees for Na and Bi. Fixed geometry; relaxed in DFT in one host only: Sr (+125 to +116 meV) and Bi (+222 to +134 meV); both relaxed values are indicative only, because one reference cell failed a validity check.
 2. **The sites of Na and Sr (DFT).** With dispersion, about half of the Na sits on the Pb site and half between the sites, in all four hosts. The two balance each other and few vacancies form. Without dispersion: 51 to 99 % on Pb. Interstitial Na repels the
    vacancy, so Na claims hold for Na on the Pb site only. Sr as the only dopant sits on the Pb site (more than 99.99 %, four hosts, four methods); with 1 % of fixed acceptors 20 to 50 % leaves it once dispersion is included.
 3. **Two Na (DFT).** A Na pair holds a vacancy 79 to 225 meV more strongly than two single Na, depending on the host. Trapping is undone when more than about

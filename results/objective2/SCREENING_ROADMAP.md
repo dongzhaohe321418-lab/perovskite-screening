@@ -583,6 +583,6 @@ the number of vacancies (La, Y). *Later that day:* La and Y turned out weak (ite
 
 ## Update 2026-12-27 — charged dopants: energies probably too large
 
-1. **Bi relaxed in m30 (DFT, done).** Near minus far falls from +222 to +134 meV with 70 or 100 atoms free. Bi still repels. This closes the relaxations of item 10 above.
-2. **Caution.** An estimate, not DFT, says that the fixed-geometry energies of Na, Na pairs, Bi, La and Y are all too large. It concerns items 1, 7, 8 and 9 above; the Na threshold is the most exposed. Sr stands. No number is replaced. Details: `../../RESULTS_INDEX.md`, "Caution of 27 December 2026".
+1. **Bi relaxed in m30 (DFT, done).** Near minus far falls from +222 to +134 meV with 70 or 100 atoms free. Bi still repels. The value is indicative only, because the far vacancy reference (VB76) failed its validity check. This closes the relaxations of item 10 above.
+2. **Caution.** An estimate, not DFT, says that the fixed-geometry energies of Na, Na pairs, Bi, La and Y are all too large. It concerns items 1, 7, 8 and 9 above; the Na threshold is the most exposed. Sr stands on the 300 K result in eight hosts, not on m30 alone. No number is replaced. Details: `../../RESULTS_INDEX.md`, "Caution of 27 December 2026".
 3. **Next.** DFT energies of Na and Na pairs at the new geometries in four hosts: prepared, not run.

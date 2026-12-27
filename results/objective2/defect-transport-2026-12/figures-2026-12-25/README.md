@@ -3,7 +3,7 @@
 > **26 December 2026: Figure 2 is new.** The barrier tops of the first version were not true saddle points. More: [study 02](../../studies-2026-12/02-true-saddles/) and
 > [overview figure 3](../../../../figures/README.md). Figures 1 and 3 hold for Na on the Pb site only, and with dispersion only about half of the Na sits there (51 to 99 % in PBE alone; [study 06](../../studies-2026-12/06-site-check/)).
 
-> **Caution, 27 December 2026.** Figure 1 (Na and Bi) and Figure 3 use energies that are probably too large, because the atoms were held where a potential had placed them. Figure 3 depends on them exponentially and is provisional: the thresholds may be several times lower. Sr is not affected in this way. Letting 70 or 100 atoms move in DFT reduced Bi in host m30 from +222 to +134 meV. [Details](../../../../RESULTS_INDEX.md#caution-of-27-december-2026).
+> **Caution, 27 December 2026.** Figure 1 (Na and Bi) and Figure 3 use energies that are probably too large, because the atoms were held where a potential had placed them. Figure 3 depends on them exponentially and is provisional: the thresholds may be several times lower. Sr is not affected in this way. Letting 70 or 100 atoms move in DFT reduced Bi in host m30 from +222 to +134 meV (indicative only: one reference cell failed a validity check). [Details](../../../../RESULTS_INDEX.md#caution-of-27-december-2026).
 
 These replace the three figures in [`../main-figures/`](../main-figures/), which stay there as the record of 3 December.
 All binding energies are PBE single points on geometries relaxed with an interatomic potential. DFT relaxation could change them.

@@ -200,7 +200,9 @@ def last(pattern):
 C2 = {k: last(f'{HERE}/../s2/c2/raw/s2r_m30_{k}.p*.out.gz') for k in ('hostB136', 'VB136', 'hostB76', 'VB76')}
 bi = [last(f'{HERE}/07-m30-relaxation/outputs_relaxed/s4r_m30_Bi{j}o0_vac.p1.out.gz') - last(f'{HERE}/07-m30-relaxation/outputs_relaxed/s4r_m30_Bi{j}o0_novac.p1.out.gz') - C2[f'VB{j}'] + C2[f'hostB{j}'] for j in (136, 76)]
 check('Bi relaxed in DFT, 70 or 100 atoms free: near, far, near minus far', (*bi, bi[0] - bi[1]), (223.8, 89.3, 134.5)); own = json.load(open(f'{HERE}/07-m30-relaxation/relaxed_readout.json'))['Bi']
-assert own['valid_136'] and own['valid_76'] and abs(own['near_minus_far_meV'] - bi[0] + bi[1]) < .01; print('ok  relaxed_readout.json agrees, all four cells valid')
+assert own['valid_136'] and own['valid_76'] and abs(own['near_minus_far_meV'] - bi[0] + bi[1]) < .01; print('ok  relaxed_readout.json agrees, all four Bi cells valid (the far reference VB76 failed its own check, see the README)')
+srr = [last(f'{HERE}/../s2/c2/raw/s2r_m30_Sr{j}o0_vac.p*.out.gz') - last(f'{HERE}/../s2/c2/raw/s2r_m30_Sr{j}o0_novac.p*.out.gz') - C2[f'VB{j}'] + C2[f'hostB{j}'] for j in (136, 76)]
+check('Sr relaxed near, near minus far; Bi minus Sr relaxed (needs no reference cell)', (srr[0], srr[0] - srr[1], bi[0] - bi[1] - srr[0] + srr[1]), (132.3, 116.0, 18.5))
 print('\n10 cost of iodide defects against strain (meV per vacancy, for 1 % compression)')
 P = f'{HERE}/10-defect-cost-vs-strain'; D3 = json.load(open(f'{P}/d3_energies_eV.json')); own = json.load(open(f'{P}/strain_result.json')); LAB = dict(h='host', V='V127', I='Ii175', A='VA', Pb='VPb')
 SUM = {'F': (lambda e: e['V'] + e['I'] - 2 * e['h'], 2), 'P': (lambda e: 2 * e['V'] + e['Pb'] - 3 * e['h'], 3), 'A': (lambda e: e['V'] + e['A'] - 2 * e['h'], 2)}

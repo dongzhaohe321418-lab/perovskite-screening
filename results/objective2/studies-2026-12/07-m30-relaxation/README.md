@@ -1,13 +1,16 @@
 # 07. DFT relaxation of Na and Bi on Pb in host m30
 
-**Answer (DFT, 27 December 2026). Bi: the repulsion survives this relaxation in m30, but falls by 40 %. Na: not tested.** The four Na relaxations are cancelled: with dispersion only about half of the Na sits on the Pb site and few vacancies form, so they would describe a minority case ([06](../06-site-check/)). Their inputs are kept.
+**Answer (DFT, 27 December 2026). Bi: the repulsion survives this relaxation in m30, but falls by about 40 %; the value is indicative only, because one reference cell failed a validity check. Na: not tested.** The four Na relaxations are cancelled: with dispersion only about half of the Na sits on the Pb site and few vacancies form, so they would describe a minority case ([06](../06-site-check/)). Their inputs are kept.
 
 | Bi on Pb, m30 (meV) | near (Pb136) | far (Pb76) | near minus far |
 |---|---|---|---|
 | fixed geometry | +281 | +59 | +222 |
-| relaxed in DFT, 70 (near) or 100 (far) atoms free | +224 | +89 | **+134** |
+| relaxed in DFT, 70 (near) or 100 (far) atoms free | +224 | +89 (reservation) | **+134** (reservation) |
 
-All four cells converged (44, 53, 63 and 69 steps) and passed the validity checks below.
+All four Bi cells converged (44, 53, 63 and 69 steps) and passed the validity checks below.
+
+**Reservation.** The far value uses the relaxed vacancy cell VB76 of the earlier campaign C2. That cell fails the check against its own host cell: one FA ion turned by 25° and moved by 0.46 Å, and one iodide moved by 0.38 Å. The relaxed far value of Sr (+116 meV near minus far) uses the same cell and carries the same reservation.
+The near values use a valid reference. The difference between Bi and Sr needs no reference at all: near minus far, it falls from +97 meV (fixed) to +18 meV (relaxed). So the shrinking of Bi does not depend on VB76, but the size +134 does.
 
 **What this does not show.** (1) 163 (near) or 133 (far) atoms of the crystal were held fixed, so full relaxation could change the number further. (2) One host and one pair of sites, no dispersion.
 (3) It is a direct sign that fixed-geometry energies of charged dopants are too large. For Na, La and Y no relaxed value exists. **[Caution of 27 December](../../../../RESULTS_INDEX.md#caution-of-27-december-2026).**

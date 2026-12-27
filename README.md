@@ -20,8 +20,8 @@ perfect apart from the defects studied: no grain boundaries, no surfaces.
 **One limit of the method.** PBE leaves out dispersion forces. Tested by adding them at fixed geometry: the attraction or repulsion between interstitial Na and a vacancy moved by
 at most 74 meV, and the gain from 1 % compression from 40 to 37 meV. But the cost of making a vacancy rose by 0.40 to 0.52 eV. So results on *how many* vacancies form are much less certain than results on *where* they sit. For the other dopants this has not been tested.
 
-> **Caution, 27 December 2026: the energies of charged dopants are probably too large.** The values for Na, Na pairs, Bi, La and Y were computed with the atoms held where a potential had placed them. Letting atoms move in DFT reduced the one case tested (Bi in one host) from +222 to +134 meV. An estimate, which is not DFT, points the same way for all of them.
-> The Na limit in result 2 is the most exposed. **Sr is not affected in this way.** No number below has been replaced, because no better DFT values exist yet. [What is affected and how sure this is](RESULTS_INDEX.md#caution-of-27-december-2026).
+> **Caution, 27 December 2026: the energies of charged dopants are probably too large.** The values for Na, Na pairs, Bi, La and Y were computed with the atoms held where a potential had placed them. Letting atoms move in DFT reduced the one case tested (Bi in one host) from +222 to +134 meV; the second value has a reservation, because one reference cell failed a validity check. An estimate, which is not DFT, points the same way for all of them.
+> The Na limit in result 2 is the most exposed. **The Sr result stands:** it rests on eight hosts, with all atoms moving at 300 K (result 7). No number below has been replaced, because no better DFT values exist yet. [What is affected and how sure this is](RESULTS_INDEX.md#caution-of-27-december-2026).
 
 ## Main results
 
@@ -106,7 +106,7 @@ One more graph, on the GA and Sr additives, is in [`figures/`](figures/), with c
 - Whether Bi shifts distant barriers on average, and, in DFT, what hops into or out of a dopant's first shell cost.
 - How Na behaves in a real film, away from equilibrium, and how much of it dissolves.
 - Whether heat weakens the Sr repulsion: the change from 0 K to 300 K is smaller than its uncertainty.
-- How large the Na, Bi, La and Y energies are once all atoms can move. In DFT, Bi in one host keeps its repulsion with 70 or 100 atoms free, but it falls from +222 to +134 meV. No Na, La or Y cell with a vacancy has been relaxed in DFT. For Sr, one near site in one host kept its repulsion.
+- How large the Na, Bi, La and Y energies are once all atoms can move. In DFT, Bi in one host keeps its repulsion with 70 or 100 atoms free, but it falls from +222 to +134 meV (one reference cell failed a validity check). No Na, La or Y cell with a vacancy has been relaxed in DFT. For Sr, one near site in one host kept its repulsion.
 - How strain changes the number of vacancies in a film: it depends on how they form, and a film held only in its plane has not been calculated.
 - Whether any of this holds in a real film, with grain boundaries and surfaces.
 

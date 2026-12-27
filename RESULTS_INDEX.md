@@ -32,6 +32,7 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 
 - **Why.** They are DFT energies with atoms held where the potential MACE-MP-0 had placed them. That potential does not know the charge of a dopant, so the crystal has not adjusted fully to it.
 - **DFT evidence (one case).** Bi in host m30, near minus far from the vacancy: +222 meV with all atoms fixed, +134 meV after DFT relaxation with 70 (near) or 100 (far) atoms free. Bi still repels there, but by 40 % less ([study 07](results/objective2/studies-2026-12/07-m30-relaxation/)).
+  **Reservation:** the relaxed far vacancy cell that serves as reference (VB76) failed its validity check: one FA ion turned by 25°. The difference between Bi and Sr does not need this cell, and it shrinks too, from +97 to +18 meV. So the direction is safe; the value +134 is indicative only.
 - **Estimate, not DFT.** Pb, I and the dopant were allowed to move in a potential corrected to the DFT forces at the start; FA and Cs stayed fixed. The energies shrink by about half for Na and Na pairs, about 60 % for Bi, and 30 to 40 % for La and Y. The new values are not listed, because they are not DFT results.
 - **How far to trust the estimate.** For eight Sr and Bi cells relaxed in DFT in one host it misses near minus far by at most 32 meV. No Na cell was ever relaxed in DFT, and a rough separate DFT check of Na in m02 was undecided.
 
@@ -44,7 +45,7 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
 | Interstitial Na repels (Q13); Tl, K, Sb (Q5) | the same weakness, not estimated. The value of m26 (+97 meV) is the most exposed |
 | Site shares of Na and Sr (Q13, Q14) | not tested for this |
 | Barriers beside Bi (Q6) | not tested for this |
-| **Sr repels (Q5, Q11)** | **stands:** near minus far +125 meV fixed and +116 meV after DFT relaxation in m30 (the second is indicative, see Q5), and +127 meV with all atoms moving at 300 K |
+| **Sr repels (Q5, Q11)** | **stands.** It rests on +127 meV [110, 143] with all atoms moving at 300 K in eight hosts (potential; energies checked by DFT in four), and on the near site in m30, whose binding stays after DFT relaxation with a valid reference (+120 to +132 meV). The relaxed near minus far in m30 (+116 meV) uses the failed cell VB76 and is not needed for this |
 
 **What would settle it:** DFT energies of Na and Na pairs at the new geometries in four hosts. The inputs are prepared; nothing has been run.
 
@@ -200,12 +201,12 @@ Anything not listed here is historical. Restructured 2026-07-28; Q5 to Q9 added 
   becomes "not resolved" in all three.
 - **After DFT relaxation:** one first-shell Sr site (m30) keeps its repulsion: raw binding +120.5 meV at fixed geometry, +132.3 meV relaxed. Near minus far goes from +125.5 to +116.0 meV, but the relaxed far vacancy cell failed its
   validity check (test K3 in `results/objective2/s2/S2B_RESULT.md`), so that second value is indicative only.
-  Bi in m30 (2026-12-27, DFT): near minus far +134 meV after relaxation with 70 or 100 atoms free, against +222 meV fixed. All four cells converged and passed the validity checks. Na has not been relaxed.
+  Bi in m30 (2026-12-27, DFT): near minus far +134 meV after relaxation with 70 or 100 atoms free, against +222 meV fixed. All four Bi cells converged and passed the validity checks, but this value uses the same failed far vacancy cell as Sr, so it is indicative only. Na has not been relaxed.
 - **Twelve substituents, one host (m02), exploratory** ([caution](#caution-of-27-december-2026): sizes of charged ones probably too large)**:** acceptors attract (Tl, Na, K), donors repel (Sb, Bi, Y, La), neutral
   ones go either way (Sn −57, Ca +52, Sr +155, Ba +195 meV). Two simple models failed a blind test (RMS error 212 and 169 meV), so
   this is a description, not a predictive rule. **Not in the trend:** In (+1) reads −64 meV, attraction. It is left out because its DFT forces were 0.33 eV/Å (others 0.06 to 0.21) and its two near sites differ by 169 meV;
   that limit was set after the value was seen. Zn left the Pb site and was not computed in DFT. **Ag (−292.9 meV) was withdrawn on 2026-12-26:** it moves about 1.7 Å off the Pb site.
-- **A fifth host, m30 (2026-12-26, DFT, fixed geometry, one near and one far site):** Na −123, Bi +222 meV (Bi relaxed: +134, see above).
+- **A fifth host, m30 (2026-12-26, DFT, fixed geometry, one near and one far site):** Na −123, Bi +222 meV (Bi relaxed: +134, indicative only, see above).
 - **Site (2026-12-26):** all twelve were placed on Pb. Only the sites of Na (Q13) and Sr (Q14) have been tested. Published work speaks against Pb for K, Tl, Ag and Ba and
   disagrees for Sr, Ca and La (sources: `results/objective2/studies-2026-12/08-second-host-dopants/PRESPEC.md`, `06-site-check/sr/PRESPEC_SR.md`).
 - **Scope:** PBE single points on MACE-MP-0 geometries, 233-atom FA₁₉Cs₁Pb₂₀I₆₀ cells, first shell relative to far sites; the
