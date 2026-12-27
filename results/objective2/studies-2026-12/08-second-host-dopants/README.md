@@ -2,6 +2,8 @@
 
 **Answer: not known yet.** 72 DFT inputs are prepared and on hold; nothing has been run.
 
+> **Caution, 27 December 2026.** The m02 values of the charged dopants (K, Tl, Y, Sb, La) are at fixed geometry and probably too large; this set would share that weakness. [Details](../../../../RESULTS_INDEX.md#caution-of-27-december-2026).
+
 **Question.** In host m02, dopants with charge −1 attract the vacancy, those with charge +1 repel it, and neutral ones go either way. Only Na, Sr and Bi were tested
 in other hosts. This set tests K, Tl, Ag, Ca, Ba, Sn, Y, Sb and La in m26, the host that differs most from m02.
 

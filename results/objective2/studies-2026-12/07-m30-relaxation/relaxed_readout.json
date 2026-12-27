@@ -1,0 +1,119 @@
+{
+ "Na": {
+  "136": null,
+  "136_V": null,
+  "76": null,
+  "76_V": null
+ },
+ "Bi": {
+  "136": {
+   "converged": true,
+   "n_config": 44,
+   "E_Ry": -5914.98809748,
+   "dE_from_start_meV": -416.9621122942206,
+   "partner": "hostB136",
+   "check4_bonds_kept": true,
+   "check5": {
+    "gated": {
+     "n_inorganic": 6,
+     "n_fa": 1,
+     "dr_inorganic": 0.11898064812509622,
+     "dr_fa_carbon": 0.06656889850811551,
+     "rot_fa": 2.849029621563794
+    },
+    "within_6A": {
+     "n_inorganic": 8,
+     "n_fa": 6,
+     "dr_inorganic": 0.2862213547726852,
+     "dr_fa_carbon": 0.058713092225424666,
+     "rot_fa": 3.0315580097956505
+    },
+    "check5": true,
+    "fa_turn_below_10": true
+   }
+  },
+  "136_V": {
+   "converged": true,
+   "n_config": 53,
+   "E_Ry": -5881.7306041,
+   "dE_from_start_meV": -438.8762579872048,
+   "partner": "VB136",
+   "check4_bonds_kept": true,
+   "check5": {
+    "gated": {
+     "n_inorganic": 6,
+     "n_fa": 1,
+     "dr_inorganic": 0.04476460826277156,
+     "dr_fa_carbon": 0.08135493317343752,
+     "rot_fa": 5.4092401566547705
+    },
+    "within_6A": {
+     "n_inorganic": 7,
+     "n_fa": 6,
+     "dr_inorganic": 0.41047732611132487,
+     "dr_fa_carbon": 0.09211745754641722,
+     "rot_fa": 4.483430133659569
+    },
+    "check5": true,
+    "fa_turn_below_10": true
+   }
+  },
+  "76": {
+   "converged": true,
+   "n_config": 63,
+   "E_Ry": -5914.99880433,
+   "dE_from_start_meV": -432.11314004882126,
+   "partner": "hostB76",
+   "check4_bonds_kept": true,
+   "check5": {
+    "gated": {
+     "n_inorganic": 13,
+     "n_fa": 3,
+     "dr_inorganic": 0.1191644098518358,
+     "dr_fa_carbon": 0.033323360863695604,
+     "rot_fa": 1.084006009371269
+    },
+    "within_6A": {
+     "n_inorganic": 7,
+     "n_fa": 7,
+     "dr_inorganic": 0.26570762972016876,
+     "dr_fa_carbon": 0.07722986414447672,
+     "rot_fa": 3.151188457585529
+    },
+    "check5": true,
+    "fa_turn_below_10": true
+   }
+  },
+  "76_V": {
+   "converged": true,
+   "n_config": 69,
+   "E_Ry": -5881.75176113,
+   "dE_from_start_meV": -443.5144387739615,
+   "partner": "VB76",
+   "check4_bonds_kept": true,
+   "check5": {
+    "gated": {
+     "n_inorganic": 12,
+     "n_fa": 3,
+     "dr_inorganic": 0.10773722025548828,
+     "dr_fa_carbon": 0.01979391761480562,
+     "rot_fa": 1.1250195821613727
+    },
+    "within_6A": {
+     "n_inorganic": 7,
+     "n_fa": 7,
+     "dr_inorganic": 0.2747173314344609,
+     "dr_fa_carbon": 0.24742090031840766,
+     "rot_fa": 11.200783073528708
+    },
+    "check5": true,
+    "fa_turn_below_10": true
+   }
+  },
+  "Eb_136_meV": 223.78793711400735,
+  "valid_136": true,
+  "Eb_76_meV": 89.29647693316679,
+  "valid_76": true,
+  "near_minus_far_meV": 134.49146018084056
+ }
+}

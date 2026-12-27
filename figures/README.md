@@ -7,6 +7,8 @@ numbers quoted here. Detailed versions of figures 1 to 3: [`figures-2026-12-25/`
 **Hosts** (m02, m12, …) are copies of the crystal FA₁₉Cs₁Pb₂₀I₆₀ with different Cs positions and FA directions. **Every binding value is for a dopant on the Pb site;** about half of the Na (figure 8) and nearly all of the Sr (figure 9) sit there; for the others it is untested.
 Intervals are 95 % t intervals over hosts. With four hosts they are wide and assume roughly normal scatter.
 
+> **Caution, 27 December 2026.** Energies of charged dopants (Na, Na pairs, Bi, La, Y; figures 1, 2, 8b and 10) are probably too large, because the atoms were held where a potential had placed them. Sr is not affected in this way. The numbers are unchanged until better DFT values exist. [Details](../RESULTS_INDEX.md#caution-of-27-december-2026).
+
 | figure | evidence | n | data |
 |---|---|---|---|
 | 1a | DFT | 4 hosts | [`fig1_data.csv`](../results/objective2/defect-transport-2026-12/figures-2026-12-25/fig1_data.csv) |
@@ -32,8 +34,8 @@ Intervals are 95 % t intervals over hosts. With four hosts they are wide and ass
 Energy of the vacancy next to the dopant minus far from it; negative means attraction. (a) Open marks: hosts. Bars: mean and 95 % interval. Na −132 [−165, −98], Sr +138 [96, 180], Bi
 +209 [159, 259] meV. The order of Sr and Bi is not resolved (paired difference +71 [−11, +153]). (b) Twelve elements in host m02, exploratory. Ag is hatched because its value was
 withdrawn: it leaves the Pb site. **Not shown:** In (+1), which reads −64 meV, against the trend. Its DFT forces were 0.33 eV/Å (0.06 to 0.21 for the others) and its two near sites differ by 169 meV; this limit was set after its value was seen. Zn left the Pb site and was not computed in DFT.
-A fifth host, not drawn, agrees (m30, one near and one far site): Na −123, Bi +222 meV.
-*Limits:* fixed geometry; one near Sr site in one host was relaxed in DFT and kept its repulsion.
+A fifth host, not drawn, agrees (m30, one near and one far site): Na −123, Bi +222 meV. After DFT relaxation Bi falls to +134 meV there.
+*Caution (27 December):* the sizes for charged elements are probably too large; in m26 the attraction by Na may vanish. *Limits:* fixed geometry; one near Sr site in one host was relaxed in DFT and kept its repulsion.
 
 ## Figure 2. A pair of Na traps more strongly, but Na helps only below a threshold
 
@@ -43,6 +45,7 @@ A fifth host, not drawn, agrees (m30, one near and one far site): Na −123, Bi 
 [−353, +21]: the sign repeats, but m26 is so different that the interval includes zero. (b) Each Na on Pb carries charge −1. If vacancies compensate more than the plotted share of it, 1 % Na leaves more
 mobile vacancies than the undoped crystal. Dotted lines: mobile-ion densities measured in devices ([arXiv:2508.19403](https://arxiv.org/abs/2508.19403), a preprint), read as if every ion were a vacancy.
 **Where real Na lies.** From the data of figure 8: with dispersion the share is below 0.8 % in 33 of 36 cases, below the limit. In m02 with D4 it is 21, 5.7 and 1.4 %, above the limit in the first two. (Each case is compared with the limit for the Na that is actually on Pb. For the 0.5 to 0.6 % in m02 this is 2 % at a native content of 10⁻⁵ and 4 % at 5 × 10⁻⁵, lower than the plotted lines for 1 %.) Without dispersion it is 6 to 99 %, above the limit for the two lower contents in all twelve cases. This joins a 400 K and a 300 K model, so it is a consistency check only.
+**Caution (27 December): this figure is provisional.** Both panels use Na energies that are probably too large. The lines in (b) depend on them exponentially and may be several times lower, so real Na might not lie below them.
 *Limits:* for Na on the Pb site (see figure 8); 1 % Na is assumed and may exceed what dissolves; Na placed at random at 300 K; the native vacancy content is an input, not a result.
 
 ## Figure 3. Beyond its first shell, Sr changes the barrier by less than the thermal energy; for Bi the mean shift is undecided
@@ -88,6 +91,7 @@ Change of the barrier by GA or Sr in the crystal, with 95 % intervals. Grey: ±5
 
 (a) Share of the dissolved Na on the Pb site at 400 K, by host. To the right, more PbI₂ is present. Open symbols: PBE without dispersion, 51 to 99 %. Thick lines: with dispersion by D3(0), D3(BJ) or D4. All give 50 % in all four hosts, except D4 in m02 (56 to 50 %, filled circles). Nearly all the rest is interstitial.
 (b) Na on the Pb site attracts the vacancy, interstitial Na repels it (PBE: 304, 360, 261, 97 meV; it repels with every dispersion method, 115 to 379 meV). Hatched: an FA ion turned in one of the cells, so these two values are less certain.
+*Caution (27 December):* the sizes in (b) are at fixed geometry. Those for Na on the Pb site are probably too large; those for interstitial Na were not estimated.
 *Limits:* 50 % is what charge balance gives when the two kinds of Na compensate each other, not a preference for the Pb site. Dispersion is added at PBE geometries. The geometries are improved by an interpolation between two DFT points in m02 and m26, and by their mean in m12 and m16; this departs from the rules
 fixed beforehand, but with dispersion the result is the same without it. Equilibrium only: no surfaces, grain boundaries or kinetics. The amount of Na that dissolves is not given, because it changes by orders of magnitude with the method.
 
@@ -105,4 +109,5 @@ dispersion and 98 to 100 % without: the rest is interstitial Sr (+2), which bala
 
 Factor by which the iodide vacancies become fewer, against the dissolved La or Y, at 400 K and a PbI₂ chemical potential of −0.1 eV. The dose is 0.1 % of Pb, or what dissolves if that is less. The two colours are the ends of the measured range of mobile ions. Marks: the full defect model in two hosts. Lines: neutrality
 if Pb vacancies alone take up the charge; the marks fall on them. The goal of ten times is not reached.
+*Caution (27 December):* how much La or Y dissolves may change once the atoms can move; the lines do not depend on it.
 *Limits:* equilibrium only; the dopant is assumed to sit on the Pb site; atoms placed by a potential; dispersion added at fixed geometry changes how much dissolves by up to about 120 times.

@@ -580,3 +580,9 @@ One folder per question in `studies-2026-12/`; its README has the status table.
 
 **Why this order.** At low doping, blocking alone cannot stabilise the material (item 5). The next candidates act on the whole lattice (strain) or on
 the number of vacancies (La, Y). *Later that day:* La and Y turned out weak (item 9); strain remains.
+
+## Update 2026-12-27 — charged dopants: energies probably too large
+
+1. **Bi relaxed in m30 (DFT, done).** Near minus far falls from +222 to +134 meV with 70 or 100 atoms free. Bi still repels. This closes the relaxations of item 10 above.
+2. **Caution.** An estimate, not DFT, says that the fixed-geometry energies of Na, Na pairs, Bi, La and Y are all too large. It concerns items 1, 7, 8 and 9 above; the Na threshold is the most exposed. Sr stands. No number is replaced. Details: `../../RESULTS_INDEX.md`, "Caution of 27 December 2026".
+3. **Next.** DFT energies of Na and Na pairs at the new geometries in four hosts: prepared, not run.

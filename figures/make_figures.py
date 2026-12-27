@@ -38,8 +38,13 @@ def save(fig, name):
     return fig
 
 
+def caution(fig, s):
+    """Dated note under a figure whose charged-dopant energies are at fixed geometry (RESULTS_INDEX.md, caution of 27 December 2026)."""
+    fig.supxlabel(s, fontsize=8, color='#A33A00', x=.01, ha='left')
+
+
 def fig1():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.5), layout='constrained', width_ratios=[1, 1.5])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.75), layout='constrained', width_ratios=[1, 1.5])
     rows = [r for r in table(f'{DT}/figures-2026-12-25/fig1_data.csv') if r['host'] in HOSTS]
     off = np.linspace(-.27, .0, 4)
     for x, (el, c) in enumerate((('Na', BLUE), ('Sr', DARK), ('Bi', ORANGE))):
@@ -70,12 +75,12 @@ def fig1():
     for ax in (a, b):
         ax.axhline(0, color='k', lw=.8); ax.grid(axis='y', color='#E6E6E6', lw=.6); ax.set_axisbelow(True)
     a.set_ylabel('Binding to the iodide vacancy (meV)\n← attracts      repels →')
-    letter(a, 'a', -.3); letter(b, 'b')
+    letter(a, 'a', -.3); letter(b, 'b'); caution(fig, 'Caution (27 Dec 2026): atoms held fixed. The sizes for charges −1 and +1 are probably too large; Sr stands.')
     return save(fig, 'fig1_dopant_binding.png')
 
 
 def fig2():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.6), layout='constrained')
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 4.0), layout='constrained')
     R = json.load(open(f'{ST}/01-two-na-pairs/pair_readings.json'))
     for x, h in enumerate(HOSTS):
         r = R[h]['Na']
@@ -99,7 +104,7 @@ def fig2():
     b.set(xscale='log', yscale='log', xlim=(1e-6, 4e-3), ylim=(.1, 900)); b.set_yticks([.1, 1, 10, 100], ['0.1', '1', '10', '100']); b.legend(loc='upper left')
     b.set_xlabel('Native iodide vacancies per formula unit'); b.set_ylabel('Threshold: share of Na charge\ncompensated by vacancies (%)')
     b.set_title('Trapping by 1 % random Na helps\nonly below the line')
-    letter(a, 'a', -.2); letter(b, 'b', -.22)
+    letter(a, 'a', -.2); letter(b, 'b', -.22); caution(fig, 'Caution (27 Dec 2026): provisional. Atoms held fixed, so the Na energies are probably too large.\nThe lines in (b) depend on them exponentially and may be several times lower.')
     return save(fig, 'fig2_two_na.png')
 
 
@@ -206,7 +211,7 @@ def fig7():
 
 def fig8():
     """Site of Na: two DFT readings, results/objective2/studies-2026-12/06-site-check/."""
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.6), layout='constrained', width_ratios=[1.25, 1])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.85), layout='constrained', width_ratios=[1.25, 1])
     S = table(f'{ST}/06-site-check/results/na_site_readings.csv'); C = dict(zip(HOSTS, (BLUE, GREEN, DARK, ORANGE)))
     for h in HOSTS:
         for m in ('PBE', 'PBE+D4'):
@@ -227,7 +232,7 @@ def fig8():
         b.bar(x + .2, I[h]['near_minus_far'], .37, facecolor='white' if flag else ORANGE, edgecolor=ORANGE, hatch='////' if flag else None, lw=1, label={0: 'interstitial', 2: 'interstitial, FA turned'}.get(x))
     b.axhline(0, color='k', lw=.8); b.grid(axis='y', color='#E6E6E6', lw=.6); b.set_axisbelow(True); b.set_xticks(range(4), HOSTS); b.set_xlabel('Host'); b.set_ylim(-190, 640)
     b.legend(loc='upper left'); b.set_ylabel('Binding to the iodide vacancy (meV)\n← attracts      repels →'); b.set_title('Only Na on the Pb site attracts\nthe vacancy')
-    letter(a, 'a', -.15); letter(b, 'b', -.3)
+    letter(a, 'a', -.15); letter(b, 'b', -.3); caution(fig, 'Caution (27 Dec 2026): (b) has atoms held fixed; the attraction is probably too large, the repulsion may change too.')
     return save(fig, 'fig8_na_site.png')
 
 

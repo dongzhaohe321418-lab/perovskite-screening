@@ -1,5 +1,7 @@
 # 01. Two Na beside one vacancy, in four hosts
 
+> **Caution, 27 December 2026.** The sizes on this page are probably too large, because the atoms were held where a potential had placed them. In m26 the extra binding may vanish. The Na threshold built on them is provisional. [Details](../../../../RESULTS_INDEX.md#caution-of-27-december-2026).
+
 **Answer (DFT, fixed geometry).** Two Na on neighbouring Pb sites hold the iodide vacancy between them more strongly than two separate Na would,
 in all four hosts. The extra binding is about 210 meV in three hosts and only 79 meV in m26.
 

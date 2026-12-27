@@ -4,7 +4,7 @@ Perovskite solar cells age partly because iodide ions move, and they move throug
 additives and strain change where a vacancy sits and how easily it hops. The aim is a more stable cell.
 
 **This README is a navigation page only.** The short answers below repeat [`RESULTS_INDEX.md`](RESULTS_INDEX.md), which gives the scope, the sources and
-the limits of each. Updated 26 December 2026.
+the limits of each. Updated 27 December 2026.
 
 ## How sure is each result?
 
@@ -20,12 +20,15 @@ perfect apart from the defects studied: no grain boundaries, no surfaces.
 **One limit of the method.** PBE leaves out dispersion forces. Tested by adding them at fixed geometry: the attraction or repulsion between interstitial Na and a vacancy moved by
 at most 74 meV, and the gain from 1 % compression from 40 to 37 meV. But the cost of making a vacancy rose by 0.40 to 0.52 eV. So results on *how many* vacancies form are much less certain than results on *where* they sit. For the other dopants this has not been tested.
 
+> **Caution, 27 December 2026: the energies of charged dopants are probably too large.** The values for Na, Na pairs, Bi, La and Y were computed with the atoms held where a potential had placed them. Letting atoms move in DFT reduced the one case tested (Bi in one host) from +222 to +134 meV. An estimate, which is not DFT, points the same way for all of them.
+> The Na limit in result 2 is the most exposed. **Sr is not affected in this way.** No number below has been replaced, because no better DFT values exist yet. [What is affected and how sure this is](RESULTS_INDEX.md#caution-of-27-december-2026).
+
 ## Main results
 
 ### 1. Charge decides whether a dopant on the Pb site attracts the vacancy (DFT)
 
 For a dopant next to the vacancy, compared with one far away: Na (−1) attracts it by 132 meV [95 % interval 98 to 165]. Bi (+1) repels it by 209 meV [159 to 259]. Sr (0) also repels it, by 138 meV [96 to 180], but other neutral elements go either way. Four arrangements of the
-crystal ("hosts"). The order of Sr and Bi is not resolved. One
+crystal ("hosts"). *Caution: the sizes for Na and Bi are probably too large (see above); that for Sr stands.* The order of Sr and Bi is not resolved. One
 charged element, In (+1), did not fit the trend and was set aside after its value was seen ([details](figures/README.md)).
 
 ![Binding of the vacancy to dopants](figures/fig1_dopant_binding.png)
@@ -33,8 +36,10 @@ charged element, In (+1), did not fit the trend and was set aside after its valu
 ### 2. Two Na trap a vacancy more strongly, but this helps only if Na brings few vacancies with it (DFT and site model)
 
 A Na pair adds 79 to 225 meV of binding, depending on the host. But Na on Pb is negatively charged, and vacancies may supply the balancing charge. If they supply more than about 1 to 5 % of it, 1 % Na leaves more mobile
-vacancies than there were without it (native content 10⁻⁵ to 5 × 10⁻⁵ per formula unit; 16 to 41 % at the ion contents of aged devices). **Real Na probably stays below this limit,** because it mostly balances
-its own charge (result 3): with dispersion the vacancies supply below 0.8 % in 33 of 36 cases. The exception is host m02 with one of three dispersion methods, at 1 to 21 %; there the limit is about 2 to 4 %, lower than for 1 % Na, because only half of the Na is on Pb. Without dispersion they supply 6 to 99 % of the charge, above the limit in every case.
+vacancies than there were without it (native content 10⁻⁵ to 5 × 10⁻⁵ per formula unit; 16 to 41 % at the ion contents of aged devices). **With these energies real Na mostly stays below this limit,** because it balances
+most of its own charge (result 3): with dispersion the vacancies supply below 0.8 % in 33 of 36 cases. The exception is host m02 with one of three dispersion methods, at 1 to 21 %; there the limit is about 2 to 4 %, lower than for 1 % Na, because only half of the Na is on Pb. Without dispersion they supply 6 to 99 % of the charge, above the limit in every case.
+
+> **Caution, 27 December 2026.** The limit depends exponentially on the Na energies, which are probably too large. The true limit may be several times lower, and then Na would trap less and real Na might not stay below it. Read this result as provisional.
 
 ![Two Na and the threshold](figures/fig2_two_na.png)
 
@@ -45,7 +50,7 @@ its own charge (result 3): with dispersion the vacancies supply below 0.8 % in 3
 | PBE without dispersion | 51 to 99 %, by host and PbI₂ content | 0.03 to 0.99 |
 | PBE with dispersion, three methods | 50 %; up to 56 % in m02 with D4 | below 0.01; up to 0.12 in m02 with D4 |
 
-The other half sits between the lattice sites, has the opposite charge, and repels the vacancy. So Na in equilibrium creates few vacancies, but only half of it can trap one. A share of 50 % is what charge balance gives; it is not a preference for the Pb site.
+The other half sits between the lattice sites, has the opposite charge, and repels the vacancy (the size of this repulsion is subject to the same caution). So Na in equilibrium creates few vacancies, but only half of it can trap one. A share of 50 % is what charge balance gives; it is not a preference for the Pb site.
 This rests on dispersion being included, and holds for equilibrium at 400 K. A real film may differ. How much Na dissolves cannot be given: it changes by orders of magnitude with the method.
 
 ![Site of Na](figures/fig8_na_site.png)
@@ -89,6 +94,7 @@ Whether heat weakens the repulsion is not resolved.
 
 La³⁺ or Y³⁺ on the Pb site should push out positively charged iodide vacancies. But Pb vacancies take up nearly all the extra charge. At 0.1 % La the number of iodide vacancies falls 4.5 times at best, and 1.3 times if the film starts with many. With dispersion much less dissolves and the gain is smaller:
 1.1 to 1.6 times in the middle of the PbI₂ range. The goal fixed beforehand was ten times; by those rules the verdict is "depends on dispersion".
+*Caution: how much La or Y dissolves was computed with atoms placed by a potential and may change (see the caution above). The limit of 4.5 times follows from charge balance and does not depend on these energies.*
 
 ![La and Y](figures/fig10_la_y.png)
 
@@ -100,7 +106,7 @@ One more graph, on the GA and Sr additives, is in [`figures/`](figures/), with c
 - Whether Bi shifts distant barriers on average, and, in DFT, what hops into or out of a dopant's first shell cost.
 - How Na behaves in a real film, away from equilibrium, and how much of it dissolves.
 - Whether heat weakens the Sr repulsion: the change from 0 K to 300 K is smaller than its uncertainty.
-- Whether the Bi energies survive relaxation in DFT (queued). For Na this was cancelled, because only half of it sits on the Pb site. For Sr, one near site in one host kept its repulsion.
+- How large the Na, Bi, La and Y energies are once all atoms can move. In DFT, Bi in one host keeps its repulsion with 70 or 100 atoms free, but it falls from +222 to +134 meV. No Na, La or Y cell with a vacancy has been relaxed in DFT. For Sr, one near site in one host kept its repulsion.
 - How strain changes the number of vacancies in a film: it depends on how they form, and a film held only in its plane has not been calculated.
 - Whether any of this holds in a real film, with grain boundaries and surfaces.
 

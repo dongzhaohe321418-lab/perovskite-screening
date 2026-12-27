@@ -3,6 +3,8 @@
 > **26 December 2026: Figure 2 is new.** The barrier tops of the first version were not true saddle points. More: [study 02](../../studies-2026-12/02-true-saddles/) and
 > [overview figure 3](../../../../figures/README.md). Figures 1 and 3 hold for Na on the Pb site only, and with dispersion only about half of the Na sits there (51 to 99 % in PBE alone; [study 06](../../studies-2026-12/06-site-check/)).
 
+> **Caution, 27 December 2026.** Figure 1 (Na and Bi) and Figure 3 use energies that are probably too large, because the atoms were held where a potential had placed them. Figure 3 depends on them exponentially and is provisional: the thresholds may be several times lower. Sr is not affected in this way. Letting 70 or 100 atoms move in DFT reduced Bi in host m30 from +222 to +134 meV. [Details](../../../../RESULTS_INDEX.md#caution-of-27-december-2026).
+
 These replace the three figures in [`../main-figures/`](../main-figures/), which stay there as the record of 3 December.
 All binding energies are PBE single points on geometries relaxed with an interatomic potential. DFT relaxation could change them.
 
@@ -21,6 +23,8 @@ hosts, `check_numbers.py` starts from the energies in `../dft-readings/batch8_re
 ## Figure 1. Na attracts the vacancy; Sr and Bi repel it
 
 ![Binding in four hosts](fig1_binding.png)
+
+*Caution, 27 December: the sizes for Na and Bi are probably too large (see top).*
 
 First-shell binding minus far-site binding of V_I(+) for a substituent on Pb (mean of Pb124 and Pb136 minus mean of Pb76 and
 Pb172). Negative means attraction. **All Na values here are for Na on the Pb site.** Na between the lattice sites
@@ -72,6 +76,8 @@ therefore too high and **superseded**. The Sr conclusion holds with a wider limi
 [`fig3_thresholds_one_host.csv`](fig3_thresholds_one_host.csv).)*
 
 ![Na and vacancies](fig3_na_vacancies.png)
+
+*Caution, 27 December: provisional. All thresholds and trapping factors here rest on Na energies that are probably too large (see top).*
 
 Site model at 300 K with 1 % Na on Pb. An iodide site has zero, one or two Na neighbours; "free" vacancies sit on sites with none.
 Energies: −131.8 meV beside one Na (Figure 1) and, between two Na, −502, −514, −480 and −282 meV (m02, m12, m16, m26; relative to far

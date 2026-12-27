@@ -1,5 +1,7 @@
 # 09. Can a little La or Y lower the number of vacancies?
 
+> **Caution, 27 December 2026.** How much La or Y dissolves was computed with atoms placed by a potential and may change once they can move; the size of the change is not known. The limit of 4.5 times follows from charge balance and does not depend on it. [Details](../../../../RESULTS_INDEX.md#caution-of-27-december-2026).
+
 **Answer (DFT energies in a defect model, two hosts): only a little.** At 0.1 % La the number of iodide vacancies falls 4.5 times at best, and 1.3 times if the film starts with many. The goal was ten times. By the rules fixed beforehand ([`PRESPEC.md`](PRESPEC.md)) the verdict is **"depends on dispersion"**:
 "not settled" in PBE, "drop" with dispersion, for La and Y in both hosts.
 

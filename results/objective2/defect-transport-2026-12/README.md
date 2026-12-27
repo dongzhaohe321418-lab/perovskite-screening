@@ -7,6 +7,8 @@
 > about half of the Na sits there (51 to 99 % in PBE alone); the rest is interstitial and repels the vacancy ([study 06](../studies-2026-12/06-site-check/)). **The migration barriers below are superseded** by DFT at true saddle
 > points ([study 02](../studies-2026-12/02-true-saddles/)). The text below is that of 3 December except where marked.
 
+> **Caution, 27 December 2026.** The energies of charged dopants here and in the subfolders (Na, Na pairs, Bi, La, Y and the other charged elements) are probably too large, because the atoms were held where a potential had placed them. Sr is not affected in this way. [Details](../../../RESULTS_INDEX.md#caution-of-27-december-2026).
+
 Research snapshot, 3 December 2026. The calculations ask whether a Pb-site dopant changes where a positively charged iodide vacancy prefers to sit and how difficult it is for the vacancy to hop. Static association and migration use different energy references. The three figures show which comparison each calculation supports. [Figures of 3 December (three-page PDF)](main-figures/main_figures.pdf) · [Detailed captions and assumptions (中文)](main-figures/figure_notes.md)
 
 | Question | Result and scope | Evidence |

@@ -140,4 +140,7 @@ for name, phrases in quotes.items():
     text = ' '.join(open(os.path.join(HERE, name), encoding='utf-8').read().split())
     for q in phrases: assert q in text, f'{name} does not say "{q}"'
     print(f'ok  {len(phrases)} statements in {os.path.normpath(os.path.join("figures", name))} quote these values')
-print(f'{count} headline numbers reproduced')
+bi = [json.load(open(f'{ST}/07-m30-relaxation/{f}_readout.json'))['Bi']['near_minus_far_meV'] for f in ('fixed', 'relaxed')]; check('Bi in host m30, near minus far: fixed, relaxed in DFT', bi, (222, 134), .51)
+for name in ('../README.md', '../RESULTS_INDEX.md', 'README.md', '../results/objective2/CURRENT_STATUS.md', '../results/objective2/studies-2026-12/README.md'):
+    assert 'aution, 27 December 2026' in (text := open(os.path.join(HERE, name), encoding='utf-8').read()) or '## Caution of 27 December 2026' in text, f'{name}: caution on charged dopants is missing'
+assert f'from +{bi[0]:.0f} to +{bi[1]:.0f} meV' in ' '.join(open(os.path.join(HERE, '../README.md'), encoding='utf-8').read().split()); print('ok  the caution on charged dopants is on all five overview pages'); print(f'{count} headline numbers reproduced')

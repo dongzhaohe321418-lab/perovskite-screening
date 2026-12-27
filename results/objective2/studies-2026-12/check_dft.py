@@ -20,6 +20,7 @@ def add(name, text, relaxed=False):
 
 
 for p in sorted(glob.glob(f'{HERE}/0[23467]-*/**/*.out.gz', recursive=True) + glob.glob(f'{HERE}/09-*/outputs/*.out.gz') + glob.glob(f'{HERE}/10-*/outputs/*.out.gz')):
+    if 'outputs_relaxed' in p: continue            # the Bi relaxations of 07 are read on their own below
     n = re.sub(r'(\.p1)?\.out\.gz$', '', os.path.basename(p)); add(n, gzip.open(p, 'rt', errors='replace').read(), 'bulk' in n)
 expected = 39 + 27 + 24 + 16 + 28 + 12 + 15 + 8 + 14 + 28      # 09 also holds two LaI3 relaxations that ran out of time; they are not counted
 assert len(E) == expected, f'{len(E)} converged outputs, expected {expected}'
@@ -188,11 +189,18 @@ for na, pbe, dis in (('1e-05', .9999, .9995), ('0.001', .9998, .95), ('0.01', .9
     v = [[c[0] for a in SRF if (a['disp'] == 'PBE') == p for c in a['acceptor'][na]] for p in (True, False)]; assert min(v[0]) >= pbe and min(v[1]) >= dis - 5e-4, (na, min(v[0]), min(v[1]))
     print(f'ok  {na} fixed acceptors per Pb, 1 % Sr: on Pb {100 * min(v[0]):.1f} to {100 * max(v[0]):.1f} % (PBE), {100 * min(v[1]):.1f} to {100 * max(v[1]):.1f} % (with dispersion)')
 
-print('\n07 Na and Bi in host m30, fixed geometry (meV)')
+print('\n07 Na and Bi in host m30, fixed geometry, and Bi relaxed (meV)')
 R = json.load(open(f'{HERE}/07-m30-relaxation/fixed_readout.json'))
 v = {el: [E[f's4_m30_{el}{j}o0_vac'] - E[f's4_m30_{el}{j}o0_novac'] for j in (136, 76)] for el in ('Na', 'Bi')}
 # the reference cells of m30 are private; they are the same for Na and Bi, so only the difference can be recomputed here
 check('Bi minus Na, near minus far', v['Bi'][0] - v['Bi'][1] - v['Na'][0] + v['Na'][1], R['Bi']['near_minus_far_meV'] - R['Na']['near_minus_far_meV'])
+def last(pattern):
+    t = ''.join(gzip.open(p, 'rt', errors='replace').read() for p in sorted(glob.glob(pattern))); assert 'bfgs converged' in t and 'JOB DONE' in t and 'convergence NOT achieved' not in t, pattern
+    return float(re.findall(r'^!\s+total energy\s+=\s+(-?\d+\.\d+)', t, re.M)[-1]) * RY
+C2 = {k: last(f'{HERE}/../s2/c2/raw/s2r_m30_{k}.p*.out.gz') for k in ('hostB136', 'VB136', 'hostB76', 'VB76')}
+bi = [last(f'{HERE}/07-m30-relaxation/outputs_relaxed/s4r_m30_Bi{j}o0_vac.p1.out.gz') - last(f'{HERE}/07-m30-relaxation/outputs_relaxed/s4r_m30_Bi{j}o0_novac.p1.out.gz') - C2[f'VB{j}'] + C2[f'hostB{j}'] for j in (136, 76)]
+check('Bi relaxed in DFT, 70 or 100 atoms free: near, far, near minus far', (*bi, bi[0] - bi[1]), (223.8, 89.3, 134.5)); own = json.load(open(f'{HERE}/07-m30-relaxation/relaxed_readout.json'))['Bi']
+assert own['valid_136'] and own['valid_76'] and abs(own['near_minus_far_meV'] - bi[0] + bi[1]) < .01; print('ok  relaxed_readout.json agrees, all four cells valid')
 print('\n10 cost of iodide defects against strain (meV per vacancy, for 1 % compression)')
 P = f'{HERE}/10-defect-cost-vs-strain'; D3 = json.load(open(f'{P}/d3_energies_eV.json')); own = json.load(open(f'{P}/strain_result.json')); LAB = dict(h='host', V='V127', I='Ii175', A='VA', Pb='VPb')
 SUM = {'F': (lambda e: e['V'] + e['I'] - 2 * e['h'], 2), 'P': (lambda e: 2 * e['V'] + e['Pb'] - 3 * e['h'], 3), 'A': (lambda e: e['V'] + e['A'] - 2 * e['h'], 2)}

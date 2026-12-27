@@ -1,22 +1,24 @@
 # Nine follow-up studies, December 2026
 
 One folder per question. Each folder has its rules, fixed before the result was read (`PRESPEC.md`), its inputs, its scripts and, where they
-exist, its results. Status: 26 December 2026, 02:30 UTC.
+exist, its results. Status: 27 December 2026.
 
 **How to read the evidence column.** *DFT*: energies from PBE (Quantum ESPRESSO). *Potential*: the learned potential ORB v3 only; DFT may
 change the number. *Lattice model*: a random-walk calculation with assumed energies.
 
 **Dispersion.** The DFT energies are PBE without dispersion unless stated. Adding it at fixed geometry moved near minus far of interstitial Na by at most 74 meV and the gain from 1 % compression from 40 to 37 meV, but raised the energy of an iodide vacancy by 0.40 to 0.52 eV. Conclusions on vacancy numbers therefore depend on it (study 06); for the Sr shifts and the other dopants it is untested here.
 
+> **Caution, 27 December 2026.** Energies of charged dopants (Na, Na pairs, Bi, La, Y; studies 01, 06, 07, 09) are probably too large, because the atoms were held where a potential had placed them. Sr is not affected in this way. [Details](../../../RESULTS_INDEX.md#caution-of-27-december-2026).
+
 | # | question | answer so far | evidence | status |
 |---|---|---|---|---|
-| [01](01-two-na-pairs/) | Do two Na hold a vacancy more strongly than two separate Na? | Yes in all four hosts, by 79 to 225 meV; how much depends on the host | DFT, fixed geometry | **done** |
+| [01](01-two-na-pairs/) | Do two Na hold a vacancy more strongly than two separate Na? | Yes in all four hosts, by 79 to 225 meV; how much depends on the host. Sizes probably too large (caution above) | DFT, fixed geometry | **done** |
 | [02](02-true-saddles/) | Do Sr and Bi shift the vacancy barrier at true saddle points? | Sr: by less than 14 meV beyond its first shell. Bi: undecided, single hops move by up to 49 meV. The earlier absolute barriers were too high | DFT at saddles from the potential | **done** beyond the first shell; at its edge potential only |
 | [03](03-barrier-vs-strain/) | Does strain change the barrier? | 1 % compression raises it by 40 meV, 1 % stretch lowers it by 45 meV. Squeezed only in its plane: about 15 to 18 meV per 1 % (estimate) | DFT at saddles from the potential | **done**, equal strain in three directions |
 | [04](04-sr-at-300K/) | Does Sr still repel the vacancy at 300 K? | Yes, +127 meV (95 % 110 to 143, eight hosts) | potential; energies checked by DFT in 4 of 8 hosts | **done** |
 | [05](05-dopant-coverage/) | How much can a dopant slow vacancies by blocking its neighbours? | About 2 % at 1 % dopant, 8 % at 5 % | lattice model | **done** |
 | [06](06-site-check/) | Do Na and Sr sit on the Pb site at all? | Na: with dispersion about half, the rest is interstitial and repels the vacancy; few vacancies form. Without dispersion 51 to 99 %. Sr: yes, more than 99.99 %, except beside about 1 % of fixed acceptors | DFT, four methods | **done** |
-| [07](07-m30-relaxation/) | Do the Na and Bi results survive DFT relaxation? | not known yet. At fixed geometry a fifth host agrees: Na −123, Bi +222 meV | DFT, fixed geometry | 4 Bi relaxations queued; 4 Na cancelled |
+| [07](07-m30-relaxation/) | Do the Na and Bi results survive DFT relaxation? | Bi: yes in one host, but smaller: +222 meV fixed, +134 meV relaxed with 70 or 100 atoms free. Na: not relaxed; −123 meV fixed | DFT | Bi **done**; 4 Na cancelled |
 | [08](08-second-host-dopants/) | Do nine more dopants behave the same in a second host? | not known yet | – | prepared, on hold |
 | [09](09-la-y-donors/) | Can a little La or Y lower the number of vacancies? | Only a little: 4.5 times at best at 0.1 % La, 1.3 times if the film starts with many. Verdict by the rules: depends on dispersion | DFT and defect model, two hosts | **done** |
 | [10](10-defect-cost-vs-strain/) | Does strain change the cost of a vacancy? | Not settled. With 1 % compression, a vacancy formed with an interstitial costs 40 to 73 meV more; if FAI leaves, −12 to +31 meV, depending on dispersion | DFT, fixed geometry, two hosts | **done**, equal strain in three directions |

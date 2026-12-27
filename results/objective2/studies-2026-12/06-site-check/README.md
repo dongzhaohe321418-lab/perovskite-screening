@@ -2,6 +2,8 @@
 
 ## Na
 
+> **Caution, 27 December 2026.** The repulsion between interstitial Na and the vacancy, and the attraction by Na on the Pb site, were computed at fixed geometry. The second is probably too large; the first was not estimated. The limit at which Na does harm, used below, may be several times lower. The site shares were not tested for this. [Details](../../../../RESULTS_INDEX.md#caution-of-27-december-2026).
+
 **Answer.** With dispersion forces included, about half of the Na sits on the Pb site (charge −1) and half between the lattice sites (charge +1), in all four hosts. The two balance each other, so few vacancies form. All 40 calculations are read.
 
 | share on the Pb site, % (PbI₂-poor / middle / PbI₂-rich) | m02 | m12 | m16 | m26 |
