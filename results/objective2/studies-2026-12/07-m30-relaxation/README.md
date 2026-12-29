@@ -13,13 +13,13 @@ All four Bi cells converged (44, 53, 63 and 69 steps) and passed the validity ch
 The near values use a valid reference. The difference between Bi and Sr needs no reference at all: near minus far, it falls from +97 meV (fixed) to +18 meV (relaxed). So the shrinking of Bi does not depend on VB76, but the size +134 does.
 
 **What this does not show.** (1) 163 (near) or 133 (far) atoms of the crystal were held fixed, so full relaxation could change the number further. (2) One host and one pair of sites, no dispersion.
-(3) It is a direct sign that fixed-geometry energies of charged dopants are too large. For Na, La and Y no relaxed value exists. **[Caution of 27 December](../../../../RESULTS_INDEX.md#caution-of-27-december-2026).**
+(3) It is a direct sign that fixed-geometry energies of charged dopants are too large. For Na this was confirmed in four other hosts ([study 11](../11-na-better-geometries/)); for La and Y no better value exists. **[Caution of 27 December](../../../../RESULTS_INDEX.md#caution-of-27-december-2026).**
 
 **The same cells at fixed geometry (DFT).** A fifth host agrees with the four earlier ones.
 
 | on Pb | m30, near minus far (meV) | mean of the four earlier hosts |
 |---|---|---|
-| Na | −123 | −132 |
+| Na | −123 | −132 (−56 at better positions, study 11) |
 | Bi | +222 | +209 |
 
 m30 uses one near and one far site, the others two of each, so it is not averaged with them.

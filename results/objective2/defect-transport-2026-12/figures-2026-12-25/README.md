@@ -3,7 +3,7 @@
 > **26 December 2026: Figure 2 is new.** The barrier tops of the first version were not true saddle points. More: [study 02](../../studies-2026-12/02-true-saddles/) and
 > [overview figure 3](../../../../figures/README.md). Figures 1 and 3 hold for Na on the Pb site only, and with dispersion only about half of the Na sits there (51 to 99 % in PBE alone; [study 06](../../studies-2026-12/06-site-check/)).
 
-> **Caution, 27 December 2026.** Figure 1 (Na and Bi) and Figure 3 use energies that are probably too large, because the atoms were held where a potential had placed them. Figure 3 depends on them exponentially and is provisional: the thresholds may be several times lower. Sr is not affected in this way. Letting 70 or 100 atoms move in DFT reduced Bi in host m30 from +222 to +134 meV (indicative only: one reference cell failed a validity check). [Details](../../../../RESULTS_INDEX.md#caution-of-27-december-2026).
+> **Update, 29 December 2026: Figure 3 is withdrawn, and the Na values of Figure 1 are superseded.** At better positions Na attracts the vacancy by 56 meV on average instead of 132, and by the rules fixed before those runs the thresholds and trapping factors are removed, not replaced ([study 11](../../studies-2026-12/11-na-better-geometries/)). Bi (Figure 1) is probably too large as well: letting 70 or 100 atoms move in DFT reduced it in host m30 from +222 to +134 meV (indicative only: one reference cell failed a validity check). Sr is not affected in this way. [Details](../../../../RESULTS_INDEX.md#caution-of-27-december-2026).
 
 These replace the three figures in [`../main-figures/`](../main-figures/), which stay there as the record of 3 December.
 All binding energies are PBE single points on geometries relaxed with an interatomic potential. DFT relaxation could change them.
@@ -24,7 +24,7 @@ hosts, `check_numbers.py` starts from the energies in `../dft-readings/batch8_re
 
 ![Binding in four hosts](fig1_binding.png)
 
-*Caution, 27 December: the sizes for Na and Bi are probably too large (see top).*
+*Superseded for Na, 29 December: −56 meV [−84, −28] at better positions. The size for Bi is probably too large (see top).*
 
 First-shell binding minus far-site binding of V_I(+) for a substituent on Pb (mean of Pb124 and Pb136 minus mean of Pb76 and
 Pb172). Negative means attraction. **All Na values here are for Na on the Pb site.** Na between the lattice sites
@@ -72,12 +72,12 @@ therefore too high and **superseded**. The Sr conclusion holds with a wider limi
 
 ## Figure 3. Vacancies that compensate Na can undo the trapping
 
+**WITHDRAWN, 29 December 2026.** Do not use the thresholds or trapping factors below. They rest on Na energies that better positions reduce by about half ([study 11](../../studies-2026-12/11-na-better-geometries/)). The text and the graph are kept as a record.
+
 *(Version 4, 26 December 2026: the pair energy is now known in four hosts, not one. The older one-host table is kept as
 [`fig3_thresholds_one_host.csv`](fig3_thresholds_one_host.csv).)*
 
 ![Na and vacancies](fig3_na_vacancies.png)
-
-*Caution, 27 December: provisional. All thresholds and trapping factors here rest on Na energies that are probably too large (see top).*
 
 Site model at 300 K with 1 % Na on Pb. An iodide site has zero, one or two Na neighbours; "free" vacancies sit on sites with none.
 Energies: −131.8 meV beside one Na (Figure 1) and, between two Na, −502, −514, −480 and −282 meV (m02, m12, m16, m26; relative to far

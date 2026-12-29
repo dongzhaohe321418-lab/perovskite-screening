@@ -7,14 +7,13 @@ numbers quoted here. Detailed versions of figures 1 to 3: [`figures-2026-12-25/`
 **Hosts** (m02, m12, …) are copies of the crystal FA₁₉Cs₁Pb₂₀I₆₀ with different Cs positions and FA directions. **Every binding value is for a dopant on the Pb site;** about half of the Na (figure 8) and nearly all of the Sr (figure 9) sit there; for the others it is untested.
 Intervals are 95 % t intervals over hosts. With four hosts they are wide and assume roughly normal scatter.
 
-> **Caution, 27 December 2026.** Energies of charged dopants (Na, Na pairs, Bi, La, Y; figures 1, 2, 8b and 10) are probably too large, because the atoms were held where a potential had placed them. Sr is not affected in this way. The numbers are unchanged until better DFT values exist. [Details](../RESULTS_INDEX.md#caution-of-27-december-2026).
+> **Caution, 27 December 2026 (updated 29 December).** Energies of Bi, La and Y (figures 1, 8b for interstitial Na, and 10) are probably too large or may change, because the atoms were held where a potential had placed them. Na on the Pb site is corrected in figures 1a, 2 and 8b. Sr is not affected in this way. [Details](../RESULTS_INDEX.md#caution-of-27-december-2026).
 
 | figure | evidence | n | data |
 |---|---|---|---|
-| 1a | DFT | 4 hosts | [`fig1_data.csv`](../results/objective2/defect-transport-2026-12/figures-2026-12-25/fig1_data.csv) |
+| 1a | DFT; Na at improved positions | 4 hosts | [`fig1_data.csv`](../results/objective2/defect-transport-2026-12/figures-2026-12-25/fig1_data.csv), [`na_better_geometry.csv`](../results/objective2/studies-2026-12/11-na-better-geometries/na_better_geometry.csv) |
 | 1b | DFT | 1 host | [`matrix_m02_table.csv`](../results/objective2/defect-transport-2026-12/dft-readings/matrix_m02_table.csv) |
-| 2a | DFT | 4 hosts, one pair of sites each | [`pair_readings.json`](../results/objective2/studies-2026-12/01-two-na-pairs/pair_readings.json) |
-| 2b | site model on DFT energies | – | [`na_threshold_model.py`](../results/objective2/defect-transport-2026-12/figures-2026-12-25/na_threshold_model.py) |
+| 2a, 2b | DFT at improved positions, old values for comparison | 4 hosts, one pair of sites each | [`na_better_geometry.csv`](../results/objective2/studies-2026-12/11-na-better-geometries/na_better_geometry.csv) |
 | 3 | DFT (filled), potential (open, orange) | 4 hops in 3 hosts | [`true_saddle_dft.csv`](../results/objective2/studies-2026-12/02-true-saddles/true_saddle_dft.csv), [`true_saddle_orb.csv`](../results/objective2/studies-2026-12/02-true-saddles/true_saddle_orb.csv) |
 | 4a | DFT; dashed line: potential | the same 4 hops | [`strain_dft.csv`](../results/objective2/studies-2026-12/03-barrier-vs-strain/strain_dft.csv) |
 | 4b | DFT without and with dispersion | 2 hosts | [`strain_defects.csv`](../results/objective2/studies-2026-12/10-defect-cost-vs-strain/strain_defects.csv) |
@@ -23,7 +22,7 @@ Intervals are 95 % t intervals over hosts. With four hosts they are wide and ass
 | 6 | lattice model | 4 dopant arrangements per point | [`blocking_limit.csv`](../results/objective2/studies-2026-12/05-dopant-coverage/blocking_limit.csv) |
 | 7 | potential and DFT | 9 to 12 hosts | [`WP2B_RESULT.md`](../results/objective2/dopant_shell/WP2B_RESULT.md) section 3, [`CORPUS108_RESULT.md`](../results/objective2/paired_pilot/CORPUS108_RESULT.md) |
 | 8a | DFT without and with dispersion (three methods), defect model at 400 K | 4 hosts | [`na_site_readings.csv`](../results/objective2/studies-2026-12/06-site-check/results/na_site_readings.csv) |
-| 8b | DFT | 4 hosts | [`na_read1.json`](../results/objective2/studies-2026-12/06-site-check/results/na_read1.json), [`fig1_data.csv`](../results/objective2/defect-transport-2026-12/figures-2026-12-25/fig1_data.csv) |
+| 8b | DFT; Na on Pb at improved positions | 4 hosts | [`na_read1.json`](../results/objective2/studies-2026-12/06-site-check/results/na_read1.json), [`na_better_geometry.csv`](../results/objective2/studies-2026-12/11-na-better-geometries/na_better_geometry.csv) |
 | 9 | DFT without and with dispersion (three methods), defect model at 400 K | 4 hosts | [`sr_final.json`](../results/objective2/studies-2026-12/06-site-check/sr/results/sr_final.json) |
 | 10 | DFT without and with dispersion, defect model at 400 K | 2 hosts | [`la_y_table.csv`](../results/objective2/studies-2026-12/09-la-y-donors/la_y_table.csv) |
 
@@ -31,22 +30,20 @@ Intervals are 95 % t intervals over hosts. With four hosts they are wide and ass
 
 ![Figure 1](fig1_dopant_binding.png)
 
-Energy of the vacancy next to the dopant minus far from it; negative means attraction. (a) Open marks: hosts. Bars: mean and 95 % interval. Na −132 [−165, −98], Sr +138 [96, 180], Bi
+Energy of the vacancy next to the dopant minus far from it; negative means attraction. (a) Open marks: hosts. Bars: mean and 95 % interval. Na −56 [−84, −28], Sr +138 [96, 180], Bi
 +209 [159, 259] meV. The order of Sr and Bi is not resolved (paired difference +71 [−11, +153]). (b) Twelve elements in host m02, exploratory. Ag is hatched because its value was
 withdrawn: it leaves the Pb site. **Not shown:** In (+1), which reads −64 meV, against the trend. Its DFT forces were 0.33 eV/Å (0.06 to 0.21 for the others) and its two near sites differ by 169 meV; this limit was set after its value was seen. Zn left the Pb site and was not computed in DFT.
 A fifth host, not drawn, agrees (m30, one near and one far site): Na −123, Bi +222 meV. After DFT relaxation Bi falls to +134 meV there (indicative only: one reference cell failed a validity check).
-*Caution (27 December):* the sizes for charged elements are probably too large; in m26 the attraction by Na may vanish. *Limits:* fixed geometry; one near Sr site in one host was relaxed in DFT and kept its repulsion.
+*Caution:* the sizes for charged elements in (b), Na included, and for Bi in (a) are at the old positions and probably too large. Grey in (a): the old Na values (mean −132), superseded. *Limits:* FA and Cs held fixed for Na, all atoms for Bi and Sr; one near Sr site in one host was relaxed in DFT and kept its repulsion.
 
-## Figure 2. A pair of Na traps more strongly, but Na helps only below a threshold
+## Figure 2. At better positions Na binds the vacancy less, and a pair still more than two single Na
 
 ![Figure 2](fig2_two_na.png)
 
-(a) Binding of a vacancy between two Na (filled) against twice a single Na (hatched). Numbers: the difference. It is −225, −213, −206 and −79 meV. For the three new hosts the mean is −166
-[−353, +21]: the sign repeats, but m26 is so different that the interval includes zero. (b) Each Na on Pb carries charge −1. If vacancies compensate more than the plotted share of it, 1 % Na leaves more
-mobile vacancies than the undoped crystal. Dotted lines: mobile-ion densities measured in devices ([arXiv:2508.19403](https://arxiv.org/abs/2508.19403), a preprint), read as if every ion were a vacancy.
-**Where real Na lies.** From the data of figure 8: with dispersion the share is below 0.8 % in 33 of 36 cases, below the limit. In m02 with D4 it is 21, 5.7 and 1.4 %, above the limit in the first two. (Each case is compared with the limit for the Na that is actually on Pb. For the 0.5 to 0.6 % in m02 this is 2 % at a native content of 10⁻⁵ and 4 % at 5 × 10⁻⁵, lower than the plotted lines for 1 %.) Without dispersion it is 6 to 99 %, above the limit for the two lower contents in all twelve cases. This joins a 400 K and a 300 K model, so it is a consistency check only.
-**Caution (27 December): this figure is provisional.** Both panels use Na energies that are probably too large. The lines in (b) depend on them exponentially and may be several times lower, so real Na might not lie below them.
-*Limits:* for Na on the Pb site (see figure 8); 1 % Na is assumed and may exceed what dissolves; Na placed at random at 300 K; the native vacancy content is an input, not a result.
+(a) Binding of a vacancy between two Na (filled) against twice a single Na (hatched), at the improved positions. Numbers: the difference, −182, −144, −155 and −30 meV; mean −128 [−235, −21]. (b) What moving Pb, I and Na changed: one Na, first shell minus far, from −129 to −56 meV on average [−84, −28];
+a pair, relative to two far Na, from −439 to −241 meV.
+**Withdrawn (29 December 2026):** the earlier panel (b), a limit on the share of the Na charge that vacancies may compensate. It depended exponentially on the old energies. By the rules fixed before the runs it is removed, not redrawn. The withdrawn version stays as a record in [`figures-2026-12-25/`](../results/objective2/defect-transport-2026-12/figures-2026-12-25/).
+*Limits:* Na on the Pb site only (see figure 8); FA and Cs held fixed; one geometry per cell, 0 K, no dispersion. Single hosts are uncertain by some tens of meV: a cross-check, which is not DFT, would move one Na in m02 by another −37 meV. No trapping factor is given.
 
 ## Figure 3. Beyond its first shell, Sr changes the barrier by less than the thermal energy; for Bi the mean shift is undecided
 
@@ -91,7 +88,7 @@ Change of the barrier by GA or Sr in the crystal, with 95 % intervals. Grey: ±5
 
 (a) Share of the dissolved Na on the Pb site at 400 K, by host. To the right, more PbI₂ is present. Open symbols: PBE without dispersion, 51 to 99 %. Thick lines: with dispersion by D3(0), D3(BJ) or D4. All give 50 % in all four hosts, except D4 in m02 (56 to 50 %, filled circles). Nearly all the rest is interstitial.
 (b) Na on the Pb site attracts the vacancy, interstitial Na repels it (PBE: 304, 360, 261, 97 meV; it repels with every dispersion method, 115 to 379 meV). Hatched: an FA ion turned in one of the cells, so these two values are less certain.
-*Caution (27 December):* the sizes in (b) are at fixed geometry. Those for Na on the Pb site are probably too large; those for interstitial Na were not estimated.
+*Caution:* in (b) Na on the Pb site is at the improved positions of [study 11](../results/objective2/studies-2026-12/11-na-better-geometries/). Interstitial Na is at the old ones, and its size may change.
 *Limits:* 50 % is what charge balance gives when the two kinds of Na compensate each other, not a preference for the Pb site. Dispersion is added at PBE geometries. The geometries are improved by an interpolation between two DFT points in m02 and m26, and by their mean in m12 and m16; this departs from the rules
 fixed beforehand, but with dispersion the result is the same without it. Equilibrium only: no surfaces, grain boundaries or kinetics. The amount of Na that dissolves is not given, because it changes by orders of magnitude with the method.
 

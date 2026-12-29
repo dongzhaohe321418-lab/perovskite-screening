@@ -2,7 +2,7 @@
 
 > **Note, 2026-12-25.** The figures were redrawn after this review: [`../figures-2026-12-25/`](../figures-2026-12-25/). Two statements below are withdrawn: the title "Same order in four hosts" (Sr and Bi are not ordered in m26) and the compensation threshold of 0.4 to 2 % with its dilution factors.
 
-> **Caution, 2026-12-27.** The energies of charged dopants below are at fixed geometry and probably too large; Sr is not affected in this way. [Details](../../../../RESULTS_INDEX.md#caution-of-27-december-2026).
+> **Caution, 2026-12-27.** The energies of charged dopants below are at fixed geometry and probably too large; Sr is not affected in this way. [Details](../../../../RESULTS_INDEX.md#caution-of-27-december-2026). **2026-12-29:** the Na values are superseded by [study 11](../../studies-2026-12/11-na-better-geometries/), and the compensation threshold is withdrawn.
 
 Scope: local files only. The node was not started or contacted; nothing was queued. Sources: `batch4_readings.json`, `batch6_readings.json`, `batch8_readings.json`, `neb_dft_readings.json`, the archived c3b and C2 outputs, and Codex's `figures-20261201/` (three PNGs, `double_Na_cycle.csv`). The numbers below were recomputed from raw pw.x energies.
 

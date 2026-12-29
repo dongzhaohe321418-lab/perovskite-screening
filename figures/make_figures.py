@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Draw the eight overview figures from data files in this repository. usage: python figures/make_figures.py
+"""Draw the ten overview figures from data files in this repository. usage: python figures/make_figures.py
 Needs numpy, scipy and matplotlib. Every number is read from the files named in the code; the only typed values are the GA/Sr
 intervals of figure 7, copied from section 3 of results/objective2/dopant_shell/WP2B_RESULT.md."""
-import csv, importlib.util, json, os, re
+import csv, json, os, re
 import numpy as np
 from scipy import stats
 import matplotlib
@@ -43,12 +43,20 @@ def caution(fig, s):
     fig.supxlabel(s, fontsize=8, color='#A33A00', x=.01, ha='left')
 
 
+def na_new():
+    """Na at the improved positions and at the old ones: {(host, quantity): (old, new)}, results/objective2/studies-2026-12/11-na-better-geometries/."""
+    return {(r['host'], r['quantity']): (float(r['old_meV']), float(r['new_meV'])) for r in table(f'{ST}/11-na-better-geometries/na_better_geometry.csv')}
+
+
 def fig1():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.75), layout='constrained', width_ratios=[1, 1.5])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.95), layout='constrained', width_ratios=[1, 1.5])
     rows = [r for r in table(f'{DT}/figures-2026-12-25/fig1_data.csv') if r['host'] in HOSTS]
     off = np.linspace(-.27, .0, 4)
     for x, (el, c) in enumerate((('Na', BLUE), ('Sr', DARK), ('Bi', ORANGE))):
         v = {r['host']: float(r['first_minus_far_meV']) for r in rows if r['substituent'] == el}
+        if el == 'Na':              # new values in colour, the old ones in grey
+            for h, o in zip(HOSTS, off): a.plot(x + o, v[h], HMARK[h], color='#9A9A9A', ms=4.5, mfc='white', mew=1)
+            a.text(.32, -135, 'grey: Na at the old\npositions, superseded', fontsize=8, color=GREY, va='center'); v = {h: na_new()[h, 'E1'][1] for h in HOSTS}
         for h, o in zip(HOSTS, off):
             a.plot(x + o, v[h], HMARK[h], color=c, ms=5, mfc='white', mew=1.2, label=h if x == 1 else None)
         m, e = interval(list(v.values())); a.errorbar(x + .22, m, e, fmt='_', color=c, ms=12, mew=2.2, lw=2, capsize=4)
@@ -75,36 +83,30 @@ def fig1():
     for ax in (a, b):
         ax.axhline(0, color='k', lw=.8); ax.grid(axis='y', color='#E6E6E6', lw=.6); ax.set_axisbelow(True)
     a.set_ylabel('Binding to the iodide vacancy (meV)\n← attracts      repels →')
-    letter(a, 'a', -.3); letter(b, 'b'); caution(fig, 'Caution (27 Dec 2026): atoms held fixed. The sizes for charges −1 and +1 are probably too large; Sr stands.')
+    letter(a, 'a', -.3); letter(b, 'b'); caution(fig, 'Caution: only Na in (a) is at improved positions (29 Dec 2026). Elsewhere the atoms were held where a potential put them:\nthe sizes for charges −1 and +1 in (b) and for Bi in (a) are probably too large. Sr stands.')
     return save(fig, 'fig1_dopant_binding.png')
 
 
 def fig2():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 4.0), layout='constrained')
-    R = json.load(open(f'{ST}/01-two-na-pairs/pair_readings.json'))
+    """Na and Na pairs at the improved positions (study 11). The earlier panel (b), a threshold, was withdrawn on 29 December 2026."""
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.9), layout='constrained', width_ratios=[1.15, 1]); R = na_new()
     for x, h in enumerate(HOSTS):
-        r = R[h]['Na']
-        a.bar(x - .2, r['sum_singles'], .37, facecolor='white', edgecolor=BLUE, lw=1.2, hatch='///', label='two single Na, added' if x == 0 else None)
-        a.bar(x + .2, r['Eb2'], .37, color=BLUE, label='two Na together' if x == 0 else None)
-        a.text(x + .2, r['Eb2'] - 10, f"{r['excess']:.0f}".replace('-', '−'), ha='center', va='top', fontsize=8)
-    a.axhline(0, color='k', lw=.8); a.set_xticks(range(4), HOSTS); a.set_ylim(-760, 20); a.set_xlabel('Host (number: extra binding, meV)')
+        two, one = R[h, 'pair'][1], R[h, 'singles'][1]
+        a.bar(x - .2, one, .37, facecolor='white', edgecolor=BLUE, lw=1.2, hatch='///', label='two single Na, added' if x == 0 else None)
+        a.bar(x + .2, two, .37, color=BLUE, label='two Na together' if x == 0 else None)
+        a.text(x + .2, min(two, 0) - 8, f"{R[h, 'excess'][1]:.0f}".replace('-', '−'), ha='center', va='top', fontsize=8)
+    a.axhline(0, color='k', lw=.8); a.set_xticks(range(4), HOSTS); a.set_ylim(-480, 60); a.set_xlabel('Host (number: extra binding, meV)'); a.grid(axis='y', color='#E6E6E6', lw=.6); a.set_axisbelow(True)
     a.set_ylabel('Binding of a vacancy next to Na (meV)'); a.legend(loc='lower left'); a.set_title('A pair of Na holds a vacancy more\nstrongly than two single Na')
-    os.environ.setdefault('CS_WORKDIR', HERE)  # keeps the model from redrawing its own figure
-    here = os.getcwd(); os.chdir(f'{DT}/figures-2026-12-25')
-    spec = importlib.util.spec_from_file_location('na_threshold_model', 'na_threshold_model.py'); M = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(M); os.chdir(here)
-    plt.rcParams.update(STYLE)
-    v = np.logspace(-6, -2.4, 80)
-    for h, c, ls, l in (('m02', BLUE, '-', 'pair energy of m02, m12 or m16'), ('m26', ORANGE, '--', 'pair energy of m26')):
-        b.plot(v, [M.threshold(x, M.E1, M.HOSTS[h][1]) for x in v], color=c, ls=ls, lw=2, label=l)
-    for d, l, ha in ((1.8e17, 'fresh\ndevices', 'right'), (1.4e18, 'aged\nMAPbI$_3$', 'right'), (4.4e18, 'aged triple\ncation', 'left')):
-        b.axvline(d * M.VOL, color=GREY, lw=.8, ls=':', ymax=.78); b.text(d * M.VOL * (.93 if ha == 'right' else 1.07), .115, l, fontsize=8, ha=ha, va='bottom')
-    box = dict(facecolor='white', edgecolor='none', pad=1)
-    b.text(1.3e-6, 11, 'above: Na adds\nmobile vacancies', fontsize=8, bbox=box); b.text(6e-5, .75, 'below: Na\nremoves them', fontsize=8, bbox=box)
-    b.set(xscale='log', yscale='log', xlim=(1e-6, 4e-3), ylim=(.1, 900)); b.set_yticks([.1, 1, 10, 100], ['0.1', '1', '10', '100']); b.legend(loc='upper left')
-    b.set_xlabel('Native iodide vacancies per formula unit'); b.set_ylabel('Threshold: share of Na charge\ncompensated by vacancies (%)')
-    b.set_title('Trapping by 1 % random Na helps\nonly below the line')
-    letter(a, 'a', -.2); letter(b, 'b', -.22); caution(fig, 'Caution (27 Dec 2026): provisional. Atoms held fixed, so the Na energies are probably too large.\nThe lines in (b) depend on them exponentially and may be several times lower.')
+    for x0, k, c in ((0, 'E1', BLUE), (2, 'E2', GREEN)):
+        for h in HOSTS:
+            b.plot([x0, x0 + 1], R[h, k], marker=HMARK[h], color=c, lw=1, ms=5, mfc='white', mew=1.2, alpha=.75)
+        m = [np.mean([R[h, k][i] for h in HOSTS]) for i in (0, 1)]; b.plot([x0, x0 + 1], m, '_-', color=c, lw=2.6, ms=14, mew=2.6)
+        b.text(x0 + .5, 22, {'E1': 'one Na', 'E2': 'pair of Na'}[k], color=c, ha='center', va='bottom')
+        b.text(x0 + 1.2, m[1], f'{m[1]:.0f}'.replace('-', '−'), color=c, va='center', fontsize=8); b.text(x0 - .2, m[0], f'{m[0]:.0f}'.replace('-', '−'), color=c, va='center', ha='right', fontsize=8)
+    b.axhline(0, color='k', lw=.8); b.set_xticks([0, 1, 2, 3], ['old', 'new', 'old', 'new']); b.set_xlim(-.75, 3.75); b.set_ylim(-560, 80); b.grid(axis='y', color='#E6E6E6', lw=.6); b.set_axisbelow(True)
+    b.set_xlabel('Positions of Pb, I and Na'); b.set_ylabel('Binding relative to far Na (meV)'); b.set_title('At better positions, Na binds the\nvacancy about half as strongly')
+    b.legend(handles=[plt.Line2D([], [], marker=HMARK[h], ls='', color=GREY, mfc='white', mew=1.2, ms=5, label=h) for h in HOSTS] + [plt.Line2D([], [], color=GREY, lw=2.6, label='mean')], loc='lower left', ncols=1, handletextpad=.4)
+    letter(a, 'a', -.2); letter(b, 'b', -.22); caution(fig, 'The threshold shown here before was withdrawn on 29 Dec 2026.\nFA and Cs were held fixed; the value of a single host is uncertain by some tens of meV.')
     return save(fig, 'fig2_two_na.png')
 
 
@@ -224,7 +226,7 @@ def fig8():
     a.set_xlim(-.215, .015); a.set_ylim(28, 104); a.set_xticks([-.2, -.15, -.1, -.05, 0], ['−0.20', '−0.15', '−0.10', '−0.05', '0']); a.legend(loc='lower left', ncols=4, columnspacing=1, handlelength=1.6)
     a.set_xlabel('PbI$_2$ chemical potential (eV); 0 = with solid PbI$_2$'); a.set_ylabel('Share of dissolved Na on the Pb site (%)')
     a.set_title('With dispersion, half of the Na sits on\nthe Pb site and half between the sites')
-    N = {r['host']: float(r['first_minus_far_meV']) for r in table(f'{DT}/figures-2026-12-25/fig1_data.csv') if r['substituent'] == 'Na'}
+    N = {h: na_new()[h, 'E1'][1] for h in HOSTS}
     I = json.load(open(f'{ST}/06-site-check/results/na_read1.json'))['assoc_meV']
     for x, h in enumerate(HOSTS):
         b.bar(x - .2, N[h], .37, color=BLUE, label='on the Pb site' if x == 0 else None)
@@ -232,7 +234,7 @@ def fig8():
         b.bar(x + .2, I[h]['near_minus_far'], .37, facecolor='white' if flag else ORANGE, edgecolor=ORANGE, hatch='////' if flag else None, lw=1, label={0: 'interstitial', 2: 'interstitial, FA turned'}.get(x))
     b.axhline(0, color='k', lw=.8); b.grid(axis='y', color='#E6E6E6', lw=.6); b.set_axisbelow(True); b.set_xticks(range(4), HOSTS); b.set_xlabel('Host'); b.set_ylim(-190, 640)
     b.legend(loc='upper left'); b.set_ylabel('Binding to the iodide vacancy (meV)\n← attracts      repels →'); b.set_title('Only Na on the Pb site attracts\nthe vacancy')
-    letter(a, 'a', -.15); letter(b, 'b', -.3); caution(fig, 'Caution (27 Dec 2026): (b) has atoms held fixed; the attraction is probably too large, the repulsion may change too.')
+    letter(a, 'a', -.15); letter(b, 'b', -.3); caution(fig, 'In (b), Na on the Pb site is at improved positions (29 Dec 2026). Interstitial Na is not, so its size may change.')
     return save(fig, 'fig8_na_site.png')
 
 

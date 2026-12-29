@@ -4,13 +4,13 @@ Perovskite solar cells age partly because iodide ions move, and they move throug
 additives and strain change where a vacancy sits and how easily it hops. The aim is a more stable cell.
 
 **This README is a navigation page only.** The short answers below repeat [`RESULTS_INDEX.md`](RESULTS_INDEX.md), which gives the scope, the sources and
-the limits of each. Updated 27 December 2026.
+the limits of each. Updated 29 December 2026.
 
 ## How sure is each result?
 
 | level | meaning |
 |---|---|
-| **DFT** | energies from density-functional theory (PBE). The atoms were placed by an interatomic potential and not relaxed in DFT, unless stated |
+| **DFT** | energies from density-functional theory (PBE). The atoms were placed by an interatomic potential and not relaxed in DFT, unless stated. For Na on the Pb site the potential was corrected with DFT forces |
 | **Potential only** | from a machine-learned potential. Not confirmed by DFT unless stated; the number may change |
 | **Lattice model** | a random-walk calculation with stated input energies |
 
@@ -20,28 +20,26 @@ perfect apart from the defects studied: no grain boundaries, no surfaces.
 **One limit of the method.** PBE leaves out dispersion forces. Tested by adding them at fixed geometry: the attraction or repulsion between interstitial Na and a vacancy moved by
 at most 74 meV, and the gain from 1 % compression from 40 to 37 meV. But the cost of making a vacancy rose by 0.40 to 0.52 eV. So results on *how many* vacancies form are much less certain than results on *where* they sit. For the other dopants this has not been tested.
 
-> **Caution, 27 December 2026: the energies of charged dopants are probably too large.** The values for Na, Na pairs, Bi, La and Y were computed with the atoms held where a potential had placed them. Letting atoms move in DFT reduced the one case tested (Bi in one host) from +222 to +134 meV; the second value has a reservation, because one reference cell failed a validity check. An estimate, which is not DFT, points the same way for all of them.
-> The Na limit in result 2 is the most exposed. **The Sr result stands:** it rests on eight hosts, with all atoms moving at 300 K (result 7). No number below has been replaced, because no better DFT values exist yet. [What is affected and how sure this is](RESULTS_INDEX.md#caution-of-27-december-2026).
+> **Caution, 27 December 2026 (updated 29 December): the energies of Bi, La and Y are probably too large.** They were computed with the atoms held where a potential had placed them. For Na this is now corrected: at better positions, 48 DFT runs give less than half of the old attraction (−56 instead of −129 meV), and the values below are the new ones.
+> For Bi, letting atoms move in DFT in one host reduced the repulsion from +222 to +134 meV; the second value has a reservation, because one reference cell failed a validity check. An estimate, which is not DFT, points the same way for La and Y. **The Sr result stands:** it rests on eight hosts, with all atoms moving at 300 K (result 7). [What is affected and how sure this is](RESULTS_INDEX.md#caution-of-27-december-2026).
 
 ## Main results
 
 ### 1. Charge decides whether a dopant on the Pb site attracts the vacancy (DFT)
 
-For a dopant next to the vacancy, compared with one far away: Na (−1) attracts it by 132 meV [95 % interval 98 to 165]. Bi (+1) repels it by 209 meV [159 to 259]. Sr (0) also repels it, by 138 meV [96 to 180], but other neutral elements go either way. Four arrangements of the
-crystal ("hosts"). *Caution: the sizes for Na and Bi are probably too large (see above); that for Sr stands.* The order of Sr and Bi is not resolved. One
+For a dopant next to the vacancy, compared with one far away: Na (−1) attracts it by 56 meV [95 % interval 28 to 84]. Bi (+1) repels it by 209 meV [159 to 259]. Sr (0) also repels it, by 138 meV [96 to 180], but other neutral elements go either way. Four arrangements of the
+crystal ("hosts"). *Caution: the size for Bi is probably too large (see above); that for Sr stands.* The order of Sr and Bi is not resolved. One
 charged element, In (+1), did not fit the trend and was set aside after its value was seen ([details](figures/README.md)).
 
 ![Binding of the vacancy to dopants](figures/fig1_dopant_binding.png)
 
-### 2. Two Na trap a vacancy more strongly, but this helps only if Na brings few vacancies with it (DFT and site model)
+### 2. Two Na hold a vacancy more strongly than one, but whether Na slows iodide is not settled (DFT)
 
-A Na pair adds 79 to 225 meV of binding, depending on the host. But Na on Pb is negatively charged, and vacancies may supply the balancing charge. If they supply more than about 1 to 5 % of it, 1 % Na leaves more mobile
-vacancies than there were without it (native content 10⁻⁵ to 5 × 10⁻⁵ per formula unit; 16 to 41 % at the ion contents of aged devices). **With these energies real Na mostly stays below this limit,** because it balances
-most of its own charge (result 3): with dispersion the vacancies supply below 0.8 % in 33 of 36 cases. The exception is host m02 with one of three dispersion methods, at 1 to 21 %; there the limit is about 2 to 4 %, lower than for 1 % Na, because only half of the Na is on Pb. Without dispersion they supply 6 to 99 % of the charge, above the limit in every case.
+At the improved positions a Na pair adds 30 to 182 meV of binding, depending on the host. FA and Cs were held fixed, so the size for a single host is uncertain by some tens of meV.
 
-> **Caution, 27 December 2026.** The limit depends exponentially on the Na energies, which are probably too large. The true limit may be several times lower, and then Na would trap less and real Na might not stay below it. Read this result as provisional.
+**Withdrawn on 29 December 2026:** the limit of 1 to 5 % of the Na charge, above which Na would add mobile vacancies, and the statement that Na traps vacancies strongly. Both rested on the old, too large Na energies and depend on them exponentially. By the rules fixed before the new runs they are removed, not replaced ([study 11](results/objective2/studies-2026-12/11-na-better-geometries/)).
 
-![Two Na and the threshold](figures/fig2_two_na.png)
+![Na and Na pairs, before and after](figures/fig2_two_na.png)
 
 ### 3. With dispersion, half of the Na sits on the Pb site and balances the other half (DFT)
 
@@ -50,7 +48,7 @@ most of its own charge (result 3): with dispersion the vacancies supply below 0.
 | PBE without dispersion | 51 to 99 %, by host and PbI₂ content | 0.03 to 0.99 |
 | PBE with dispersion, three methods | 50 %; up to 56 % in m02 with D4 | below 0.01; up to 0.12 in m02 with D4 |
 
-The other half sits between the lattice sites, has the opposite charge, and repels the vacancy (the size of this repulsion is subject to the same caution). So Na in equilibrium creates few vacancies, but only half of it can trap one. A share of 50 % is what charge balance gives; it is not a preference for the Pb site.
+The other half sits between the lattice sites, has the opposite charge, and repels the vacancy (the size of this repulsion is from the old positions and may change). So Na in equilibrium creates few vacancies (with dispersion they balance below 0.8 % of the charge of Na on Pb in 33 of 36 cases, and 1 to 21 % in m02 with one method), but only half of it can attract one. A share of 50 % is what charge balance gives; it is not a preference for the Pb site.
 This rests on dispersion being included, and holds for equilibrium at 400 K. A real film may differ. How much Na dissolves cannot be given: it changes by orders of magnitude with the method.
 
 ![Site of Na](figures/fig8_na_site.png)
@@ -106,11 +104,12 @@ One more graph, on the GA and Sr additives, is in [`figures/`](figures/), with c
 - Whether Bi shifts distant barriers on average, and, in DFT, what hops into or out of a dopant's first shell cost.
 - How Na behaves in a real film, away from equilibrium, and how much of it dissolves.
 - Whether heat weakens the Sr repulsion: the change from 0 K to 300 K is smaller than its uncertainty.
-- How large the Na, Bi, La and Y energies are once all atoms can move. In DFT, Bi in one host keeps its repulsion with 70 or 100 atoms free, but it falls from +222 to +134 meV (one reference cell failed a validity check). No Na, La or Y cell with a vacancy has been relaxed in DFT. For Sr, one near site in one host kept its repulsion.
+- Whether Na slows iodide in the end: the attraction is weak, and how strongly it traps is uncertain by about five times.
+- How large the Bi, La and Y energies are once all atoms can move. In DFT, Bi in one host keeps its repulsion with 70 or 100 atoms free, but it falls from +222 to +134 meV (one reference cell failed a validity check). No La or Y cell with a vacancy has been relaxed in DFT, and for Na the FA and Cs ions were held fixed. For Sr, one near site in one host kept its repulsion.
 - How strain changes the number of vacancies in a film: it depends on how they form, and a film held only in its plane has not been calculated.
 - Whether any of this holds in a real film, with grain boundaries and surfaces.
 
-Status of each calculation: [table of the ten current studies](results/objective2/studies-2026-12/).
+Status of each calculation: [table of the eleven current studies](results/objective2/studies-2026-12/).
 
 ## Where to look
 
@@ -118,7 +117,7 @@ Status of each calculation: [table of the ten current studies](results/objective
 |---|---|
 | **Every current conclusion**, one entry per question | [`RESULTS_INDEX.md`](RESULTS_INDEX.md) |
 | The graphs, their data and the script | [`figures/`](figures/) |
-| The ten current studies (December 2026) | [`results/objective2/studies-2026-12/`](results/objective2/studies-2026-12/) |
+| The eleven current studies (December 2026) | [`results/objective2/studies-2026-12/`](results/objective2/studies-2026-12/) |
 | Dopant–vacancy data and raw DFT outputs | [`results/objective2/defect-transport-2026-12/`](results/objective2/defect-transport-2026-12/) |
 | Detailed figures of the dopant–vacancy work | [`figures-2026-12-25/`](results/objective2/defect-transport-2026-12/figures-2026-12-25/) |
 | The eight-host test, rules fixed beforehand (November 2026) | [`S2B_RESULT.md`](results/objective2/s2/S2B_RESULT.md) |
@@ -140,7 +139,8 @@ Needs Python with numpy, scipy and matplotlib; no DFT code.
 python figures/check_headlines.py      # recomputes the headline numbers and checks that this page quotes them
 python figures/make_figures.py         # redraws the ten graphs
 python results/objective2/studies-2026-12/check_dft.py                   # barriers, strain, 300 K check, sites of Na and Sr, La and Y, from raw DFT outputs
-python results/objective2/studies-2026-12/01-two-na-pairs/check_pairs.py # Na pairs, from raw DFT outputs
+python results/objective2/studies-2026-12/01-two-na-pairs/check_pairs.py # Na pairs at the old positions, from raw DFT outputs
+python results/objective2/studies-2026-12/11-na-better-geometries/check_na.py  # Na and Na pairs at the new positions, from raw DFT outputs
 python results/objective2/defect-transport-2026-12/figures-2026-12-25/check_numbers.py   # detailed figures, from raw DFT outputs
 python scripts/20_test_checks.py       # Regression suite (54 groups); run from this folder
 python results/objective2/studies-2026-12/05-dopant-coverage/blocking_limit.py           # rebuilds the lattice-model table
