@@ -55,3 +55,21 @@ Growth is not equilibrium, so films may hold more or less dopant. La or Y as an 
 - **Which dopant energy is used.** The four Pb sites of a host are combined at 400 K: E(dopant) = -kT ln[mean of exp(-E_i/kT)]. The same formula is used in m02 and m26. The spread over the sites is reported.
 - **Pb124 in m26.** The relaxed cells of the second-host study are used unchanged, so that both studies share one run. For Pb124 that study found a second FA orientation that is lower by 28 meV (La) and 25 meV (Y) in the learned potential. It is not run. The rules are therefore also evaluated without Pb124, and with Pb124 lowered by those amounts. A change of verdict counts as "not settled".
 - **Two parts.** Part 1 (12 calculations): four bulk cells and the eight m26 cells. Part 2: the two pair cells in m02, whose geometries are still relaxing. Both share the cap of 2 node-hours. The verdict needs part 1 only; the pairs change no rule.
+
+## Amendment 3, 2026-12-26 03:06 UTC, still before any DFT run
+
+- **Reading script** scripts/analyse_lay.py written and tested with invented LaI3 energies: total charge zero, dopant total equal to the requested content, and the undoped contents equal those of the Na-site script to four digits.
+- **Vacancy energy in m02** is the mean of its two sites, I127 (six cells with different free regions, averaged first) and I175. In m26 only I127 exists. m26 has no V_Cs cell, so that defect is left out there (it is rare in m02).
+- **Dispersion.** All rules are evaluated for PBE and for PBE + D3(BJ) at the same geometry. If the verdicts differ, both are stated and the result is "depends on dispersion".
+- **Undoped number.** Known now from the finished Na-site set: this model gives about 1e-7 vacancies per Pb in PBE without dopant, more than 100 times below the measured range. As fixed above, R and M are therefore also given with that number set to 4.9e-5 and 1.1e-3, by shifting E(V_I) alone. If the verdict of rule 1 would change at those values, this is stated next to the verdict.
+
+## Amendment 4, 2026-12-26 11:25 UTC, after the eight m26 cells and before any verdict
+
+- **What happened.** Both LaI3 relaxations hit their 30 min limit, and the queue then stopped. YI3 and the two pair cells did not run. The total energies of the last LaI3 steps were looked at to judge convergence. No defect energy, solubility or verdict was computed.
+- **LaI3.** Its energy comes from one self-consistent calculation at the last geometry of each relaxation (`s9_bulk_LaI3_vcrsp`, `s9_bulk_LaI3_expsp`, read in place of `_vcr` and `_exp`). The last relaxation steps still changed the energy by 0.6 meV (relaxed cell) and 0.09 meV (experimental cell) per 8 atoms, so the error is expected to be a few meV, against the 0.2 eV variations already in the rules. An unfinished relaxation gives an energy that is slightly too high, which makes La look slightly more soluble than it is.
+- **YI3.** Same settings and lattices. The start positions are pre-relaxed with MACE-MP-0, to save steps. In LaI3 the same step brought the atoms from 0.156 to 0.030 A of the DFT positions. If a YI3 relaxation runs out of time, it is treated like LaI3.
+- **Rules and thresholds:** unchanged. Files: followup/. Own cap 1.5 node-hours.
+
+## Correction 5, 2026-12-26 15:10 UTC, after all results were in
+
+The first reading gave a solubility of 1e-260, the lower clamp of the program. Cause: the LaI3 and YI3 cells hold two formula units (64 electrons), and the script used the energy of the whole cell as that of one. It now uses half. PbI2 and CsI hold one formula unit and were right. No rule, threshold or energy was changed. The invented energies used to test the script were per formula unit, so the test did not catch it. Amendment 4 expected an error of a few meV for LaI3; the closing calculation at the relaxed cell is 38 meV per 8 atoms (19 meV per LaI3) lower than the last relaxation step, because the plane-wave basis is reset for the new cell. The closing value is the one used, as for PbI2.

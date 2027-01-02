@@ -1,5 +1,7 @@
 # 01. Two Na beside one vacancy, in four hosts
 
+> **Superseded for Na, 29 December 2026.** At better positions a pair of Na adds 182, 144, 155 and 30 meV instead of 225, 213, 206 and 79, and the Na threshold is withdrawn ([study 11](../11-na-better-geometries/)). The sign stays. The Bi values are at the old positions and probably too large; Sr stands. This page is kept as the record. [Details](../../../../RESULTS_INDEX.md#caution-of-27-december-2026).
+
 **Answer (DFT, fixed geometry).** Two Na on neighbouring Pb sites hold the iodide vacancy between them more strongly than two separate Na would,
 in all four hosts. The extra binding is about 210 meV in three hosts and only 79 meV in m26.
 

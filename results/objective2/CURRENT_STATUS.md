@@ -1,19 +1,21 @@
 # Objective 2 — CURRENT STATUS (canonical index)
 
-**Updated 2026-12-26. The current state of Objective 2, in seven lines.** Details, scope and sources: `../../RESULTS_INDEX.md`, Q1
+**Updated 2026-12-29. The current state of Objective 2, in seven lines.** Details, scope and sources: `../../RESULTS_INDEX.md`, Q1
 and Q5 to Q13. Graphs: [`../../figures/`](../../figures/). Studies and their status: [`studies-2026-12/`](studies-2026-12/).
 
+> **Caution, 27 December 2026 (updated 29 December).** The energies of Bi, La and Y in items 1 and 6 are probably too large. Na is corrected. Sr stands (item 5: eight hosts at 300 K). [Details](../../RESULTS_INDEX.md#caution-of-27-december-2026).
+
 1. **Binding (DFT).** Na on Pb attracts the iodide vacancy; Sr and Bi repel it, in all four hosts tested. Sr also repels in the
-   eight-host evaluation. A fifth host agrees for Na and Bi. Fixed geometry; only one first-shell Sr quartet has been relaxed.
+   eight-host evaluation. A fifth host agrees for Na and Bi. Fixed geometry; relaxed in DFT in one host only: Sr (+125 to +116 meV) and Bi (+222 to +134 meV); both relaxed values are indicative only, because one reference cell failed a validity check.
 2. **The sites of Na and Sr (DFT).** With dispersion, about half of the Na sits on the Pb site and half between the sites, in all four hosts. The two balance each other and few vacancies form. Without dispersion: 51 to 99 % on Pb. Interstitial Na repels the
    vacancy, so Na claims hold for Na on the Pb site only. Sr as the only dopant sits on the Pb site (more than 99.99 %, four hosts, four methods); with 1 % of fixed acceptors 20 to 50 % leaves it once dispersion is included.
-3. **Two Na (DFT).** A Na pair holds a vacancy 79 to 225 meV more strongly than two single Na, depending on the host. Trapping is undone when more than about
-   3 to 5 % (three hosts) or 1 to 3 % (m26) of the Na charge is compensated by iodide vacancies (1 % random Na, native contents of 1 to 5 × 10⁻⁵ per formula
-   unit; the limit rises with the native content). With dispersion, Na stays below this limit in 34 of 36 cases (item 2).
+3. **Na at better positions (DFT, 29 December).** One Na attracts the vacancy by 56 meV [28, 84] on average (before: 129), in all four hosts. A pair holds it 30 to 182 meV more strongly than two single Na. **Withdrawn:** the limit on the Na charge compensated by vacancies, and strong trapping.
+   Whether Na slows iodide is not settled ([study 11](studies-2026-12/11-na-better-geometries/)).
 4. **Barriers (DFT at true saddles).** 225, 177, 250 and 293 meV for four hops; the older 414, 234, 269 and 325 meV are superseded. Sr outside its first shell shifts the symmetric barrier by less than 14 meV
    and one-way barriers by up to 24 meV (k_BT is 26 meV). For Bi the mean shift is undecided: +7 meV [−15, +29] at about 7 Å, +5 [−58, +68] at about 10 Å; single hops move by up to 49 meV. Hops into or out of the first shell: potential only.
-5. **Strain (DFT).** 1 % compression raises the barrier by 40 meV, 1 % stretch lowers it by 45 meV. **Temperature (runs with the potential, energies checked by DFT in 4 of 8 hosts):** Sr still repels at 300 K, +127 meV [110, 143].
+5. **Strain (DFT).** 1 % compression raises the barrier by 40 meV, 1 % stretch lowers it by 45 meV. Whether compression also makes vacancies rarer is not settled: +40 to +73 meV per vacancy formed with an interstitial, −12 to +31 if FAI leaves. **Temperature (runs with the potential, energies checked by DFT in 4 of 8 hosts):** Sr still repels at 300 K, +127 meV [110, 143].
 6. **Blocking (lattice model).** A Pb-site dopant that closes its first shell slows vacancies by only 2 % at 1 %.
+   **La and Y (DFT, defect model).** 0.1 % La lowers the number of iodide vacancies 4.5 times at best, less with dispersion; verdict by the rules: depends on dispersion.
 7. **The 108-path headline below is MACE level only.** At DFT level GA stays inside the ±59.5 meV band and Sr misses it by 0.3 meV
    (`dopant_shell/WP2B_RESULT.md` §3).
 

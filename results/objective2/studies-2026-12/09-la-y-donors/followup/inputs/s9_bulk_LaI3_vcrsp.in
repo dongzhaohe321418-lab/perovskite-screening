@@ -1,0 +1,49 @@
+&CONTROL
+   calculation      = 'scf'
+   verbosity        = 'low'
+   tstress          = .true.
+   tprnfor          = .true.
+   outdir           = './tmp'
+   prefix           = 's9_bulk_LaI3_vcrsp'
+   disk_io          = 'low'
+   pseudo_dir       = '/data/pseudo'
+   nstep            = 80
+   etot_conv_thr    = 1e-06
+   forc_conv_thr    = 1e-04
+/
+&SYSTEM
+   ibrav            = 0
+   nat              = 8
+   ntyp             = 2
+   ecutwfc          = 50.0
+   ecutrho          = 400.0
+   occupations      = 'smearing'
+   smearing         = 'gaussian'
+   degauss          = 0.005
+/
+&ELECTRONS
+   electron_maxstep = 200
+   conv_thr         = 1e-10
+   mixing_beta      = 0.4
+/
+ATOMIC_SPECIES
+La 138.90547 La.pbe-spfn-rrkjus_psl.1.0.0.UPF
+I 126.90447 I.pbe-n-rrkjus_psl.1.0.0.UPF
+
+K_POINTS automatic
+11 11 5  0 0 0
+
+CELL_PARAMETERS angstrom
+   2.224497084  -7.517572243   0.000000000
+   2.224497084   7.517572243   0.000000000
+   0.000000000   0.000000000  10.152846761
+
+ATOMIC_POSITIONS angstrom
+La               0.0000000000        3.8833781874        2.5382116903
+La               0.0000000000       -3.8833781874        7.6146350708
+I                0.0000000000       -1.3431529064        2.5382116903
+I                0.0000000000        1.3431529064        7.6146350708
+I                0.0000000000        5.2308981713       -0.6692546804
+I                0.0000000000       -5.2308981713        0.6692546804
+I                0.0000000000       -5.2308981713        4.4071687001
+I                0.0000000000        5.2308981713        5.7456780610
